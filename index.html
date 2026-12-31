@@ -742,6 +742,43 @@
     #phys-pdf-sheet .pdf-tip { font-size: 11.5px; background: #F5F3FF; border-left: 3px solid #7C3AED; padding: 5px 8px; border-radius: 4px; margin-top: 6px; }
     #phys-pdf-sheet .pdf-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #CBD5E1; display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #64748B; }
     #phys-pdf-sheet .pdf-page-break { page-break-before: always; break-before: page; height: 1px; }
+    pre.code-block {
+      background: #0D1117;
+      color: #E6EDF3;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: .75rem;
+      padding: .85rem 1rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      line-height: 1.55;
+      margin: .75rem 0;
+    }
+    #phys-pdf-sheet pre.code-block {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      font-size: 10.5px;
+      padding: 8px 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #0F172A;
+    }
+    #bib-img-wrap {
+      flex: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 1rem;
+      background: #0B1120;
+    }
+    #bib-img-frame {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
 
     /* ==========================================================================
        IMPRESSION PROPRE (@media print)
@@ -32100,19 +32137,19 @@ if (typeof MATHS_CHAPS !== 'undefined') {
         ['Partie 6 · Électromagnétisme','6.1 · Champ et potentiel électrostatiques@p6-1|6.2 · Dipôle électrostatique@p6-2|6.3 · Champ magnétostatique@p6-3|6.4 · Dipôle magnétique@p6-4']
       ],
       si: [
-        ['Analyse et modélisation des systèmes','Présentation des systèmes|Besoin et exigences (SysML)|Frontières de l’analyse|Chaînes d’information et d’énergie|Grandeurs physiques|Recherche et traitement de l’information|Caractérisation des écarts'],
-        ['Mécanique','Modélisation des liaisons|Cinématique du solide indéformable#1|Statique des solides'],
-        ['Automatique','Systèmes combinatoires|Systèmes à événements discrets|Structures algorithmiques|Systèmes linéaires continus invariants#0']
+        ['Partie 1 · Analyse et modélisation des systèmes','1.1 · Présentation des systèmes@s1-1|1.2 · Besoin et exigences (SysML)@s1-2|1.3 · Frontières de l’analyse@s1-3|1.4 · Chaînes d’information et d’énergie@s1-4|1.5 · Grandeurs physiques (Effort / Flux)@s1-5|1.6 · Recherche et traitement de l’information@s1-6|1.7 · Caractérisation des écarts@s1-7'],
+        ['Partie 2 · Mécanique des solides','2.1 · Modélisation des liaisons@s2-1|2.2 · Cinématique du solide indéformable@s2-2|2.3 · Statique des solides (PFS)@s2-3'],
+        ['Partie 3 · Automatique & SLCI','3.1 · Systèmes combinatoires@s3-1|3.2 · Systèmes à événements discrets (SED & GRAFCET)@s3-2|3.3 · Structures algorithmiques de commande@s3-3|3.4 · Systèmes linéaires continus invariants (SLCI)@s3-4']
       ],
       chimie: [
-        ['Transformations de la matière','Description et évolution d’un système chimique|Cinétique chimique#1'],
-        ['Architecture de la matière','Atome et classification périodique|Liaisons et structure des molécules|Solides cristallins'],
-        ['Solutions aqueuses','Réactions acide-base#0|Complexation|Précipitation|Oxydoréduction|Diagrammes potentiel-pH']
+        ['Partie 1 · Transformations de la matière','1.1 · Description et évolution d’un système chimique@c1-1|1.2 · Cinétique chimique@c1-2'],
+        ['Partie 2 · Architecture de la matière','2.1 · Atome et classification périodique@c2-1|2.2 · Liaisons et structure des molécules@c2-2|2.3 · Solides cristallins@c2-3'],
+        ['Partie 3 · Solutions aqueuses','3.1 · Réactions acide-base@c3-1|3.2 · Complexation@c3-2|3.3 · Précipitation@c3-3|3.4 · Oxydoréduction@c3-4|3.5 · Diagrammes potentiel-pH@c3-5']
       ],
       info: [
-        ['Programmation','Systèmes informatiques et environnement|Bases de Python|Fonctions et structures de données|Récursivité'],
-        ['Algorithmique','Complexité, terminaison, correction et tris#0|Graphes et plus courts chemins#1'],
-        ['Ingénierie numérique et données','Représentation des nombres|Méthodes numériques|Bases de données et SQL']
+        ['Partie 1 · Programmation Python','1.1 · Systèmes informatiques et environnement@i1-1|1.2 · Bases de Python@i1-2|1.3 · Fonctions et structures de données@i1-3|1.4 · Récursivité@i1-4'],
+        ['Partie 2 · Algorithmique & Graphes','2.1 · Complexité, terminaison, correction et tris@i2-1|2.2 · Graphes et plus courts chemins@i2-2'],
+        ['Partie 3 · Ingénierie numérique & SQL','3.1 · Représentation des nombres (Binaire & IEEE 754)@i3-1|3.2 · Méthodes numériques (Newton, Intégration, Euler, Gauss)@i3-2|3.3 · Bases de données relationnelles et SQL@i3-3']
       ]
     };
 
@@ -32142,10 +32179,10 @@ if (typeof MATHS_CHAPS !== 'undefined') {
               const pctPill = mst.pct > 0 ? `<span class="text-[11px] font-mono-code px-2 py-0.5 rounded-full mr-2" style="background:rgba(16,185,129,0.14);color:#10B981">${mst.pct}%</span>` : '';
               return `<button class="chap w-full text-left hover:bg-cyan-500/5 transition-colors" onclick="ouvrirMecanique(${mecNum})">${num}<span class="flex items-center shrink-0">${pctPill}<span class="text-sm font-medium" style="color:${s.accent}">Cours · Carnot YT · TD · PDF →</span></span></button>`;
             }
-            if (page && /^p\d-\d+$/.test(page)) {
-              const pst = typeof window.physChapterStats === 'function' ? window.physChapterStats(page) : { pct: 0 };
+            if (page && /^[pcsi]\d-\d+$/.test(page)) {
+              const pst = typeof window.courseChapterStats === 'function' ? window.courseChapterStats(page) : { pct: 0 };
               const pctPill = pst.pct > 0 ? `<span class="text-[11px] font-mono-code px-2 py-0.5 rounded-full mr-2" style="background:rgba(16,185,129,0.14);color:#10B981">${pst.pct}%</span>` : '';
-              return `<button class="chap w-full text-left hover:bg-cyan-500/5 transition-colors" onclick="ouvrirChapitrePhysique('${page}')">${num}<span class="flex items-center shrink-0">${pctPill}<span class="text-sm font-medium" style="color:${s.accent}">Cours · TD · PDF A4 →</span></span></button>`;
+              return `<button class="chap w-full text-left hover:bg-cyan-500/5 transition-colors" onclick="ouvrirChapitreCours('${page}')">${num}<span class="flex items-center shrink-0">${pctPill}<span class="text-sm font-medium" style="color:${s.accent}">Cours · TD · PDF A4 →</span></span></button>`;
             }
             if (page) {
               const chapKey = CHAPITRES[page] ? page : 'opt1';
@@ -32230,16 +32267,16 @@ if (typeof MATHS_CHAPS !== 'undefined') {
           PROG[s.id].forEach(([nom, liste]) => liste.split('|').forEach(item => {
             const [titre, page] = item.split('#')[0].split('@'); n++;
             if (page && page.startsWith('mec')) return;
-            const isPhysNew = page && /^p\d-\d+$/.test(page);
-            const chapKey = (!isPhysNew && page && CHAPITRES[page]) ? page : null;
+            const isCoursExt = page && /^[pcsi]\d-\d+$/.test(page);
+            const chapKey = (!isCoursExt && page && CHAPITRES[page]) ? page : null;
             let mots = chapKey ? ' ' + CHAPITRES[chapKey].keywords : '';
-            if (isPhysNew && window.PHYS_CONTENT && window.PHYS_CONTENT[page]) {
-              const pc = window.PHYS_CONTENT[page];
-              mots += ' ' + (pc.sections || []).map(x => x.title).join(' ') + ' ' + (pc.tds || []).map(x => x.title).join(' ');
+            if (isCoursExt && typeof window.getCourseContent === 'function') {
+              const pc = window.getCourseContent(page);
+              if (pc) mots += ' ' + (pc.sections || []).map(x => x.title).join(' ') + ' ' + (pc.tds || []).map(x => x.title).join(' ');
             }
             if (brut(titre + ' ' + nom + mots).includes(k)) {
-              const optLbl = isPhysNew ? 'Physique · Cours/TD/PDF' : (chapKey === 'opt3' ? 'Optique Ch. 3' : (chapKey === 'opt2' ? 'Optique Ch. 2' : (chapKey ? 'Optique Ch. 1' : s.short)));
-              const action = isPhysNew ? `ouvrirChapitrePhysique('${page}')` : (chapKey ? `ouvrirChapitre('${chapKey}')` : `allerAu('${s.id}',${n})`);
+              const optLbl = isCoursExt ? `${s.short} · Cours/TD/PDF` : (chapKey === 'opt3' ? 'Optique Ch. 3' : (chapKey === 'opt2' ? 'Optique Ch. 2' : (chapKey ? 'Optique Ch. 1' : s.short)));
+              const action = isCoursExt ? `ouvrirChapitreCours('${page}')` : (chapKey ? `ouvrirChapitre('${chapKey}')` : `allerAu('${s.id}',${n})`);
               res.push(`<button class="chap w-full text-left hover:bg-indigo-500/5 transition-colors" onclick="${action}"><span class="flex-1 font-medium">${titre}</span><span class="text-xs font-mono-code shrink-0" style="color:${s.accent}">${optLbl}</span></button>`);
             }
           }));
@@ -47977,7 +48014,8 @@ _mecaResetParticle('lor');
       let key = state.view;
       if (state.view === 'subject') key = state.subjectId;
       else if (state.view === 'maths_chapitre') key = 'maths';
-      else if (state.view === 'chapitre' || state.view === 'phys_chapitre' || state.view === 'mecanique_chapitre') key = 'physique';
+      else if (state.view === 'phys_chapitre') key = state.subjectId || 'physique';
+      else if (state.view === 'chapitre' || state.view === 'mecanique_chapitre') key = 'physique';
       document.querySelectorAll('header nav .nav-pill').forEach(btn => {
         const active = btn.getAttribute('data-nav') === key;
         btn.classList.toggle('active', active);
@@ -48059,7 +48097,7 @@ _mecaResetParticle('lor');
               </p>
 
               <p class="text-xs sm:text-sm max-w-2xl leading-relaxed mb-6" style="color: var(--text-secondary);">
-                31 chapitres de Maths, 28 chapitres complets de Physique (cours, TD, vidéos Carnot &amp; PDF A4), 8 DS corrigés, Bibliothèque de 1 589 PDF, laboratoire 2D/3D et espace d’organisation CPGE.
+                92 chapitres complets sur 5 matières (31 Maths, 28 Physique avec vidéos Carnot, 14 SI, 10 Chimie, 9 Info), 8 DS corrigés, Bibliothèque de ${bStats.total} PDF, Export PDF A4, laboratoire 2D/3D et espace d’organisation CPGE.
               </p>
 
               <!-- Boutons rapides -->
@@ -48154,9 +48192,9 @@ _mecaResetParticle('lor');
           <!-- Bandeau discret d'informations programme -->
           <div class="mt-12 pt-6 border-t flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs"
                style="border-color: var(--border-subtle); color: var(--text-muted);">
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>31 Chapitres Maths CPGE Maroc + 4 DS</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>28 Chapitres Physique (Cours, TD, Carnot YT &amp; PDF A4)</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Bibliothèque Scientifique (1 589 PDF &amp; Favoris)</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>92 Chapitres (31 Maths · 28 Physique · 14 SI · 10 Chimie · 9 Info)</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>129 Vidéos Carnot YT · 8 DS Corrigés · Export PDF A4</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Bibliothèque Scientifique (${bStats.total} PDF &amp; Favoris)</span>
             <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Labo 2D/3D (Optique, 4 Sims Méca, RLC, Chimie, SI)</span>
           </div>
         </section>
@@ -48387,6 +48425,39 @@ _mecaResetParticle('lor');
         </div>
       ` : '';
 
+      const otherSubjMeta = {
+        chimie: { parts: '3 Parties · 10 Chapitres complets (Cours + TD corrigés + PDF A4)', bibBtn: '📚 Bibliothèque Chimie (131 PDF) →', bibSubj: 'chimie' },
+        si:     { parts: '3 Parties · 14 Chapitres complets (Cours + TD corrigés + PDF A4)', bibBtn: '📚 Bibliothèque SI (120 PDF) →', bibSubj: 'si' },
+        info:   { parts: '3 Parties · 9 Chapitres complets (Python, Graphes, IEEE 754, SQL + PDF A4)', bibBtn: '', bibSubj: '' }
+      };
+      const otherSubjBanner = (otherSubjMeta[s.id] && state.subjectTab === 'cours' && typeof window.subjectGlobalStats === 'function') ? (() => {
+        const gs = window.subjectGlobalStats(s.id);
+        const pm = otherSubjMeta[s.id];
+        return `
+          <div class="obs-card rounded-2xl p-4 sm:p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[10px] font-mono-code uppercase px-2.5 py-0.5 rounded-full font-semibold" style="background:${s.accent}22;color:${s.accent}">Programme Officiel CPGE Maroc 2026–2027</span>
+                <span class="text-xs font-mono-code" style="color:var(--text-secondary)">${pm.parts}</span>
+              </div>
+              <div class="flex items-center gap-3 mt-2">
+                <div class="flex-1 h-2 rounded-full overflow-hidden max-w-md" style="background:var(--bg-elevated)">
+                  <div class="h-full rounded-full transition-all" style="width:${gs.pct}%;background:linear-gradient(90deg,${s.accent},#10B981)"></div>
+                </div>
+                <span class="text-xs font-mono-code font-semibold" style="color:${s.accent}">${gs.pct}% (${gs.done}/${gs.total})</span>
+              </div>
+            </div>
+            ${pm.bibBtn ? `
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="if(typeof openBiblioFiltered==='function') openBiblioFiltered('${pm.bibSubj}','all'); else navigate('bibliographie');" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white transition-all hover:brightness-110 shadow"
+                      style="background: linear-gradient(135deg, #059669, #10B981);">
+                ${pm.bibBtn}
+              </button>
+            </div>` : ''}
+          </div>
+        `;
+      })() : '';
+
       return `${fond(s, 'page-fond')}
         <section class="fade-in">
           <!-- Fil d'Ariane & Retour -->
@@ -48443,6 +48514,7 @@ _mecaResetParticle('lor');
           </div>
 
           ${physiqueFeatured}
+          ${otherSubjBanner}
 
           <!-- Contenu de l'onglet actif -->
           ${tabContent}
@@ -48749,8 +48821,12 @@ _mecaResetParticle('lor');
         ouvrirChapitre(route, parts[1] || 'cours', parts[2] || null);
         return true;
       }
-      if (route === 'phys' && parts[1] && typeof ouvrirChapitrePhysique === 'function') {
-        ouvrirChapitrePhysique(parts[1], parts[2] || 'cours');
+      if (route === 'phys' && parts[1] && typeof ouvrirChapitreCours === 'function') {
+        ouvrirChapitreCours(parts[1], parts[2] || 'cours');
+        return true;
+      }
+      if ((route === 'chimie' || route === 'si' || route === 'info') && parts[1] && /^[csi]\d-\d+$/.test(parts[1]) && typeof ouvrirChapitreCours === 'function') {
+        ouvrirChapitreCours(parts[1], parts[2] || 'cours');
         return true;
       }
       if (/^mec[1-8]$/.test(route) && typeof ouvrirMecanique === 'function') {
@@ -48845,7 +48921,10 @@ _mecaResetParticle('lor');
                 style="background: var(--bg-elevated); border-color: var(--border-strong);">✕ Fermer</button>
       </div>
     </div>
-    <iframe id="bib-pdf-frame" src="about:blank" title="Aperçu PDF Google Drive" allow="autoplay"></iframe>
+    <iframe id="bib-pdf-frame" src="about:blank" title="Aperçu PDF" allow="autoplay"></iframe>
+    <div id="bib-img-wrap">
+      <img id="bib-img-frame" src="" alt="" />
+    </div>
   </div>
 
   <!-- Modules Physique MPSI (28 Chapitres) & Bibliothèque Drive Resources (synchrone, 0 CORS) -->
@@ -48853,6 +48932,9 @@ _mecaResetParticle('lor');
   <script src="js/phys_content_1.js"></script>
   <script src="js/phys_content_2.js"></script>
   <script src="js/phys_content_3.js"></script>
+  <script src="js/chimie_content.js"></script>
+  <script src="js/si_content.js"></script>
+  <script src="js/info_content.js"></script>
   <script src="js/biblio_data.js"></script>
   <script src="js/phys_biblio_ext.js"></script>
 
