@@ -587,7 +587,7 @@
         const realIdx = tds.indexOf(ex) + 1;
         return `
           <article class="bloc phys-td-card">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b" style="border-color: var(--border-subtle);">
+            <div class="exo-head-strip flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-mono-code font-bold" style="color:${b.accent}">EXERCICE ${realIdx}</span>
                 <span class="text-[11px] font-mono-code font-semibold px-2.5 py-0.5 rounded-full" style="background:${lm.bg};color:${lm.color}">${lm.name}</span>
@@ -675,7 +675,7 @@
           </div>
         </div>
 
-        <div class="obs-card rounded-2xl p-5 sm:p-6 mb-4">
+        <div class="chap-hero-card" style="--cy:${b.accent}">
           <div class="flex flex-wrap items-center gap-2 mb-2">
             <span class="text-[11px] font-mono-code uppercase tracking-wider px-2.5 py-0.5 rounded-full font-semibold"
                   style="background:${part.color}22;color:${part.color}">${escHtml(b.name)} · Partie ${part.num} : ${escHtml(part.name)}</span>

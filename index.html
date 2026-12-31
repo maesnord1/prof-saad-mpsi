@@ -1,16 +1,29 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dark" data-mode="dark" data-accent="indigo" data-font="sans" data-size="md">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prof. Saad • CPGE MPSI — Portail Scientifique</title>
   <script>
     (function () {
-      var t = null;
-      try { t = localStorage.getItem('profsaad_theme'); } catch (e) {}
-      if (location.hash.indexOf('#light') === 0) t = 'light';
-      else if (location.hash.indexOf('#dark') === 0) t = 'dark';
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      var lightSet = { light: 1, sepia: 1, lavender: 1 };
+      var validThemes = { dark: 1, midnight: 1, forest: 1, light: 1, sepia: 1, lavender: 1 };
+      var t = null, a = null, f = null, sz = null;
+      try {
+        t = localStorage.getItem('profsaad_theme');
+        a = localStorage.getItem('profsaad_accent');
+        f = localStorage.getItem('profsaad_font');
+        sz = localStorage.getItem('profsaad_size');
+      } catch (e) {}
+      var h = (location.hash || '').replace(/^#/, '').split('/')[0];
+      if (validThemes[h]) t = h;
+      if (!validThemes[t]) t = 'dark';
+      var doc = document.documentElement;
+      doc.setAttribute('data-theme', t);
+      doc.setAttribute('data-mode', lightSet[t] ? 'light' : 'dark');
+      if (a) doc.setAttribute('data-accent', a);
+      if (f) doc.setAttribute('data-font', f);
+      if (sz) doc.setAttribute('data-size', sz);
     })();
   </script>
 
@@ -28,61 +41,265 @@
   <!-- html2pdf.js : export PDF A4 direct (Cours & TD Physique) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-  <!-- Polices Inter & JetBrains Mono -->
+  <!-- Polices Plus Jakarta Sans, Inter, Source Serif 4 & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       VARIABLES DE THÈME — OBSIDIAN LINEAR (SOMBRE & CLAIR)
+       1. SYSTÈME DE THÈMES (6 THÈMES · 6 PALETTES D'ACCENT · 3 POLICES · 3 TAILLES)
+          Prof. Saad • CPGE MPSI — Édition Design Académique v4
        ========================================================================== */
-    :root {
-      --bg-main: #0A0A0C;
-      --bg-surface: #111116;
-      --bg-elevated: #16161D;
-      --bg-hover: #1C1C26;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text-primary: #F4F4F6;
-      --text-secondary: #9CA3AF;
-      --text-muted: #6B7280;
-      --grid-line: rgba(255, 255, 255, 0.028);
-      --glow-opacity: 0.18;
-      --card-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-      --glass-bg: rgba(10, 10, 12, 0.78);
-      --hero-overlay: linear-gradient(115deg, rgba(10, 10, 14, 0.92) 0%, rgba(12, 15, 28, 0.82) 52%, rgba(8, 22, 36, 0.68) 100%);
-      --org-overlay: linear-gradient(115deg, rgba(10, 10, 14, 0.90) 0%, rgba(16, 18, 32, 0.78) 55%, rgba(15, 23, 42, 0.65) 100%);
-      --maths-overlay: linear-gradient(112deg, rgba(10, 10, 16, 0.94) 0%, rgba(15, 16, 34, 0.84) 54%, rgba(28, 22, 58, 0.56) 100%);
-      --tint-cy: rgba(6, 182, 212, 0.08);
-      --tint-vert: rgba(16, 185, 129, 0.08);
-      --tint-ambre: rgba(245, 158, 11, 0.09);
-      --tint-violet: rgba(168, 85, 247, 0.09);
+    :root,
+    [data-theme="dark"] {
+      --bg-main: #090A0F;
+      --bg-surface: #11131B;
+      --bg-elevated: #171A24;
+      --bg-hover: #1E2230;
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --text-primary: #F5F7FB;
+      --text-secondary: #A6B0C3;
+      --text-muted: #768097;
+      --grid-line: rgba(255, 255, 255, 0.026);
+      --glow-opacity: 0.22;
+      --card-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+      --card-shadow-hover: 0 20px 44px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px var(--accent-border) inset;
+      --glass-bg: rgba(9, 10, 15, 0.82);
+      --hero-overlay: linear-gradient(115deg, rgba(9, 10, 15, 0.93) 0%, rgba(13, 16, 30, 0.84) 52%, rgba(8, 22, 38, 0.68) 100%);
+      --org-overlay: linear-gradient(115deg, rgba(9, 10, 15, 0.92) 0%, rgba(16, 18, 34, 0.80) 55%, rgba(15, 23, 42, 0.66) 100%);
+      --maths-overlay: linear-gradient(112deg, rgba(9, 10, 16, 0.95) 0%, rgba(15, 16, 36, 0.85) 54%, rgba(28, 22, 58, 0.58) 100%);
+      --tint-cy: rgba(6, 182, 212, 0.09);
+      --tint-vert: rgba(16, 185, 129, 0.09);
+      --tint-ambre: rgba(245, 158, 11, 0.10);
+      --tint-violet: rgba(168, 85, 247, 0.10);
       --tint-slate: rgba(148, 163, 184, 0.08);
+      --exo-head-bg: rgba(255, 255, 255, 0.025);
     }
 
+    /* Thème Sombre 2 : Minuit Royal (Bleu saphir profond) */
+    [data-theme="midnight"] {
+      --bg-main: #060B18;
+      --bg-surface: #0D1528;
+      --bg-elevated: #131F39;
+      --bg-hover: #1A294A;
+      --border-subtle: rgba(148, 185, 255, 0.11);
+      --border-strong: rgba(148, 185, 255, 0.22);
+      --text-primary: #F1F6FF;
+      --text-secondary: #9FB3D4;
+      --text-muted: #6C82A8;
+      --grid-line: rgba(125, 170, 255, 0.032);
+      --glow-opacity: 0.26;
+      --card-shadow: 0 14px 36px -14px rgba(2, 6, 20, 0.78), 0 1px 0 rgba(148, 185, 255, 0.05) inset;
+      --card-shadow-hover: 0 22px 46px -14px rgba(2, 6, 20, 0.9), 0 0 0 1px var(--accent-border) inset;
+      --glass-bg: rgba(6, 11, 24, 0.84);
+      --hero-overlay: linear-gradient(115deg, rgba(6, 11, 24, 0.94) 0%, rgba(11, 22, 48, 0.84) 55%, rgba(10, 32, 62, 0.68) 100%);
+      --org-overlay: linear-gradient(115deg, rgba(6, 11, 24, 0.92) 0%, rgba(12, 22, 46, 0.82) 55%, rgba(14, 28, 56, 0.68) 100%);
+      --maths-overlay: linear-gradient(112deg, rgba(6, 11, 24, 0.95) 0%, rgba(14, 24, 52, 0.86) 54%, rgba(24, 34, 78, 0.60) 100%);
+      --tint-cy: rgba(56, 189, 248, 0.10);
+      --tint-vert: rgba(16, 185, 129, 0.10);
+      --tint-ambre: rgba(251, 191, 36, 0.10);
+      --tint-violet: rgba(167, 139, 250, 0.10);
+      --tint-slate: rgba(148, 163, 184, 0.09);
+      --exo-head-bg: rgba(148, 185, 255, 0.04);
+    }
+
+    /* Thème Sombre 3 : Émeraude Nuit (Concentration prolongée) */
+    [data-theme="forest"] {
+      --bg-main: #06100D;
+      --bg-surface: #0C1A16;
+      --bg-elevated: #122620;
+      --bg-hover: #18322B;
+      --border-subtle: rgba(110, 231, 183, 0.11);
+      --border-strong: rgba(110, 231, 183, 0.22);
+      --text-primary: #ECFDF5;
+      --text-secondary: #9BC4B5;
+      --text-muted: #689485;
+      --grid-line: rgba(52, 211, 153, 0.03);
+      --glow-opacity: 0.24;
+      --card-shadow: 0 14px 36px -14px rgba(2, 14, 10, 0.8), 0 1px 0 rgba(110, 231, 183, 0.05) inset;
+      --card-shadow-hover: 0 22px 46px -14px rgba(2, 14, 10, 0.92), 0 0 0 1px var(--accent-border) inset;
+      --glass-bg: rgba(6, 16, 13, 0.84);
+      --hero-overlay: linear-gradient(115deg, rgba(6, 16, 13, 0.94) 0%, rgba(10, 28, 22, 0.85) 55%, rgba(8, 36, 32, 0.70) 100%);
+      --org-overlay: linear-gradient(115deg, rgba(6, 16, 13, 0.92) 0%, rgba(12, 28, 24, 0.82) 55%, rgba(14, 34, 30, 0.68) 100%);
+      --maths-overlay: linear-gradient(112deg, rgba(6, 16, 13, 0.95) 0%, rgba(12, 30, 26, 0.86) 54%, rgba(14, 42, 38, 0.62) 100%);
+      --tint-cy: rgba(45, 212, 191, 0.10);
+      --tint-vert: rgba(16, 185, 129, 0.11);
+      --tint-ambre: rgba(245, 158, 11, 0.10);
+      --tint-violet: rgba(168, 85, 247, 0.10);
+      --tint-slate: rgba(148, 163, 184, 0.09);
+      --exo-head-bg: rgba(110, 231, 183, 0.04);
+    }
+
+    /* Thème Clair 1 : Papier Ivoire (Studio lumineux) */
     [data-theme="light"] {
-      --bg-main: #F8F9FB;
+      --bg-main: #F6F8FC;
       --bg-surface: #FFFFFF;
-      --bg-elevated: #F1F5F9;
-      --bg-hover: #EDF2F7;
-      --border-subtle: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.18);
+      --bg-elevated: #EFF3F9;
+      --bg-hover: #E6ECF5;
+      --border-subtle: rgba(15, 23, 42, 0.095);
+      --border-strong: rgba(15, 23, 42, 0.19);
       --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-      --grid-line: rgba(15, 23, 42, 0.035);
-      --glow-opacity: 0.08;
-      --card-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
-      --glass-bg: rgba(248, 249, 251, 0.84);
-      --hero-overlay: linear-gradient(115deg, rgba(248, 250, 252, 0.95) 0%, rgba(241, 245, 249, 0.87) 52%, rgba(224, 242, 254, 0.72) 100%);
-      --org-overlay: linear-gradient(115deg, rgba(248, 250, 252, 0.94) 0%, rgba(241, 245, 249, 0.86) 55%, rgba(238, 242, 255, 0.72) 100%);
-      --maths-overlay: linear-gradient(112deg, rgba(248, 250, 252, 0.96) 0%, rgba(238, 242, 255, 0.89) 56%, rgba(224, 231, 255, 0.68) 100%);
-      --tint-cy: rgba(6, 182, 212, 0.07);
+      --text-secondary: #3E4C63;
+      --text-muted: #5F6F88;
+      --grid-line: rgba(15, 23, 42, 0.032);
+      --glow-opacity: 0.10;
+      --card-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --card-shadow-hover: 0 18px 36px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px var(--accent-border) inset;
+      --glass-bg: rgba(246, 248, 252, 0.86);
+      --hero-overlay: linear-gradient(115deg, rgba(248, 250, 252, 0.96) 0%, rgba(241, 245, 249, 0.88) 52%, rgba(224, 242, 254, 0.72) 100%);
+      --org-overlay: linear-gradient(115deg, rgba(248, 250, 252, 0.95) 0%, rgba(241, 245, 249, 0.87) 55%, rgba(238, 242, 255, 0.72) 100%);
+      --maths-overlay: linear-gradient(112deg, rgba(248, 250, 252, 0.97) 0%, rgba(238, 242, 255, 0.90) 56%, rgba(224, 231, 255, 0.68) 100%);
+      --tint-cy: rgba(6, 182, 212, 0.075);
       --tint-vert: rgba(16, 185, 129, 0.08);
-      --tint-ambre: rgba(245, 158, 11, 0.09);
-      --tint-violet: rgba(168, 85, 247, 0.08);
-      --tint-slate: rgba(100, 116, 139, 0.07);
+      --tint-ambre: rgba(245, 158, 11, 0.095);
+      --tint-violet: rgba(139, 92, 246, 0.08);
+      --tint-slate: rgba(100, 116, 139, 0.075);
+      --exo-head-bg: rgba(15, 23, 42, 0.03);
+    }
+
+    /* Thème Clair 2 : Sépia Lecture (Confort visuel prolongé style livre papier) */
+    [data-theme="sepia"] {
+      --bg-main: #F7F1E3;
+      --bg-surface: #FFFDF7;
+      --bg-elevated: #EFE7D5;
+      --bg-hover: #E6DCC5;
+      --border-subtle: rgba(68, 50, 28, 0.12);
+      --border-strong: rgba(68, 50, 28, 0.24);
+      --text-primary: #261E16;
+      --text-secondary: #564736;
+      --text-muted: #786752;
+      --grid-line: rgba(92, 68, 38, 0.038);
+      --glow-opacity: 0.09;
+      --card-shadow: 0 8px 24px -10px rgba(60, 42, 18, 0.11), 0 1px 2px rgba(60, 42, 18, 0.05);
+      --card-shadow-hover: 0 18px 36px -12px rgba(60, 42, 18, 0.17), 0 0 0 1px var(--accent-border) inset;
+      --glass-bg: rgba(247, 241, 227, 0.88);
+      --hero-overlay: linear-gradient(115deg, rgba(251, 247, 237, 0.96) 0%, rgba(247, 240, 224, 0.88) 54%, rgba(243, 232, 206, 0.76) 100%);
+      --org-overlay: linear-gradient(115deg, rgba(251, 247, 237, 0.95) 0%, rgba(245, 237, 219, 0.88) 55%, rgba(240, 228, 204, 0.74) 100%);
+      --maths-overlay: linear-gradient(112deg, rgba(251, 247, 237, 0.97) 0%, rgba(246, 238, 222, 0.90) 56%, rgba(238, 226, 204, 0.74) 100%);
+      --tint-cy: rgba(14, 116, 144, 0.075);
+      --tint-vert: rgba(5, 150, 105, 0.08);
+      --tint-ambre: rgba(217, 119, 6, 0.10);
+      --tint-violet: rgba(124, 58, 237, 0.075);
+      --tint-slate: rgba(120, 103, 82, 0.085);
+      --exo-head-bg: rgba(68, 50, 28, 0.04);
+    }
+
+    /* Thème Clair 3 : Aurore Lavande (Moderne doux) */
+    [data-theme="lavender"] {
+      --bg-main: #F4F3FC;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #ECEAF8;
+      --bg-hover: #E2DFF5;
+      --border-subtle: rgba(49, 46, 129, 0.10);
+      --border-strong: rgba(49, 46, 129, 0.21);
+      --text-primary: #171433;
+      --text-secondary: #484570;
+      --text-muted: #6C6994;
+      --grid-line: rgba(79, 70, 229, 0.036);
+      --glow-opacity: 0.12;
+      --card-shadow: 0 8px 26px -10px rgba(49, 46, 129, 0.11), 0 1px 2px rgba(49, 46, 129, 0.04);
+      --card-shadow-hover: 0 18px 36px -12px rgba(49, 46, 129, 0.18), 0 0 0 1px var(--accent-border) inset;
+      --glass-bg: rgba(244, 243, 252, 0.88);
+      --hero-overlay: linear-gradient(115deg, rgba(246, 245, 254, 0.96) 0%, rgba(238, 236, 252, 0.88) 54%, rgba(224, 231, 255, 0.74) 100%);
+      --org-overlay: linear-gradient(115deg, rgba(246, 245, 254, 0.95) 0%, rgba(238, 236, 252, 0.87) 55%, rgba(232, 234, 254, 0.74) 100%);
+      --maths-overlay: linear-gradient(112deg, rgba(246, 245, 254, 0.97) 0%, rgba(237, 233, 254, 0.90) 56%, rgba(221, 214, 254, 0.70) 100%);
+      --tint-cy: rgba(6, 182, 212, 0.075);
+      --tint-vert: rgba(16, 185, 129, 0.08);
+      --tint-ambre: rgba(245, 158, 11, 0.095);
+      --tint-violet: rgba(124, 58, 237, 0.09);
+      --tint-slate: rgba(100, 116, 139, 0.075);
+      --exo-head-bg: rgba(49, 46, 129, 0.035);
+    }
+
+    /* ==========================================================================
+       2. PALETTES D'ACCENT PERSONNALISABLES (6 COULEURS)
+       ========================================================================== */
+    :root,
+    [data-accent="indigo"] {
+      --accent-1: #6366F1;
+      --accent-2: #06B6D4;
+      --accent-soft: rgba(99, 102, 241, 0.15);
+      --accent-border: rgba(99, 102, 241, 0.48);
+      --accent-glow: rgba(99, 102, 241, 0.14);
+      --aurora-a: rgba(99, 102, 241, 0.58);
+      --aurora-b: rgba(6, 182, 212, 0.28);
+    }
+    [data-accent="cyan"] {
+      --accent-1: #06B6D4;
+      --accent-2: #3B82F6;
+      --accent-soft: rgba(6, 182, 212, 0.15);
+      --accent-border: rgba(6, 182, 212, 0.50);
+      --accent-glow: rgba(6, 182, 212, 0.14);
+      --aurora-a: rgba(6, 182, 212, 0.56);
+      --aurora-b: rgba(59, 130, 246, 0.28);
+    }
+    [data-accent="emerald"] {
+      --accent-1: #10B981;
+      --accent-2: #06B6D4;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --accent-border: rgba(16, 185, 129, 0.48);
+      --accent-glow: rgba(16, 185, 129, 0.14);
+      --aurora-a: rgba(16, 185, 129, 0.54);
+      --aurora-b: rgba(6, 182, 212, 0.26);
+    }
+    [data-accent="amber"] {
+      --accent-1: #F59E0B;
+      --accent-2: #EF4444;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-border: rgba(245, 158, 11, 0.50);
+      --accent-glow: rgba(245, 158, 11, 0.14);
+      --aurora-a: rgba(245, 158, 11, 0.52);
+      --aurora-b: rgba(239, 68, 68, 0.24);
+    }
+    [data-accent="rose"] {
+      --accent-1: #EC4899;
+      --accent-2: #8B5CF6;
+      --accent-soft: rgba(236, 72, 153, 0.15);
+      --accent-border: rgba(236, 72, 153, 0.48);
+      --accent-glow: rgba(236, 72, 153, 0.14);
+      --aurora-a: rgba(236, 72, 153, 0.52);
+      --aurora-b: rgba(139, 92, 246, 0.26);
+    }
+    [data-accent="violet"] {
+      --accent-1: #8B5CF6;
+      --accent-2: #EC4899;
+      --accent-soft: rgba(139, 92, 246, 0.16);
+      --accent-border: rgba(139, 92, 246, 0.48);
+      --accent-glow: rgba(139, 92, 246, 0.14);
+      --aurora-a: rgba(139, 92, 246, 0.56);
+      --aurora-b: rgba(236, 72, 153, 0.24);
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHIE & CONFORT DE LECTURE (POLICES + TAILLES)
+       ========================================================================== */
+    :root {
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-reader: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --reader-size: 1.06rem;
+      --reader-lh: 1.82;
+    }
+    [data-font="serif"] {
+      --font-reader: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    }
+    [data-font="jakarta"] {
+      --font-ui: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-reader: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    [data-size="sm"] {
+      --reader-size: 0.98rem;
+      --reader-lh: 1.74;
+    }
+    [data-size="md"] {
+      --reader-size: 1.06rem;
+      --reader-lh: 1.82;
+    }
+    [data-size="lg"] {
+      --reader-size: 1.16rem;
+      --reader-lh: 1.88;
     }
 
     * {
@@ -91,22 +308,33 @@
 
     html {
       scroll-behavior: smooth;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-ui);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body {
       background-color: var(--bg-main);
       color: var(--text-primary);
       transition: background-color 0.25s ease, color 0.25s ease;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
       min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: var(--font-heading);
+      letter-spacing: -0.022em;
     }
 
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Grille architecturale ultra-légère en arrière-plan */
+    /* Grille architecturale ultra-légère */
     .obsidian-grid {
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -114,49 +342,80 @@
       background-size: 48px 48px;
     }
 
-    /* Halo ambiant subtil style Linear */
+    /* Halo ambiant animé qui s'adapte à la palette choisie */
     .ambient-glow {
       position: fixed;
-      top: -180px;
+      top: -190px;
       left: 50%;
       transform: translateX(-50%);
-      width: 900px;
-      height: 460px;
-      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.55) 0%, rgba(6, 182, 212, 0.25) 40%, transparent 72%);
+      width: 960px;
+      height: 490px;
+      background: radial-gradient(ellipse at center, var(--aurora-a) 0%, var(--aurora-b) 42%, transparent 74%);
       opacity: var(--glow-opacity);
-      filter: blur(70px);
+      filter: blur(74px);
       pointer-events: none;
       z-index: 0;
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+      transition: background 0.4s ease, opacity 0.35s ease;
+    }
+    @keyframes auroraDrift {
+      0%   { transform: translateX(-52%) translateY(0) scale(1); }
+      100% { transform: translateX(-48%) translateY(18px) scale(1.06); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-glow { animation: none !important; }
     }
 
-    /* Cartes Obsidian */
+    /* Cartes Obsidian + Effet Spotlight radial au survol */
     .obs-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--card-shadow);
-      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.25s ease;
     }
 
+    .obs-card-interactive {
+      position: relative;
+      overflow: hidden;
+    }
+    .obs-card-interactive::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--accent-glow), transparent 64%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .obs-card-interactive:hover::after {
+      opacity: 1;
+    }
     .obs-card-interactive:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-color, var(--border-strong));
+      transform: translateY(-3px);
+      border-color: var(--accent-color, var(--accent-border));
       background-color: var(--bg-elevated);
+      box-shadow: var(--card-shadow-hover);
+    }
+    .obs-card-interactive:active {
+      transform: translateY(-1px) scale(0.992);
     }
 
     .obs-glass-header {
       background-color: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    /* Barre de progression de lecture (vue chapitre) */
+    /* Barre de progression de lecture */
     #readProgressWrap {
       position: fixed;
       top: 4rem;
       left: 0;
       right: 0;
-      height: 2.5px;
+      height: 3px;
       z-index: 45;
       pointer-events: none;
       opacity: 0;
@@ -169,7 +428,7 @@
     #readProgressBar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #6366F1 0%, #06B6D4 100%);
+      background: linear-gradient(90deg, var(--accent-1) 0%, var(--accent-2) 100%);
       transition: width 0.08s linear;
     }
 
@@ -210,7 +469,7 @@
     /* Vignettes photo dans les cartes vedettes Physique */
     .feat-photo {
       position: relative;
-      height: 112px;
+      height: 118px;
       overflow: hidden;
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -221,7 +480,7 @@
       transition: transform 0.35s ease;
     }
     .obs-card-interactive:hover .feat-photo img {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
     .feat-photo-fade {
       position: absolute;
@@ -229,11 +488,99 @@
       background: linear-gradient(to top, var(--bg-surface) 0%, transparent 65%);
     }
 
+    /* Studio d'Apparence / Palette Popover */
+    #themeStudioPopover {
+      position: fixed;
+      top: 4.5rem;
+      right: 1rem;
+      z-index: 60;
+      width: min(360px, calc(100vw - 2rem));
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 1.25rem;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
+      padding: 1.15rem;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #themeStudioPopover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .theme-swatch-card {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.85rem;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      text-align: left;
+      transition: border-color 0.18s ease, transform 0.16s ease, background-color 0.18s ease;
+      cursor: pointer;
+    }
+    .theme-swatch-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+    .theme-swatch-card.active {
+      border-color: var(--accent-1);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent-1);
+    }
+    .theme-preview-orb {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      flex: none;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+    .accent-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .accent-dot:hover { transform: scale(1.12); }
+    .accent-dot.active {
+      box-shadow: 0 0 0 2.5px var(--bg-surface), 0 0 0 4.5px currentColor;
+      transform: scale(1.08);
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 0.42rem 0.55rem;
+      border-radius: 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active {
+      background: var(--accent-1);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -4px var(--accent-1);
+    }
+
     /* Drawer latéral du menu ☰ */
     .drawer-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
     }
     .drawer-backdrop.open {
       opacity: 1;
@@ -241,7 +588,7 @@
     }
     .drawer-panel {
       transform: translateX(100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       background-color: var(--bg-surface);
       border-left: 1px solid var(--border-subtle);
     }
@@ -268,236 +615,513 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
-      background: #6366F1;
+      background: var(--accent-1);
       cursor: pointer;
       border: 2px solid var(--bg-surface);
-      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
 
-    /* Animation d'apparition douce des vues */
+    /* Animation d'apparition rapide et nette (jamais terne ni lente) */
     .fade-in {
-      animation: fadeIn 0.28s ease-out forwards;
+      animation: fadeIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0.72; transform: translateY(5px); }
+      to   { opacity: 1;    transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
     }
 
     /* Conteneur Canvas Responsive */
     .sim-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 380px;
+      height: 400px;
       background-color: var(--bg-main);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       overflow: hidden;
     }
     @media (max-width: 640px) {
-      .sim-canvas-wrap {
-        height: 300px;
-      }
+      .sim-canvas-wrap { height: 300px; }
     }
 
-    .chap{display:flex;gap:1rem;align-items:baseline;padding:.85rem 1.1rem;border-bottom:1px solid var(--border-subtle)}
-    summary.chap{cursor:pointer}
-    .n{width:1.75rem;flex:none;font-weight:700}
+    .chap {
+      display: flex;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.16s ease;
+    }
+    .chap:last-child { border-bottom: none; }
+    summary.chap { cursor: pointer; }
+    .n { width: 1.9rem; flex: none; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
 
     /* Animations des icônes (classe .go) */
-    .go svg{overflow:visible}
-    .go [data-ico] svg,[data-ico].go svg{animation:pop .9s ease}
-    @keyframes pop{40%{transform:scale(1.18)}}
-    .go path[pathLength],.go line[pathLength]{stroke-dasharray:1;animation:draw .9s ease both}
-    @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-    .g1{transform-origin:24px 36px}.g2{transform-origin:44px 22px}
-    .go .g1{animation:spin 1.1s linear}
-    .go .g2{animation:spin 1.1s linear reverse}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .go [data-ico="physique"] line:nth-of-type(n+2),[data-ico="physique"].go line:nth-of-type(n+2){animation-delay:.3s}
-    .go [data-ico="chimie"] circle,[data-ico="chimie"].go circle{animation:bulle .9s ease-in-out}
-    @keyframes bulle{50%{transform:translateY(-7px)}}
-    .go [data-ico="info"] circle,[data-ico="info"].go circle,.go [data-ico="maths"] circle,[data-ico="maths"].go circle{transform-box:fill-box;transform-origin:center;animation:noeud .45s ease 2}
-    @keyframes noeud{50%{transform:scale(1.8)}}
-    .go [data-ico] circle:nth-of-type(2){animation-delay:.15s}
-    .go [data-ico] circle:nth-of-type(3){animation-delay:.3s}
-    @media (prefers-reduced-motion:reduce){.go *{animation:none!important}}
+    .go svg { overflow: visible; }
+    .go [data-ico] svg, [data-ico].go svg { animation: pop .9s ease; }
+    @keyframes pop { 40% { transform: scale(1.18); } }
+    .go path[pathLength], .go line[pathLength] { stroke-dasharray: 1; animation: draw .9s ease both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .g1 { transform-origin: 24px 36px; }
+    .g2 { transform-origin: 44px 22px; }
+    .go .g1 { animation: spin 1.1s linear; }
+    .go .g2 { animation: spin 1.1s linear reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .go [data-ico="physique"] line:nth-of-type(n+2), [data-ico="physique"].go line:nth-of-type(n+2) { animation-delay: .3s; }
+    .go [data-ico="chimie"] circle, [data-ico="chimie"].go circle { animation: bulle .9s ease-in-out; }
+    @keyframes bulle { 50% { transform: translateY(-7px); } }
+    .go [data-ico="info"] circle, [data-ico="info"].go circle, .go [data-ico="maths"] circle, [data-ico="maths"].go circle { transform-box: fill-box; transform-origin: center; animation: noeud .45s ease 2; }
+    @keyframes noeud { 50% { transform: scale(1.8); } }
+    .go [data-ico] circle:nth-of-type(2) { animation-delay: .15s; }
+    .go [data-ico] circle:nth-of-type(3) { animation-delay: .3s; }
+    @media (prefers-reduced-motion: reduce) { .go * { animation: none !important; } }
 
     /* Fonds animés par matière */
-    .fond{position:absolute;inset:0;opacity:.17;pointer-events:none}
-    .fond svg{width:100%;height:100%;transform:translate(var(--x,0),var(--y,0)) scale(1.1);transition:transform .2s ease-out}
-    .carte>div:not(.fond):not(.absolute){position:relative;z-index:1}
-    .carte:hover .fond,.carte.go .fond{opacity:.34}
-    .page-fond{position:fixed;inset:0 0 0 auto;width:min(60vw,520px);height:100vh;opacity:.09;z-index:-1}
-    .fond .glisse{animation:glisse 4s linear infinite}
-    .fond .tourne{animation:spin 9s linear infinite}
-    .fond .inverse{animation:spin 6s linear infinite reverse}
-    .fond .monte{animation:monte 4s ease-in infinite}
-    .fond .flux{stroke-dasharray:6 6;animation:flux 1s linear infinite}
-    .carte .fond *{animation-play-state:paused}
-    .carte:hover .fond *,.carte.go .fond *{animation-play-state:running}
-    @keyframes glisse{to{transform:translateX(100px)}}
-    @keyframes monte{from{transform:translateY(60px);opacity:0}30%{opacity:1}to{transform:translateY(-130px);opacity:0}}
-    @keyframes flux{to{stroke-dashoffset:-12}}
-    @media (prefers-reduced-motion:reduce){.fond *{animation:none!important}.fond svg{transform:none}}
+    .fond { position: absolute; inset: 0; opacity: .16; pointer-events: none; }
+    .fond svg { width: 100%; height: 100%; transform: translate(var(--x,0), var(--y,0)) scale(1.1); transition: transform .2s ease-out; }
+    .carte > div:not(.fond):not(.absolute) { position: relative; z-index: 1; }
+    .carte:hover .fond, .carte.go .fond { opacity: .32; }
+    .page-fond { position: fixed; inset: 0 0 0 auto; width: min(56vw, 500px); height: 100vh; opacity: .08; z-index: -1; }
+    .fond .glisse { animation: glisse 4s linear infinite; }
+    .fond .tourne { animation: spin 9s linear infinite; }
+    .fond .inverse { animation: spin 6s linear infinite reverse; }
+    .fond .monte { animation: monte 4s ease-in infinite; }
+    .fond .flux { stroke-dasharray: 6 6; animation: flux 1s linear infinite; }
+    .carte .fond * { animation-play-state: paused; }
+    .carte:hover .fond *, .carte.go .fond * { animation-play-state: running; }
+    @keyframes glisse { to { transform: translateX(100px); } }
+    @keyframes monte { from { transform: translateY(60px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-130px); opacity: 0; } }
+    @keyframes flux { to { stroke-dashoffset: -12; } }
+    @media (prefers-reduced-motion: reduce) { .fond * { animation: none !important; } .fond svg { transform: none; } }
 
-    /* Chapitre : cours, résumé, TD (Ch. 1 et Ch. 2) */
-    .cours{display:flex;flex-direction:column;gap:1rem;max-width:58rem;margin:0 auto;font-size:.93rem;line-height:1.75}
-    .bloc{
+    /* ==========================================================================
+       4. ZONE LECTURE ÉDITORIALE : COURS, RÉSUMÉ, TD & DS (SPACIEUX & LISIBLE)
+       ========================================================================== */
+    .chap-hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--cy, var(--accent-1));
+      border-radius: 1.25rem;
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 1.1rem;
+    }
+    @media (min-width: 640px) {
+      .chap-hero-card { padding: 1.65rem 2rem; }
+    }
+
+    .cours {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      max-width: 66rem;
+      margin: 0 auto;
+      font-family: var(--font-reader);
+      font-size: var(--reader-size);
+      line-height: var(--reader-lh);
+      color: var(--text-primary);
+    }
+
+    /* Uniformise les tailles de texte dans les TD, Cours et DS (fini le texte minuscule !) */
+    .cours .text-sm,
+    .ds-reader-surface .text-sm,
+    .phys-td-card .text-sm,
+    .phys-sec-body {
+      font-family: var(--font-reader);
+      font-size: var(--reader-size) !important;
+      line-height: var(--reader-lh) !important;
+    }
+    .cours .katex,
+    .ds-reader-surface .katex,
+    .phys-sec-body .katex {
+      font-size: 1.07em;
+    }
+
+    .bloc {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--card-shadow);
-      border-radius: 1rem;
-      padding: 1.25rem;
-      scroll-margin-top: 8.5rem;
+      border-radius: 1.15rem;
+      padding: 1.45rem 1.35rem;
+      scroll-margin-top: 8.75rem;
       min-width: 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    @media (min-width:640px){.bloc{padding:1.75rem}}
-    .cours h2{font-size:1.18rem;font-weight:700;margin-bottom:.75rem;color:var(--cy)}
-    .cours h3{font-size:1.01rem;font-weight:600;margin:1.25rem 0 .5rem;color:var(--text-primary)}
-    .cours h4{font-size:.95rem;font-weight:600;margin:1rem 0 .4rem;color:var(--text-primary)}
-    .cours p,.cours ul,.cours ol{margin:.55rem 0}
-    .cours ul{list-style:disc;padding-left:1.35rem}
-    .cours ol{list-style:decimal;padding-left:1.35rem}
-    .cours li{margin:.25rem 0}
-
-    .def,.retenir,.piege,.methode,.exemple{
-      border-radius:.75rem;
-      padding:.8rem 1.05rem;
-      margin:.75rem 0;
-      border-left:3px solid var(--cy);
-      background:var(--tint-cy);
-    }
-    div.def>b:first-child,div.retenir>b:first-child,div.piege>b:first-child,div.methode>b:first-child,div.exemple>b:first-child{
-      display:block;
-      margin-bottom:.25rem;
-      font-size:.82rem;
-      letter-spacing:.04em;
-      text-transform:uppercase;
-    }
-    div.def>b:first-child{color:var(--cy)}
-    .retenir{border-color:#10B981;background:var(--tint-vert)}
-    div.retenir>b:first-child{color:#10B981}
-    .piege,.piege-carte{border-color:#F59E0B}
-    .piege{background:var(--tint-ambre)}
-    div.piege>b:first-child{color:#F59E0B}
-    .piege-carte{border-left:3px solid #F59E0B}
-    .methode{border-color:#A855F7;background:var(--tint-violet)}
-    div.methode>b:first-child{color:#A855F7}
-    .exemple{border-color:#64748B;background:var(--tint-slate)}
-    div.exemple>b:first-child{color:var(--text-secondary)}
-    .res{border:1px solid var(--cy);border-radius:.35rem;padding:.05rem .35rem;font-weight:600}
-
-    .doux,.src{color:var(--text-secondary);font-size:.83rem;font-weight:400}
-    .tab{overflow-x:auto;margin:.8rem 0}
-    .tab table{border-collapse:collapse;width:100%;font-size:.83rem}
-    .tab th,.tab td{border:1px solid var(--border-strong);padding:.45rem .65rem;text-align:left;vertical-align:top}
-    .tab th{background:var(--bg-elevated);font-weight:600}
-    .katex-display{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
-
-    .cours figure{margin:1rem auto;max-width:42rem;text-align:center}
-    .cours figure.petit{max-width:28rem}
-    .cours figure.mini{max-width:22rem}
-    .cours figure img,.cours figure svg{
-      display:block;
-      width:100%;
-      height:auto;
-      border-radius:.75rem;
-      background:#fff;
-    }
-    [data-theme="dark"] .cours figure img,
-    [data-theme="dark"] .cours figure svg{
-      filter:invert(.92) hue-rotate(180deg);
-    }
-    .cours figcaption{
-      margin-top:.45rem;
-      font-size:.8rem;
-      font-style:italic;
-      text-align:center;
-      color:var(--text-secondary);
-    }
-    .cours .figs2{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:1rem;
-      margin:1rem 0;
-      align-items:start;
-    }
-    .cours .figs2 figure{margin:0;max-width:100%}
-    @media (max-width:768px){
-      .cours .figs2{grid-template-columns:1fr}
+    @media (min-width: 640px) {
+      .bloc { padding: 2rem 2.3rem; }
     }
 
-    /* Grille Résumé (2 colonnes desktop, 1 colonne mobile, .large pleine largeur) */
-    .cours.resume{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:1rem;
-      max-width:64rem;
+    /* Carte d'exercice TD / Problème / Partie DS : bande d'accentuation nette */
+    article.bloc.exo,
+    .cours article.bloc,
+    .ds-part-card {
+      border-left: 4px solid var(--cy, var(--accent-1));
     }
-    .cours.resume>.bloc.large{grid-column:1 / -1}
-    @media (max-width:768px){
-      .cours.resume{grid-template-columns:1fr}
+    article.bloc.exo:hover,
+    .cours article.bloc:hover {
+      border-color: var(--border-strong);
+      border-left-color: var(--cy, var(--accent-1));
     }
 
-    .spectre{height:1.1rem;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#2563eb 14%,#06b6d4 27%,#22c55e 42%,#eab308 54%,#f97316 63%,#ef4444 75%,#991b1b)}
-    .spectre-leg{display:flex;justify-content:space-between;gap:.5rem;font-size:.72rem;color:var(--text-secondary);margin-top:.25rem}
-    .cours details{margin:.65rem 0;border:1px solid var(--border-subtle);border-radius:.75rem;padding:.55rem .95rem;background:var(--bg-elevated)}
-    .cours summary{cursor:pointer;font-weight:600}
-    .aide summary{color:#F59E0B}
-    .corr summary,.appli summary{color:#10B981}
-    .appli{border-top:1px solid var(--border-subtle);padding-top:.25rem}
-    .puce{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--border-strong);border-radius:999px;padding:.32rem .82rem;font-size:.78rem;font-weight:500;background:var(--bg-surface);color:var(--text-primary);transition:border-color .18s ease,background-color .18s ease}
-    .puce:hover{border-color:var(--cy)}
-    .barre{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
-    .barre-fixe{position:sticky;top:4.15rem;z-index:20;background:var(--glass-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:.6rem 0;margin-bottom:1rem;border-bottom:1px solid var(--border-subtle)}
-    .cy{--cy:#06B6D4}
-    .ind{--cy:#6366F1}
-    .palier-badge{
-      display:inline-flex;align-items:center;
-      font-family:'JetBrains Mono',monospace;
-      font-size:.68rem;font-weight:700;
-      padding:.15rem .55rem;border-radius:999px;
-      border:1px solid transparent;
+    .exo-head-strip {
+      margin: -1.45rem -1.35rem 1.25rem;
+      padding: 0.9rem 1.35rem;
+      background: var(--exo-head-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 1.15rem 1.15rem 0 0;
     }
-    .palier-p0{background:rgba(16,185,129,0.14);color:#10B981;border-color:rgba(16,185,129,0.35)}
-    .palier-p1{background:rgba(99,102,241,0.14);color:#818CF8;border-color:rgba(99,102,241,0.35)}
-    .palier-p1p,.palier-drive{background:rgba(245,158,11,0.14);color:#F59E0B;border-color:rgba(245,158,11,0.35)}
-    [data-theme="light"] .palier-p1{color:#4F46E5}
-    [data-theme="light"] .palier-p0{color:#059669}
-    [data-theme="light"] .palier-p1p,[data-theme="light"] .palier-drive{color:#B45309}
-    .lm-lesson{
-      border-top: 3px solid #6366F1;
-      scroll-margin-top: 8.5rem;
+    @media (min-width: 640px) {
+      .exo-head-strip {
+        margin: -2rem -2.3rem 1.4rem;
+        padding: 1rem 2.3rem;
+      }
     }
-    .td-divider{
-      display:flex;align-items:center;gap:.75rem;
-      margin:1rem 0 .25rem;
-      padding:.6rem 1rem;
-      border-radius:.85rem;
-      font-family:'JetBrains Mono',monospace;
-      font-size:.76rem;font-weight:700;
-      letter-spacing:.03em;text-transform:uppercase;
-      border:1px solid var(--border-subtle);
+
+    .cours h2 {
+      font-family: var(--font-heading);
+      font-size: 1.36rem;
+      font-weight: 800;
+      line-height: 1.32;
+      margin: 0 0 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--cy, var(--accent-1));
     }
-    .td-div-p0{background:rgba(16,185,129,0.10);color:#10B981;border-color:rgba(16,185,129,0.32)}
-    .td-div-p1{background:rgba(99,102,241,0.10);color:#818CF8;border-color:rgba(99,102,241,0.32)}
-    .td-div-extra{background:rgba(245,158,11,0.10);color:#F59E0B;border-color:rgba(245,158,11,0.32)}
-    [data-theme="light"] .td-div-p0{color:#047857}
-    [data-theme="light"] .td-div-p1{color:#4338CA}
-    [data-theme="light"] .td-div-extra{color:#B45309}
-    [data-theme="light"] .text-violet-300{color:#6D28D9}
-    .line-clamp-2{
-      display:-webkit-box;
-      -webkit-line-clamp:2;
-      -webkit-box-orient:vertical;
-      overflow:hidden;
+    .cours h3 {
+      font-family: var(--font-heading);
+      font-size: 1.14rem;
+      font-weight: 700;
+      line-height: 1.38;
+      margin: 1.45rem 0 0.6rem;
+      color: var(--text-primary);
     }
-    .formules{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 2rem;margin:.9rem 0}
-    .formules>span{max-width:100%;overflow-x:auto;overflow-y:hidden}
-    @media (max-width:640px){.barre-fixe{flex-wrap:nowrap;overflow-x:auto}.barre-fixe .puce{flex:none}}
+    .cours h4 {
+      font-family: var(--font-heading);
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin: 1.15rem 0 0.45rem;
+      color: var(--text-primary);
+    }
+    .cours p { margin: 0.72rem 0; }
+    .cours ul, .cours ol { margin: 0.75rem 0; }
+    .cours ul { list-style: disc; padding-left: 1.5rem; }
+    .cours ol { list-style: decimal; padding-left: 1.55rem; }
+    .cours li { margin: 0.48rem 0; padding-left: 0.15rem; }
+    .cours ol > li::marker {
+      font-weight: 700;
+      font-family: var(--font-heading);
+      color: var(--cy, var(--accent-1));
+    }
+
+    /* Encadrés pédagogiques éditoriaux */
+    .def, .retenir, .piege, .methode, .exemple {
+      border-radius: 0.9rem;
+      padding: 1.05rem 1.3rem;
+      margin: 1.1rem 0;
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--cy, var(--accent-1));
+      background: var(--tint-cy);
+    }
+    div.def > b:first-child,
+    div.retenir > b:first-child,
+    div.piege > b:first-child,
+    div.methode > b:first-child,
+    div.exemple > b:first-child {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    div.def > b:first-child { color: var(--cy, var(--accent-1)); }
+    .retenir { border-left-color: #10B981; background: var(--tint-vert); }
+    div.retenir > b:first-child { color: #10B981; }
+    .piege, .piege-carte { border-left-color: #F59E0B; }
+    .piege { background: var(--tint-ambre); }
+    div.piege > b:first-child { color: #F59E0B; }
+    .piege-carte { border-left: 4px solid #F59E0B; }
+    .methode { border-left-color: #A855F7; background: var(--tint-violet); }
+    div.methode > b:first-child { color: #A855F7; }
+    .exemple { border-left-color: #64748B; background: var(--tint-slate); }
+    div.exemple > b:first-child { color: var(--text-secondary); }
+    .res {
+      border: 1.5px solid var(--cy, var(--accent-1));
+      background: var(--tint-cy);
+      border-radius: 0.45rem;
+      padding: 0.1rem 0.45rem;
+      font-weight: 600;
+    }
+
+    .doux, .src { color: var(--text-secondary); font-size: 0.88rem; font-weight: 400; }
+    .tab { overflow-x: auto; margin: 1.1rem 0; border-radius: 0.85rem; border: 1px solid var(--border-subtle); }
+    .tab table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+    .tab th, .tab td { border-bottom: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); padding: 0.65rem 0.85rem; text-align: left; vertical-align: top; }
+    .tab th:last-child, .tab td:last-child { border-right: none; }
+    .tab tr:last-child td { border-bottom: none; }
+    .tab th { background: var(--bg-elevated); font-family: var(--font-heading); font-weight: 700; }
+    main#appRoot, main#appRoot > section, .ds-reader-surface, .chap-hero-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .cours p, .cours li, .ds-reader-surface p, .ds-reader-surface li {
+      overflow-wrap: break-word;
+    }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.45rem 0; margin: 0.85rem 0; max-width: 100%; }
+
+    /* Figures & Schémas SVG : s'adaptent aux 3 thèmes Sombres et aux 3 thèmes Clairs */
+    .cours figure { margin: 1.35rem auto; max-width: 44rem; text-align: center; }
+    .cours figure.petit { max-width: 30rem; }
+    .cours figure.mini { max-width: 24rem; }
+    .cours figure img, .cours figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.9rem;
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.25);
+    }
+    [data-mode="dark"] .cours figure img,
+    [data-mode="dark"] .cours figure svg {
+      filter: invert(.92) hue-rotate(180deg);
+    }
+    .cours figcaption {
+      margin-top: 0.55rem;
+      font-size: 0.86rem;
+      font-style: italic;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+    .cours .figs2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin: 1.15rem 0;
+      align-items: start;
+    }
+    .cours .figs2 figure { margin: 0; max-width: 100%; }
+    @media (max-width: 768px) { .cours .figs2 { grid-template-columns: 1fr; } }
+
+    /* Grille Résumé (2 colonnes desktop, .large pleine largeur) */
+    .cours.resume {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      max-width: 68rem;
+    }
+    .cours.resume > .bloc.large { grid-column: 1 / -1; }
+    @media (max-width: 768px) { .cours.resume { grid-template-columns: 1fr; } }
+
+    .spectre { height: 1.15rem; border-radius: 999px; background: linear-gradient(90deg,#7c3aed,#2563eb 14%,#06b6d4 27%,#22c55e 42%,#eab308 54%,#f97316 63%,#ef4444 75%,#991b1b); }
+    .spectre-leg { display: flex; justify-content: space-between; gap: .5rem; font-size: .78rem; color: var(--text-secondary); margin-top: .3rem; }
+
+    /* Accordéons Coup de pouce / Corrigé / Démonstration (tactiles & structurés) */
+    .cours details,
+    .ds-reader-surface details {
+      margin: 0.9rem 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.9rem;
+      padding: 0.85rem 1.15rem;
+      background: var(--bg-elevated);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .cours details:hover,
+    .ds-reader-surface details:hover {
+      border-color: var(--border-strong);
+    }
+    .cours details[open],
+    .ds-reader-surface details[open] {
+      padding-bottom: 1.15rem;
+    }
+    .cours summary,
+    .ds-reader-surface summary {
+      cursor: pointer;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.96rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .cours summary::-webkit-details-marker,
+    .ds-reader-surface summary::-webkit-details-marker { display: none; }
+    .cours summary::after,
+    .ds-reader-surface summary::after {
+      content: "▸";
+      font-size: 0.95rem;
+      opacity: 0.6;
+      transition: transform 0.2s ease;
+      flex: none;
+    }
+    .cours details[open] > summary::after,
+    .ds-reader-surface details[open] > summary::after {
+      transform: rotate(90deg);
+      opacity: 1;
+    }
+    details.aide {
+      border-left: 3.5px solid #F59E0B;
+      background: var(--tint-ambre);
+    }
+    details.aide > summary { color: #F59E0B; }
+    details.corr {
+      border-left: 3.5px solid #10B981;
+      background: var(--tint-vert);
+    }
+    details.corr > summary { color: #10B981; }
+    details.appli {
+      border-left: 3.5px solid var(--accent-1);
+      background: var(--accent-soft);
+    }
+    details.appli > summary { color: var(--accent-1); }
+
+    /* Boutons puces & barre d'onglets collante sans espace sous le header */
+    .puce {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: var(--font-ui);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+    .puce:hover {
+      border-color: var(--cy, var(--accent-1));
+      background: var(--bg-elevated);
+    }
+    .puce:active { transform: scale(0.97); }
+    .barre { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .barre-fixe {
+      position: sticky;
+      top: 4rem;
+      z-index: 25;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0.7rem 0.75rem;
+      margin: 0 -0.75rem 1.35rem;
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 0 0 1rem 1rem;
+    }
+
+    .cy  { --cy: #06B6D4; }
+    .ind { --cy: #6366F1; }
+
+    /* Sélecteur de DS (cartes compactes propres en haut de la banque DS) */
+    .ds-tab-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 0.95rem 1.1rem;
+      text-align: left;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .ds-tab-card:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-elevated);
+      transform: translateY(-2px);
+    }
+    .ds-tab-card.active {
+      border-color: var(--ds-acc, var(--accent-1));
+      background: var(--bg-elevated);
+      box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--ds-acc, var(--accent-1));
+    }
+
+    /* Badges Paliers & Dividers TD */
+    .palier-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .palier-p0 { background: rgba(16,185,129,0.14); color: #10B981; border-color: rgba(16,185,129,0.35); }
+    .palier-p1 { background: rgba(99,102,241,0.14); color: #818CF8; border-color: rgba(99,102,241,0.35); }
+    .palier-p1p, .palier-drive { background: rgba(245,158,11,0.14); color: #F59E0B; border-color: rgba(245,158,11,0.35); }
+
+    /* Contraste WCAG AA renforcé pour TOUS les thèmes clairs (Papier, Sépia, Lavande) */
+    [data-mode="light"] .palier-p1 { color: #4338CA; }
+    [data-mode="light"] .palier-p0 { color: #047857; }
+    [data-mode="light"] .palier-p1p, [data-mode="light"] .palier-drive { color: #B45309; }
+    [data-mode="light"] .td-div-p0 { color: #047857; }
+    [data-mode="light"] .td-div-p1 { color: #4338CA; }
+    [data-mode="light"] .td-div-extra { color: #B45309; }
+    [data-mode="light"] .text-violet-300 { color: #6D28D9 !important; }
+    [data-mode="light"] .text-indigo-300 { color: #4338CA !important; }
+    [data-mode="light"] .text-indigo-400 { color: #4F46E5; }
+    [data-mode="light"] .text-cyan-300   { color: #0E7490 !important; }
+    [data-mode="light"] .text-cyan-400   { color: #0891B2; }
+    [data-mode="light"] .text-sky-300    { color: #0369A1 !important; }
+    [data-mode="light"] .text-sky-400    { color: #0284C7; }
+    [data-mode="light"] .text-emerald-300 { color: #047857 !important; }
+    [data-mode="light"] .text-emerald-400 { color: #059669; }
+    [data-mode="light"] .text-amber-400  { color: #B45309; }
+    [data-mode="light"] .text-red-400    { color: #DC2626; }
+    [data-mode="light"] details.aide > summary { color: #B45309; }
+    [data-mode="light"] details.corr > summary { color: #047857; }
+    [data-mode="light"] div.piege > b:first-child { color: #B45309; }
+    [data-mode="light"] div.retenir > b:first-child { color: #047857; }
+    [data-mode="light"] div.def > b:first-child,
+    [data-mode="light"] .cours.cy h2 { color: #0E7490; }
+    [data-mode="light"] .cours.ind h2 { color: #4338CA; }
+    /* Ne pas écraser les badges posés sur photos sombres (.feat-photo) */
+    [data-mode="light"] .feat-photo .text-cyan-300 { color: #67E8F9 !important; }
+    [data-mode="light"] .feat-photo .text-indigo-300 { color: #A5B4FC !important; }
+    [data-mode="light"] .feat-photo .text-emerald-300 { color: #6EE7B7 !important; }
+
+    .lm-lesson {
+      border-top: 3px solid var(--accent-1);
+      scroll-margin-top: 8.75rem;
+    }
+    .td-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.35rem 0 0.35rem;
+      padding: 0.72rem 1.15rem;
+      border-radius: 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.80rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+    }
+    .td-div-p0 { background: rgba(16,185,129,0.10); color: #10B981; border-color: rgba(16,185,129,0.32); }
+    .td-div-p1 { background: rgba(99,102,241,0.10); color: #818CF8; border-color: rgba(99,102,241,0.32); }
+    .td-div-extra { background: rgba(245,158,11,0.10); color: #F59E0B; border-color: rgba(245,158,11,0.32); }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .formules { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 2.25rem; margin: 1rem 0; }
+    .formules > span { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+    @media (max-width: 640px) {
+      .barre-fixe { flex-wrap: nowrap; overflow-x: auto; margin: 0 0 1.2rem; }
+      .barre-fixe .puce { flex: none; }
+      .hero-banner, .maths-banner, .org-banner { padding: 1.25rem !important; }
+    }
 
     /* Pilule Pomodoro flottante persistante */
     #floatingTimer {
@@ -521,18 +1145,15 @@
       pointer-events: none;
     }
 
-    /* Scrollbars modernes (Obsidian Dark & Light) */
+    /* Scrollbars modernes */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg-main); }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
-      border-radius: 999px;
-    }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
     /* Focus clavier accessible */
     :focus-visible {
-      outline: 2px solid #6366F1;
+      outline: 2px solid var(--accent-1);
       outline-offset: 2px;
     }
 
@@ -541,9 +1162,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.42rem 0.78rem;
+      padding: 0.44rem 0.82rem;
       border-radius: 0.75rem;
-      font-size: 0.78rem;
+      font-size: 0.81rem;
       font-weight: 500;
       color: var(--text-secondary);
       border: 1px solid transparent;
@@ -556,14 +1177,12 @@
     }
     .nav-pill.active {
       color: var(--text-primary);
-      background-color: rgba(99, 102, 241, 0.16);
-      border-color: rgba(99, 102, 241, 0.42);
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
       font-weight: 600;
     }
-    [data-theme="light"] .nav-pill.active {
-      color: #4338CA;
-      background-color: rgba(79, 70, 229, 0.1);
-      border-color: rgba(79, 70, 229, 0.32);
+    [data-mode="light"] .nav-pill.active {
+      color: var(--accent-1);
     }
 
     /* Bouton retour en haut flottant */
@@ -572,8 +1191,8 @@
       bottom: 1.25rem;
       right: 1.25rem;
       z-index: 46;
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 2.65rem;
+      height: 2.65rem;
       border-radius: 999px;
       display: flex;
       align-items: center;
@@ -581,11 +1200,12 @@
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       color: var(--text-primary);
-      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.55);
+      font-weight: 700;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.5);
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease, color 0.2s ease;
     }
     #backToTopBtn.visible {
       opacity: 1;
@@ -593,13 +1213,14 @@
       pointer-events: auto;
     }
     #backToTopBtn:hover {
-      border-color: #6366F1;
-      color: #818CF8;
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+      transform: translateY(-2px);
     }
 
     /* Planning hebdomadaire */
     .plan-cell {
-      min-height: 60px;
+      min-height: 62px;
       transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
     .plan-cell:hover {
@@ -608,90 +1229,72 @@
     }
 
     /* ==========================================================================
-       EXTENSION PHYSIQUE (28 CHAPITRES, CALLOUTS, SCHÉMAS SVG, MODALE PDF A4)
-       & BIBLIOTHÈQUE INDÉPENDANTE (1 589 PDF DRIVE)
+       5. EXTENSION PHYSIQUE (28 CHAPITRES, CALLOUTS, SVG, MODALE PDF A4)
+          & BIBLIOTHÈQUE INDÉPENDANTE (1 589 PDF DRIVE)
        ========================================================================== */
-    .phys-sec-body p, .phys-sec-body ul, .phys-sec-body ol { margin: .55rem 0; }
-    .phys-sec-body ul { list-style: disc; padding-left: 1.35rem; }
-    .phys-sec-body ol { list-style: decimal; padding-left: 1.35rem; }
-    .phys-sec-body li { margin: .25rem 0; }
+    .phys-sec-body p, .phys-sec-body ul, .phys-sec-body ol { margin: 0.7rem 0; }
+    .phys-sec-body ul { list-style: disc; padding-left: 1.5rem; }
+    .phys-sec-body ol { list-style: decimal; padding-left: 1.55rem; }
+    .phys-sec-body li { margin: 0.42rem 0; }
     .callout {
-      border-radius: .75rem;
-      padding: .85rem 1.05rem;
-      margin: .8rem 0;
-      border-left: 3px solid #06B6D4;
+      border-radius: 0.9rem;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid #06B6D4;
       background: var(--tint-cy);
     }
-    .callout.thm { border-left-color: #10B981; background: var(--tint-vert); }
+    .callout.thm  { border-left-color: #10B981; background: var(--tint-vert); }
     .callout.demo { border-left-color: #6366F1; background: rgba(99, 102, 241, 0.09); }
     .callout.meth { border-left-color: #A855F7; background: var(--tint-violet); }
     .callout.trap { border-left-color: #F59E0B; background: var(--tint-ambre); }
-    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
     @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
 
     .phys-diag-wrap {
       background: #0B1120;
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: .9rem;
-      padding: .85rem;
+      border-radius: 0.95rem;
+      padding: 1rem;
       overflow-x: auto;
     }
     .phys-diag-wrap svg.diag {
       display: block;
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       height: auto;
       margin: 0 auto;
     }
 
     .bib-row:hover {
-      border-color: rgba(6, 182, 212, 0.48) !important;
+      border-color: var(--accent-border) !important;
       background: var(--bg-hover) !important;
     }
 
     /* Modales PDF A4 & Visionneuse PDF Drive */
-    #phys-pdf-modal {
+    #phys-pdf-modal, #bib-pdf-modal {
       position: fixed;
       inset: 0;
-      z-index: 90;
       display: none;
       flex-direction: column;
-      background: rgba(5, 7, 12, 0.86);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
+    #phys-pdf-modal { z-index: 90; background: rgba(5, 7, 12, 0.86); }
+    #bib-pdf-modal  { z-index: 95; background: rgba(5, 7, 12, 0.90); }
     #phys-pdf-modal.open, #bib-pdf-modal.open { display: flex; }
-    #bib-pdf-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      display: none;
-      flex-direction: column;
-      background: rgba(5, 7, 12, 0.90);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-    #bib-pdf-frame {
-      flex: 1;
-      width: 100%;
-      border: 0;
-      background: #111827;
-    }
+    #bib-pdf-frame { flex: 1; width: 100%; border: 0; background: #111827; }
     .pdf-modal-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: .6rem;
-      padding: .75rem 1.25rem;
+      gap: 0.6rem;
+      padding: 0.75rem 1.25rem;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-strong);
     }
-    .pdf-modal-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1.5rem 1rem 2.5rem;
-    }
+    .pdf-modal-scroll { flex: 1; overflow-y: auto; padding: 1.5rem 1rem 2.5rem; }
     #phys-pdf-sheet {
       max-width: 210mm;
       margin: 0 auto;
@@ -703,16 +1306,7 @@
       font-size: 12.5px;
       line-height: 1.62;
     }
-    #phys-pdf-sheet .pdf-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 2px solid #0F172A;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
+    #phys-pdf-sheet .pdf-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 2px solid #0F172A; padding-bottom: 8px; margin-bottom: 12px; }
     #phys-pdf-sheet .pdf-brand { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #0E7490; }
     #phys-pdf-sheet .pdf-sub { font-size: 11px; color: #475569; }
     #phys-pdf-sheet .pdf-badge { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ECFEFF; color: #0E7490; border: 1px solid #A5F3FC; }
@@ -746,13 +1340,13 @@
       background: #0D1117;
       color: #E6EDF3;
       border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: .75rem;
-      padding: .85rem 1rem;
+      border-radius: 0.85rem;
+      padding: 0.95rem 1.15rem;
       overflow-x: auto;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .8rem;
-      line-height: 1.55;
-      margin: .75rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      margin: 0.85rem 0;
     }
     #phys-pdf-sheet pre.code-block {
       background: #F8FAFC;
@@ -781,13 +1375,14 @@
     }
 
     /* ==========================================================================
-       IMPRESSION PROPRE (@media print)
+       6. IMPRESSION PROPRE (@media print)
        ========================================================================== */
     @media print {
       header,
       footer,
       #drawerBackdrop,
       #drawerPanel,
+      #themeStudioPopover,
       #readProgressWrap,
       #floatingTimer,
       #backToTopBtn,
@@ -799,52 +1394,17 @@
       .no-print {
         display: none !important;
       }
-      body.pdf-modal-open main#appRoot {
-        display: none !important;
-      }
-      body.pdf-modal-open #phys-pdf-modal {
-        position: static !important;
-        display: block !important;
-        background: #FFFFFF !important;
-      }
-      body.pdf-modal-open .pdf-modal-scroll {
-        padding: 0 !important;
-        overflow: visible !important;
-      }
-      body.pdf-modal-open #phys-pdf-sheet {
-        box-shadow: none !important;
-        padding: 0 !important;
-        max-width: 100% !important;
-      }
-      body {
-        background: #FFFFFF !important;
-        color: #0F172A !important;
-        background-image: none !important;
-      }
-      main#appRoot {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .obs-card, .bloc {
-        background: #FFFFFF !important;
-        color: #0F172A !important;
-        border: 1px solid #CBD5E1 !important;
-        box-shadow: none !important;
-        break-inside: avoid;
-      }
-      .cours figure img, .cours figure svg {
-        filter: none !important;
-      }
-      .cours details {
-        border-color: #CBD5E1 !important;
-        background: #F8FAFC !important;
-      }
-      .def, .retenir, .piege, .methode, .exemple {
-        background: #F8FAFC !important;
-      }
+      body.pdf-modal-open main#appRoot { display: none !important; }
+      body.pdf-modal-open #phys-pdf-modal { position: static !important; display: block !important; background: #FFFFFF !important; }
+      body.pdf-modal-open .pdf-modal-scroll { padding: 0 !important; overflow: visible !important; }
+      body.pdf-modal-open #phys-pdf-sheet { box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+      body { background: #FFFFFF !important; color: #0F172A !important; background-image: none !important; }
+      main#appRoot { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .obs-card, .bloc { background: #FFFFFF !important; color: #0F172A !important; border: 1px solid #CBD5E1 !important; box-shadow: none !important; break-inside: avoid; }
+      .cours figure img, .cours figure svg { filter: none !important; }
+      .cours details { border-color: #CBD5E1 !important; background: #F8FAFC !important; }
+      .def, .retenir, .piege, .methode, .exemple { background: #F8FAFC !important; }
     }
-
   </style>
 </head>
 <body class="obsidian-grid relative selection:bg-indigo-500/30">
@@ -898,15 +1458,23 @@
         </button>
 
         <button id="headerOrgBtn" onclick="navigate('organisation')" title="Organisation, Pomodoro & Planning MPSI"
-                class="lg:hidden px-2.5 py-2 rounded-xl border transition-colors flex items-center gap-1.5 text-xs font-medium hover:border-indigo-400/60"
+                class="hidden sm:flex lg:hidden px-2.5 py-2 rounded-xl border transition-colors items-center gap-1.5 text-xs font-medium hover:border-indigo-400/60"
                 style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);">
           <span aria-hidden="true">⏱</span>
-          <span class="hidden sm:inline">Org</span>
+          <span>Org</span>
         </button>
 
-        <!-- Bouton Switch Sombre / Clair -->
-        <button id="themeToggleBtn" onclick="toggleTheme()" title="Changer de thème (Sombre / Clair)"
-                class="p-2.5 rounded-xl border transition-colors flex items-center justify-center hover:border-indigo-400/50"
+        <!-- Bouton Studio Apparence (6 Thèmes · 6 Palettes · Police · Taille) -->
+        <button id="themeStudioBtn" onclick="toggleThemeStudio(event)" title="Thèmes, palette de couleurs & style d'écriture"
+                class="px-2.5 sm:px-3 py-2 rounded-xl border transition-colors flex items-center gap-1.5 text-xs font-semibold hover:border-indigo-400/60"
+                style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);">
+          <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2));"></span>
+          <span class="hidden sm:inline">Thèmes</span>
+        </button>
+
+        <!-- Bouton Switch Rapide Sombre / Clair -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" title="Basculer Sombre / Clair"
+                class="hidden sm:flex p-2.5 rounded-xl border transition-colors items-center justify-center hover:border-indigo-400/50"
                 style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">
           <svg id="iconSun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -930,6 +1498,85 @@
       </div>
     </div>
   </header>
+
+  <!-- ========================================================================
+       STUDIO D'APPARENCE (6 THÈMES · 6 PALETTES · POLICE · TAILLE DE LECTURE)
+       ======================================================================== -->
+  <div id="themeStudioPopover" class="no-print" role="dialog" aria-label="Personnaliser le thème et la lecture">
+    <div class="flex items-center justify-between pb-3 mb-3 border-b" style="border-color: var(--border-subtle);">
+      <div>
+        <p class="text-[10px] font-mono-code uppercase tracking-widest font-bold" style="color: var(--accent-1);">Studio d’Apparence</p>
+        <p class="text-sm font-bold" style="color: var(--text-primary);">Thèmes, Palette &amp; Lecture</p>
+      </div>
+      <button onclick="toggleThemeStudio(null, false)" aria-label="Fermer le studio"
+              class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs hover:border-indigo-400"
+              style="border-color: var(--border-subtle); color: var(--text-secondary);">✕</button>
+    </div>
+
+    <!-- 6 Thèmes visuels -->
+    <div class="mb-3.5">
+      <p class="text-[10px] font-mono-code uppercase tracking-wider mb-2" style="color: var(--text-muted);">Thème d’ambiance</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button data-theme-pick="dark" onclick="applyTheme('dark')" class="theme-swatch-card">
+          <span class="theme-preview-orb" style="background: linear-gradient(135deg, #090A0F 50%, #6366F1 50%);"></span>
+          <span class="min-w-0"><span class="block text-xs font-bold leading-tight">Obsidian</span><span class="block text-[10px]" style="color:var(--text-muted)">Sombre pur</span></span>
+        </button>
+        <button data-theme-pick="midnight" onclick="applyTheme('midnight')" class="theme-swatch-card">
+          <span class="theme-preview-orb" style="background: linear-gradient(135deg, #060B18 50%, #38BDF8 50%);"></span>
+          <span class="min-w-0"><span class="block text-xs font-bold leading-tight">Minuit Royal</span><span class="block text-[10px]" style="color:var(--text-muted)">Bleu saphir</span></span>
+        </button>
+        <button data-theme-pick="forest" onclick="applyTheme('forest')" class="theme-swatch-card">
+          <span class="theme-preview-orb" style="background: linear-gradient(135deg, #06100D 50%, #10B981 50%);"></span>
+          <span class="min-w-0"><span class="block text-xs font-bold leading-tight">Émeraude</span><span class="block text-[10px]" style="color:var(--text-muted)">Sombre zen</span></span>
+        </button>
+        <button data-theme-pick="light" onclick="applyTheme('light')" class="theme-swatch-card">
+          <span class="theme-preview-orb" style="background: linear-gradient(135deg, #F6F8FC 50%, #4F46E5 50%); border-color: rgba(15,23,42,0.18);"></span>
+          <span class="min-w-0"><span class="block text-xs font-bold leading-tight">Papier Ivoire</span><span class="block text-[10px]" style="color:var(--text-muted)">Clair net</span></span>
+        </button>
+        <button data-theme-pick="sepia" onclick="applyTheme('sepia')" class="theme-swatch-card">
+          <span class="theme-preview-orb" style="background: linear-gradient(135deg, #F7F1E3 50%, #D97706 50%); border-color: rgba(68,50,28,0.2);"></span>
+          <span class="min-w-0"><span class="block text-xs font-bold leading-tight">Sépia Livre</span><span class="block text-[10px]" style="color:var(--text-muted)">Anti-fatigue</span></span>
+        </button>
+        <button data-theme-pick="lavender" onclick="applyTheme('lavender')" class="theme-swatch-card">
+          <span class="theme-preview-orb" style="background: linear-gradient(135deg, #F4F3FC 50%, #8B5CF6 50%); border-color: rgba(49,46,129,0.2);"></span>
+          <span class="min-w-0"><span class="block text-xs font-bold leading-tight">Aurore</span><span class="block text-[10px]" style="color:var(--text-muted)">Clair lavande</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 6 Palettes de couleur d'accent -->
+    <div class="mb-3.5">
+      <p class="text-[10px] font-mono-code uppercase tracking-wider mb-2" style="color: var(--text-muted);">Couleur d’accentuation</p>
+      <div class="flex items-center justify-between gap-2 px-1">
+        <button data-accent-pick="indigo"  onclick="applyAccent('indigo')"  class="accent-dot" style="background:#6366F1;color:#6366F1" title="Indigo"></button>
+        <button data-accent-pick="cyan"    onclick="applyAccent('cyan')"    class="accent-dot" style="background:#06B6D4;color:#06B6D4" title="Cyan"></button>
+        <button data-accent-pick="emerald" onclick="applyAccent('emerald')" class="accent-dot" style="background:#10B981;color:#10B981" title="Émeraude"></button>
+        <button data-accent-pick="amber"   onclick="applyAccent('amber')"   class="accent-dot" style="background:#F59E0B;color:#F59E0B" title="Ambre"></button>
+        <button data-accent-pick="rose"    onclick="applyAccent('rose')"    class="accent-dot" style="background:#EC4899;color:#EC4899" title="Rose"></button>
+        <button data-accent-pick="violet"  onclick="applyAccent('violet')"  class="accent-dot" style="background:#8B5CF6;color:#8B5CF6" title="Violet"></button>
+      </div>
+    </div>
+
+    <!-- Style d'écriture (Police de lecture) -->
+    <div class="mb-3.5">
+      <p class="text-[10px] font-mono-code uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Style d’écriture (Cours / TD / DS)</p>
+      <div class="flex gap-1 p-1 rounded-xl border" style="background: var(--bg-main); border-color: var(--border-subtle);">
+        <button data-font-pick="sans"    onclick="applyFont('sans')"    class="seg-btn">Moderne</button>
+        <button data-font-pick="serif"   onclick="applyFont('serif')"   class="seg-btn" style="font-family:'Source Serif 4',serif">Livre Serif</button>
+        <button data-font-pick="jakarta" onclick="applyFont('jakarta')" class="seg-btn">Géométrique</button>
+      </div>
+    </div>
+
+    <!-- Taille du texte -->
+    <div>
+      <p class="text-[10px] font-mono-code uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Taille de lecture</p>
+      <div class="flex gap-1 p-1 rounded-xl border" style="background: var(--bg-main); border-color: var(--border-subtle);">
+        <button data-size-pick="sm" onclick="applyFontSize('sm')" class="seg-btn">A− Compact</button>
+        <button data-size-pick="md" onclick="applyFontSize('md')" class="seg-btn">A Confort</button>
+        <button data-size-pick="lg" onclick="applyFontSize('lg')" class="seg-btn">A+ Grand</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================================================
        MENU LATÉRAL DROIT (OUVERT VIA LES TROIS TRAITS ☰)
@@ -40284,29 +40931,33 @@ const MECA_QUIZ_EXTRA = [
             </div>
           </div>
 
-          <p class="text-xs font-mono-code uppercase tracking-wider text-cyan-400">${chap.numLabel}</p>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">${chap.titre}</h1>
-
-          <!-- Mini barre de maîtrise du chapitre + Extraction PDF original -->
-          <div class="obs-card rounded-2xl p-3.5 sm:p-4 mb-3 flex flex-wrap items-center justify-between gap-3 no-print">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-mono-code uppercase tracking-wider mr-1" style="color: var(--text-muted);">Maîtrise (${mp.pct}%)</span>
-              ${MASTERY_KEYS.map(k => {
-                const checked = !!mastery[k.id];
-                return `
-                  <button onclick="toggleMastery('${chap.id}', '${k.id}')"
-                          aria-pressed="${checked}"
-                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-all"
-                          style="${checked
-                            ? 'background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.5); color: #10B981;'
-                            : 'background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary);'}">
-                    <span>${checked ? '☑' : '☐'}</span>
-                    <span>${k.label}</span>
-                  </button>
-                `;
-              }).join('')}
+          <!-- En-tête Chapitre unifié (Titre + Maîtrise + Extraction PDF) -->
+          <div class="chap-hero-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <p class="text-xs font-mono-code uppercase tracking-wider font-semibold text-cyan-400">${chap.numLabel}</p>
+              <span class="text-xs font-mono-code font-semibold" style="color: var(--text-muted);">Maîtrise : ${mp.pct}%</span>
             </div>
-            ${pdfActionHtml}
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">${chap.titre}</h1>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t no-print" style="border-color: var(--border-subtle);">
+              <div class="flex flex-wrap items-center gap-2">
+                ${MASTERY_KEYS.map(k => {
+                  const checked = !!mastery[k.id];
+                  return `
+                    <button onclick="toggleMastery('${chap.id}', '${k.id}')"
+                            aria-pressed="${checked}"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all"
+                            style="${checked
+                              ? 'background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.5); color: #10B981;'
+                              : 'background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary);'}">
+                      <span>${checked ? '☑' : '☐'}</span>
+                      <span>${k.label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${pdfActionHtml}
+            </div>
           </div>
 
           ${pdfShelfHtml}
@@ -40363,9 +41014,9 @@ const MECA_QUIZ_EXTRA = [
         const dureeHtml = a.dataset.duree
           ? `<span class="text-xs font-mono-code px-2 py-0.5 rounded-full border" style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)">⏱ ${a.dataset.duree}</span>`
           : '';
-        a.insertAdjacentHTML('afterbegin', `<div class="barre mb-2.5">
-          <span class="text-xs font-mono-code font-semibold text-cyan-400">${type.toUpperCase()} ${num}</span>
-          <span class="text-amber-400" aria-label="Difficulté ${niv} sur ${maxStars}">${'★'.repeat(niv)}<span class="opacity-25">${'★'.repeat(Math.max(0, maxStars - niv))}</span></span>
+        a.insertAdjacentHTML('afterbegin', `<div class="exo-head-strip barre">
+          <span class="text-xs font-mono-code font-bold text-cyan-400 tracking-wide">${type.toUpperCase()} ${num}</span>
+          <span class="text-amber-400 text-sm" aria-label="Difficulté ${niv} sur ${maxStars}">${'★'.repeat(niv)}<span class="opacity-25">${'★'.repeat(Math.max(0, maxStars - niv))}</span></span>
           ${dureeHtml}
           <button class="puce ml-auto no-print" onclick="ouvrirChapitre('${chapId}','cours','${a.dataset.cours}')">📖 Cours ${a.dataset.ref}</button></div>`);
         if (a.dataset.avant) {
@@ -40648,7 +41299,7 @@ const MECA_QUIZ_EXTRA = [
       openSubject('physique', 'ds');
       if (dsId) {
         setTimeout(() => {
-          const el = document.getElementById(`ds-card-${dsId}`);
+          const el = document.getElementById(`ds-sheet-${dsId}`) || document.getElementById(`ds-card-${dsId}`);
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 60);
       }
@@ -40659,7 +41310,7 @@ const MECA_QUIZ_EXTRA = [
       openSubject('maths', 'ds');
       if (dsId) {
         setTimeout(() => {
-          const el = document.getElementById(`ds-card-${dsId}`);
+          const el = document.getElementById(`ds-sheet-${dsId}`) || document.getElementById(`ds-card-${dsId}`);
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 60);
       }
@@ -41229,8 +41880,8 @@ const MECA_QUIZ_EXTRA = [
           const exNum = ex.num != null ? ex.num : (ex._idx + 1);
           return `
             <article class="bloc space-y-3" id="meca-ex-${exNum}"
-                     style="${isDone ? 'border-color:rgba(16,185,129,0.48)' : ''}">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+                     style="${isDone ? 'border-left-color:#10B981' : ''}">
+              <div class="exo-head-strip flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono-code text-xs font-bold" style="color:${accent}">EXERCICE ${exNum}</span>
                   <span class="text-sm text-amber-500 leading-none" aria-label="Difficulté ${lv.n} sur 3">${lv.stars}</span>
@@ -41491,52 +42142,54 @@ const MECA_QUIZ_EXTRA = [
             </div>
           </div>
 
-          <!-- En-tête Chapitre Mécanique -->
-          <div class="flex flex-wrap items-center gap-2 mb-1.5">
-            <span class="text-[11px] font-mono-code font-bold uppercase px-2.5 py-0.5 rounded-full"
-                  style="background:${accent}1f;color:${accent};border:1px solid ${accent}44">
-              ${ch.pole || 'Mécanique MPSI'}
-            </span>
-            <span class="text-xs font-mono-code uppercase tracking-wider" style="color:${accent}">
-              Physique MPSI · Mécanique · Chapitre ${num} / 8
-            </span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2" style="color:var(--text-primary)">${ch.titre}</h1>
-          ${ch.summary ? `<p class="text-xs sm:text-sm mb-4 max-w-3xl leading-relaxed" style="color:var(--text-secondary)">${ch.summary}</p>` : ''}
-
-          <!-- Barre de Maîtrise du Chapitre + Statistiques + Imprimer -->
-          <div class="obs-card rounded-2xl p-3.5 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-3 no-print">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-mono-code uppercase tracking-wider mr-1" style="color:var(--text-muted)">Maîtrise (${mp.pct}%)</span>
-              ${MECA_MASTERY_KEYS.map(k => {
-                const checked = !!(mp.data && mp.data[k.id]);
-                return `
-                  <button onclick="toggleMecaMastery(${num}, '${k.id}')"
-                          aria-pressed="${checked}"
-                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-all"
-                          style="${checked
-                            ? 'background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.5);color:#10B981'
-                            : 'background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)'}">
-                    <span>${checked ? '☑' : '☐'}</span>
-                    <span>${k.label}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="hidden sm:inline text-[11px] font-mono-code" style="color:var(--text-muted)">
-                ${videos.length} vidéos · ${ep.done}/${ep.total} TD
+          <!-- En-tête Chapitre Mécanique unifié (Titre + Maîtrise + Export PDF A4) -->
+          <div class="chap-hero-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-mono-code font-bold uppercase px-2.5 py-0.5 rounded-full"
+                      style="background:${accent}1f;color:${accent};border:1px solid ${accent}44">
+                  ${ch.pole || 'Mécanique MPSI'}
+                </span>
+                <span class="text-xs font-mono-code uppercase tracking-wider font-semibold" style="color:${accent}">
+                  Physique MPSI · Mécanique · Chapitre ${num} / 8
+                </span>
+              </div>
+              <span class="text-xs font-mono-code font-semibold" style="color:var(--text-muted)">
+                Maîtrise : ${mp.pct}% · ${videos.length} vidéos · ${ep.done}/${ep.total} TD
               </span>
-              <button onclick="if(typeof openPhysPdf==='function') openPhysPdf('p3-${num}','cours'); else window.print();"
-                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white shadow hover:brightness-110 transition-all"
-                      style="background:linear-gradient(135deg,#0891B2,#06B6D4)">
-                <span>⬇</span><span>PDF A4</span>
-              </button>
-              <button onclick="window.print()"
-                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium hover:border-cyan-400/60 transition-colors"
-                      style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)">
-                <span>🖨</span><span>Imprimer</span>
-              </button>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2" style="color:var(--text-primary)">${ch.titre}</h1>
+            ${ch.summary ? `<p class="text-sm mb-4 max-w-4xl leading-relaxed" style="color:var(--text-secondary)">${ch.summary}</p>` : ''}
+
+            <div class="pt-3.5 border-t flex flex-wrap items-center justify-between gap-3 no-print" style="border-color:var(--border-subtle)">
+              <div class="flex flex-wrap items-center gap-2">
+                ${MECA_MASTERY_KEYS.map(k => {
+                  const checked = !!(mp.data && mp.data[k.id]);
+                  return `
+                    <button onclick="toggleMecaMastery(${num}, '${k.id}')"
+                            aria-pressed="${checked}"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all"
+                            style="${checked
+                              ? 'background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.5);color:#10B981'
+                              : 'background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)'}">
+                      <span>${checked ? '☑' : '☐'}</span>
+                      <span>${k.label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="if(typeof openPhysPdf==='function') openPhysPdf('p3-${num}','cours'); else window.print();"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white shadow hover:brightness-110 transition-all"
+                        style="background:linear-gradient(135deg,#0891B2,#06B6D4)">
+                  <span>⬇</span><span>PDF A4</span>
+                </button>
+                <button onclick="window.print()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium hover:border-cyan-400/60 transition-colors"
+                        style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)">
+                  <span>🖨</span><span>Imprimer</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -41860,6 +42513,13 @@ const MECA_QUIZ_EXTRA = [
       _syncDsToggleBtn(dsId, det.open);
     }
 
+    function selectActiveDs(dsId) {
+      mecaState.activeDsId = dsId;
+      render();
+      const el = document.getElementById(`ds-sheet-${dsId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function renderDsBank(dsList, accent, subjectContext) {
       const list = Array.isArray(dsList) ? dsList : [];
       const ctx = subjectContext || 'physique';
@@ -41879,16 +42539,16 @@ const MECA_QUIZ_EXTRA = [
           filtered = list.filter(ds => _dsNormalizeDomaine(ds) === 'mecanique');
         }
         physFilterHtml = `
-          <div class="flex flex-wrap items-center gap-2 mb-5 no-print">
+          <div class="flex flex-wrap items-center gap-2 no-print">
             ${[
               ['all', `Tous les DS (${list.length})`],
               ['optique', `🔭 Optique (${optCount})`],
               ['mecanique', `⚙ Mécanique (${mecaCount})`]
             ].map(([fid, flabel]) => `
               <button onclick="mecaState.dsPhysFilter='${fid}'; mecaState.activeDsId=null; render()"
-                      class="px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors"
+                      class="px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-colors"
                       style="${mecaState.dsPhysFilter === fid
-                        ? `background:${acc};border-color:${acc};color:#FFFFFF;font-weight:700`
+                        ? `background:${acc};border-color:${acc};color:#FFFFFF`
                         : 'background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-secondary)'}">
                 ${flabel}
               </button>
@@ -41906,178 +42566,181 @@ const MECA_QUIZ_EXTRA = [
         `;
       }
 
-      const cardsHtml = filtered.length ? filtered.map((ds, dsIdx) => {
-        const sections = Array.isArray(ds.sections) ? ds.sections : (Array.isArray(ds.parties) ? ds.parties : []);
-        const isOpen = mecaState.activeDsId
-          ? String(mecaState.activeDsId) === String(ds.id)
-          : (filtered.length === 1 || dsIdx === 0);
-        const dom = ctx === 'physique' ? _dsNormalizeDomaine(ds) : 'maths';
-        const cardAcc = ctx === 'maths'
-          ? '#6366F1'
-          : (dom === 'optique' ? '#06B6D4' : '#F59E0B');
-        const marocLabel = typeof ds.programmeMaroc === 'string' && ds.programmeMaroc.trim()
-          ? ds.programmeMaroc.trim()
-          : 'CPGE Maroc · CNC';
-        const showNiveauBadge = !!(ds.niveau && _mecaNorm(ds.niveau) !== _mecaNorm(marocLabel));
-
-        const sectionsHtml = sections.map((sec, sIdx) => {
-          const rawPts = sec.pts != null && sec.pts !== '' ? sec.pts : sec.points;
-          const ptsText = rawPts != null && rawPts !== ''
-            ? (typeof rawPts === 'number' ? `${rawPts} pts` : String(rawPts))
-            : '';
-          const typeLabel = sec.type || `Partie ${sIdx + 1}`;
-          return `
-            <div class="bloc space-y-3" style="margin:0">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b"
-                   style="border-color:var(--border-subtle)">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono-code text-xs font-bold uppercase" style="color:${cardAcc}">${typeLabel}</span>
-                  ${_renderDsSectionStars(sec.niv)}
-                  ${sec.dureeEstimee ? `<span class="text-[11px] font-mono-code px-2 py-0.5 rounded-full border" style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)">⏱ ${sec.dureeEstimee}</span>` : ''}
-                </div>
-                ${ptsText ? `
-                  <span class="text-[11px] font-mono-code font-bold px-2.5 py-0.5 rounded-full"
-                        style="background:${cardAcc}1f;color:${cardAcc};border:1px solid ${cardAcc}44">
-                    ${_mecaEscAttr(ptsText)}
-                  </span>
-                ` : ''}
-              </div>
-
-              ${sec.titre ? `<h4 class="text-sm sm:text-base font-bold" style="margin:0.15rem 0;color:var(--text-primary)">${sec.titre}</h4>` : ''}
-              <div class="text-sm leading-relaxed space-y-2">${sec.enonce || ''}</div>
-
-              ${sec.aide ? `
-                <details class="aide">
-                  <summary>💡 Coup de pouce</summary>
-                  <div class="mt-2.5 text-sm leading-relaxed space-y-2">${sec.aide}</div>
-                </details>
-              ` : ''}
-
-              ${sec.corrige ? `
-                <details class="corr">
-                  <summary>✅ Corrigé complet rédigé</summary>
-                  <div class="mt-2.5 text-sm leading-relaxed space-y-2">${sec.corrige}</div>
-                </details>
-              ` : ''}
-            </div>
-          `;
-        }).join('');
-
+      if (!filtered.length) {
         return `
-          <article class="obs-card rounded-2xl p-5 sm:p-6 space-y-4" id="ds-card-${_mecaEscAttr(ds.id)}"
-                   style="scroll-margin-top:5.5rem;border-top:3px solid ${cardAcc}">
-            <!-- Badges Code, Durée, Barème, CPGE Maroc / CNC -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-mono-code font-bold px-2.5 py-0.5 rounded-full"
-                      style="background:${cardAcc}22;color:${cardAcc};border:1px solid ${cardAcc}44">
-                  ${_mecaEscAttr(ds.code || `DS ${String(dsIdx + 1).padStart(2, '0')}`)}
+          <div class="obs-card rounded-2xl p-8 text-center space-y-3">
+            <p class="text-sm" style="color:var(--text-secondary)">Aucun DS Type pour ce filtre.</p>
+            <button onclick="mecaState.dsPhysFilter='all'; render()" class="puce text-xs">Afficher tous les DS (${list.length})</button>
+          </div>
+        `;
+      }
+
+      // DS actif sélectionné (toujours 1 sujet focalisé pour une lecture claire, sans encombrement !)
+      const activeDs = filtered.find(d => String(d.id) === String(mecaState.activeDsId)) || filtered[0];
+      const activeDom = ctx === 'physique' ? _dsNormalizeDomaine(activeDs) : 'maths';
+      const cardAcc = ctx === 'maths' ? '#6366F1' : (activeDom === 'optique' ? '#06B6D4' : '#F59E0B');
+      const sections = Array.isArray(activeDs.sections) ? activeDs.sections : (Array.isArray(activeDs.parties) ? activeDs.parties : []);
+      const marocLabel = typeof activeDs.programmeMaroc === 'string' && activeDs.programmeMaroc.trim()
+        ? activeDs.programmeMaroc.trim()
+        : 'CPGE Maroc · CNC';
+      const showNiveauBadge = !!(activeDs.niveau && _mecaNorm(activeDs.niveau) !== _mecaNorm(marocLabel));
+
+      // 1. Grille sélectrice propre des DS (clic 1 fois -> bascule instantanément la feuille active)
+      const gridCols = filtered.length >= 4 ? 'lg:grid-cols-4' : (filtered.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2');
+      const selectorHtml = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 ${gridCols} gap-3 no-print">
+          ${filtered.map((ds, idx) => {
+            const isSel = String(ds.id) === String(activeDs.id);
+            const dom = ctx === 'physique' ? _dsNormalizeDomaine(ds) : 'maths';
+            const dAcc = ctx === 'maths' ? '#6366F1' : (dom === 'optique' ? '#06B6D4' : '#F59E0B');
+            const secCount = (Array.isArray(ds.sections) ? ds.sections : (Array.isArray(ds.parties) ? ds.parties : [])).length;
+            return `
+              <button onclick="selectActiveDs('${_mecaEscJs(ds.id)}')"
+                      class="ds-tab-card ${isSel ? 'active' : ''}"
+                      style="--ds-acc:${dAcc}">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[11px] font-mono-code font-bold px-2 py-0.5 rounded-full"
+                        style="background:${dAcc}20;color:${dAcc}">
+                    ${_mecaEscAttr(ds.code || `DS ${String(idx + 1).padStart(2, '0')}`)}
+                  </span>
+                  <span class="text-[11px] font-mono-code" style="color:var(--text-muted)">
+                    ⏱ ${ds.duree || '3h'} · ${ds.bareme || '20 pts'}
+                  </span>
+                </div>
+                <p class="text-sm font-bold leading-snug line-clamp-2" style="color:var(--text-primary)">${ds.titre || 'Devoir Surveillé'}</p>
+                <p class="text-[11px] font-mono-code mt-1.5" style="color:${isSel ? dAcc : 'var(--text-muted)'}">
+                  ${isSel ? '● Sujet ouvert ci-dessous' : `${secCount} parties · Ouvrir →`}
+                </p>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // 2. Pilules de saut rapide vers chaque partie du DS actif
+      const partJumpBar = `
+        <div class="barre justify-center no-print">
+          ${sections.map((sec, sIdx) => {
+            const rawPts = sec.pts != null && sec.pts !== '' ? sec.pts : sec.points;
+            const ptsStr = rawPts ? ` · ${typeof rawPts === 'number' ? rawPts + ' pts' : rawPts}` : '';
+            const lbl = `${sec.type || `Partie ${sIdx + 1}`}${ptsStr}`;
+            return `<button class="puce" onclick="mecaScrollTo('ds-part-${_mecaEscJs(activeDs.id)}-${sIdx}')">${_mecaEscAttr(lbl)}</button>`;
+          }).join('')}
+        </div>
+      `;
+
+      // 3. Cartes éditoriales spacieuses pour chaque Exercice / Problème du DS actif
+      const sectionsHtml = sections.map((sec, sIdx) => {
+        const rawPts = sec.pts != null && sec.pts !== '' ? sec.pts : sec.points;
+        const ptsText = rawPts != null && rawPts !== ''
+          ? (typeof rawPts === 'number' ? `${rawPts} pts` : String(rawPts))
+          : '';
+        const typeLabel = sec.type || `Partie ${sIdx + 1}`;
+        return `
+          <article id="ds-part-${_mecaEscAttr(activeDs.id)}-${sIdx}" class="bloc ds-part-card" style="--cy:${cardAcc}">
+            <div class="exo-head-strip flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-mono-code text-xs font-bold uppercase tracking-wider" style="color:${cardAcc}">${typeLabel}</span>
+                ${_renderDsSectionStars(sec.niv)}
+                ${sec.dureeEstimee ? `<span class="text-xs font-mono-code px-2.5 py-0.5 rounded-full border" style="background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-secondary)">⏱ ${sec.dureeEstimee}</span>` : ''}
+              </div>
+              ${ptsText ? `
+                <span class="text-xs font-mono-code font-bold px-3 py-0.5 rounded-full"
+                      style="background:${cardAcc}1f;color:${cardAcc};border:1px solid ${cardAcc}44">
+                  ${_mecaEscAttr(ptsText)}
                 </span>
-                ${ds.duree ? `
-                  <span class="text-[11px] font-mono-code px-2.5 py-0.5 rounded-full border"
-                        style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)">
-                    ⏱ ${ds.duree}
-                  </span>
-                ` : ''}
-                ${ds.bareme ? `
-                  <span class="text-[11px] font-mono-code px-2.5 py-0.5 rounded-full border"
-                        style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)">
-                    🎯 ${ds.bareme}
-                  </span>
-                ` : ''}
-                <span class="palier-badge palier-p0">${_mecaEscAttr(marocLabel)}</span>
-                ${showNiveauBadge ? `<span class="palier-badge palier-p1p">${_mecaEscAttr(ds.niveau)}</span>` : ''}
-              </div>
-              <span class="text-[11px] font-mono-code" style="color:var(--text-muted)">
-                ${sections.length} partie${sections.length > 1 ? 's' : ''}
-              </span>
+              ` : ''}
             </div>
 
-            <!-- Titre & Résumé -->
-            <div>
-              <h3 class="text-lg sm:text-xl font-bold tracking-tight" style="color:var(--text-primary)">${ds.titre || 'Devoir Surveillé Type'}</h3>
-              ${ds.resume ? `<p class="text-xs sm:text-sm mt-1 leading-relaxed" style="color:var(--text-secondary)">${ds.resume}</p>` : ''}
-            </div>
+            ${sec.titre ? `<h2 style="margin-top:0;color:var(--text-primary)">${sec.titre}</h2>` : ''}
+            <div class="ds-reader-surface space-y-3">${sec.enonce || ''}</div>
 
-            <!-- Chapitres liés cliquables -->
-            ${_renderDsChapPills(ds, ctx)}
+            ${sec.aide ? `
+              <details class="aide">
+                <summary>💡 Coup de pouce</summary>
+                <div class="mt-3 ds-reader-surface space-y-2.5">${sec.aide}</div>
+              </details>
+            ` : ''}
 
-            <!-- Barre d'actions du DS -->
-            <div class="pt-3 border-t flex flex-wrap items-center justify-between gap-2.5 no-print"
-                 style="border-color:var(--border-subtle)">
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="ds-toggle-btn-${_mecaEscAttr(ds.id)}"
-                        data-count="${sections.length}"
-                        onclick="mecaToggleDsReader('${_mecaEscJs(ds.id)}')"
-                        class="px-4 py-2 rounded-xl text-xs font-semibold text-white shadow transition-all hover:brightness-110"
-                        style="background:${cardAcc === '#F59E0B' ? 'linear-gradient(135deg,#D97706,#F59E0B)' : (cardAcc === '#6366F1' ? 'linear-gradient(135deg,#4F46E5,#6366F1)' : 'linear-gradient(135deg,#0891B2,#06B6D4)')}">
-                  ${isOpen ? '▲ Refermer le sujet' : `📖 Ouvrir le sujet complet (${sections.length} parties)`}
-                </button>
-                <button onclick="launchDsChrono()"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold hover:border-indigo-400 transition-colors"
-                        style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)">
-                  <span>⏱</span><span>Lancer Chrono DS (Organisation)</span>
-                </button>
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button onclick="mecaToggleDetails('#ds-details-${_mecaEscJs(ds.id)} details.corr', true)" class="puce text-xs">Déplier corrigés</button>
-                <button onclick="mecaToggleDetails('#ds-details-${_mecaEscJs(ds.id)} details.corr', false)" class="puce text-xs">Replier</button>
-              </div>
-            </div>
-
-            <!-- Lecteur DS dépliable (Exercices & Problème avec barème, coups de pouce, corrigés) -->
-            <details id="ds-details-${_mecaEscAttr(ds.id)}" class="ds-reader-details" ${isOpen ? 'open' : ''}
-                     ontoggle="_syncDsToggleBtn('${_mecaEscJs(ds.id)}', this.open)">
-              <summary class="cursor-pointer text-xs font-mono-code font-semibold py-1.5 select-none no-print"
-                       style="color:${cardAcc}">
-                📄 Sujet intégral &amp; Corrigés rédigés (${sections.map((s, i) => s.type || `Partie ${i + 1}`).join(' · ')})
-              </summary>
-              <div class="mt-3 space-y-4 cours ${colorCls}" style="max-width:100%;margin:0.75rem 0 0">
-                ${sectionsHtml}
-              </div>
-            </details>
+            ${sec.corrige ? `
+              <details class="corr">
+                <summary>✅ Corrigé complet rédigé</summary>
+                <div class="mt-3 ds-reader-surface space-y-2.5">${sec.corrige}</div>
+              </details>
+            ` : ''}
           </article>
         `;
-      }).join('') : `
-        <div class="obs-card rounded-2xl p-8 text-center space-y-3">
-          <p class="text-sm" style="color:var(--text-secondary)">Aucun DS Type pour ce filtre.</p>
-          <button onclick="mecaState.dsPhysFilter='all'; render()" class="puce text-xs">Afficher tous les DS (${list.length})</button>
+      }).join('');
+
+      const cardsHtml = `
+        <div id="ds-sheet-${_mecaEscAttr(activeDs.id)}" class="space-y-5" style="scroll-margin-top:5rem">
+          <!-- En-tête de la Feuille de DS active -->
+          <div class="chap-hero-card" style="--cy:${cardAcc}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded-full"
+                      style="background:${cardAcc}22;color:${cardAcc};border:1px solid ${cardAcc}44">
+                  ${_mecaEscAttr(activeDs.code || 'DS Type')}
+                </span>
+                ${activeDs.duree ? `<span class="text-xs font-mono-code px-2.5 py-0.5 rounded-full border" style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)">⏱ ${activeDs.duree}</span>` : ''}
+                ${activeDs.bareme ? `<span class="text-xs font-mono-code px-2.5 py-0.5 rounded-full border" style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)">🎯 ${activeDs.bareme}</span>` : ''}
+                <span class="palier-badge palier-p0">${_mecaEscAttr(marocLabel)}</span>
+                ${showNiveauBadge ? `<span class="palier-badge palier-p1p">${_mecaEscAttr(activeDs.niveau)}</span>` : ''}
+              </div>
+              <span class="text-xs font-mono-code" style="color:var(--text-muted)">${sections.length} parties</span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-2" style="color:var(--text-primary)">${activeDs.titre || 'Devoir Surveillé Type'}</h2>
+            ${activeDs.resume ? `<p class="text-sm leading-relaxed mb-3" style="color:var(--text-secondary)">${activeDs.resume}</p>` : ''}
+            ${activeDs.conseils ? `<div class="piege text-sm" style="margin:0.75rem 0"><b>Consignes d’épreuve</b>${activeDs.conseils}</div>` : ''}
+
+            <div class="mt-3">${_renderDsChapPills(activeDs, ctx)}</div>
+
+            <div class="pt-3.5 mt-4 border-t flex flex-wrap items-center justify-between gap-2.5 no-print" style="border-color:var(--border-subtle)">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="launchDsChrono()"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-white shadow transition-all hover:brightness-110"
+                        style="background:linear-gradient(135deg,#4F46E5,#6366F1)">
+                  ⏱ Lancer Chrono DS (Organisation)
+                </button>
+                <button onclick="window.print()"
+                        class="px-3.5 py-2 rounded-xl border text-xs font-medium hover:border-indigo-400 transition-colors"
+                        style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)">
+                  🖨 Imprimer ce sujet
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="mecaToggleDetails('#ds-sheet-${_mecaEscJs(activeDs.id)} details.corr', true)" class="puce text-xs">Déplier tous les corrigés</button>
+                <button onclick="mecaToggleDetails('#ds-sheet-${_mecaEscJs(activeDs.id)} details.corr', false)" class="puce text-xs">Replier</button>
+              </div>
+            </div>
+          </div>
+
+          ${partJumpBar}
+
+          <div class="cours ${colorCls}">
+            ${sectionsHtml}
+          </div>
         </div>
       `;
 
       return `
         <div id="${wrapId}" class="space-y-5">
-          <!-- En-tête de la Banque DS Types -->
-          <div class="obs-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+          <!-- En-tête compact + Sélecteur des DS Types -->
+          <div class="flex flex-wrap items-center justify-between gap-3 no-print">
             <div>
-              <p class="text-[11px] font-mono-code uppercase tracking-wider font-bold mb-1" style="color:${acc}">
+              <p class="text-[11px] font-mono-code uppercase tracking-wider font-bold" style="color:${acc}">
                 Banque DS Types · Programme MPSI CPGE Maroc &amp; CNC
               </p>
-              <h2 class="text-lg font-bold" style="color:var(--text-primary)">
-                ${list.length} Sujet${list.length > 1 ? 's' : ''} de Devoir Surveillé complets &amp; corrigés
+              <h2 class="text-lg sm:text-xl font-extrabold" style="color:var(--text-primary)">
+                Sélectionnez un sujet de Devoir Surveillé (${filtered.length} disponible${filtered.length > 1 ? 's' : ''})
               </h2>
-              <p class="text-xs mt-1 leading-relaxed" style="color:var(--text-secondary)">
-                Entraînez-vous en conditions réelles (exercices progressifs ★ → ★★ + problème de synthèse ★★★, barème sur 20 pts, coups de pouce et rédaction type copie concours).
-              </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button onclick="launchDsChrono()"
-                      class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white shadow transition-all hover:brightness-110"
-                      style="background:linear-gradient(135deg,#4F46E5,#6366F1)">
-                ⏱ Lancer Chrono DS (Organisation)
-              </button>
-              <button onclick="mecaToggleDetails('#${wrapId} details.ds-reader-details', true); mecaToggleDetails('#${wrapId} details.corr', true)"
-                      class="puce text-xs">Tout déplier</button>
-              <button onclick="mecaToggleDetails('#${wrapId} details.corr', false)"
-                      class="puce text-xs">Replier corrigés</button>
-            </div>
+            ${physFilterHtml}
           </div>
 
-          ${physFilterHtml}
-
-          <div class="space-y-5">
-            ${cardsHtml}
-          </div>
+          ${selectorHtml}
+          ${cardsHtml}
         </div>
       `;
     }
@@ -42835,7 +43498,7 @@ const MECA_QUIZ_EXTRA = [
                 </p>
                 <div class="flex flex-wrap gap-2.5">
                   <button onclick="ouvrirChapitreMaths(${nextNum})"
-                          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all"
+                          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-lg hover:brightness-110 transition-all text-left max-w-full whitespace-normal"
                           style="background:linear-gradient(135deg,#6366F1,#8B5CF6)">
                     ${stats.masteredChaps > 0 || stats.checkedLessons > 0 ? '▶ Continuer' : '🚀 Démarrer'} · Ch. ${pad2(nextNum)} : ${nextLm ? nextLm.title : ''} →
                   </button>
@@ -43200,8 +43863,8 @@ const MECA_QUIZ_EXTRA = [
         const renderExoCard = (ex, dispIdx) => {
           const isDone = !!eStore[`${num}:${ex._idx}`];
           return `
-            <article class="bloc space-y-3" style="${isDone ? 'border-color:rgba(16,185,129,0.42)' : ''}">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <article class="bloc space-y-3" style="${isDone ? 'border-left-color:#10B981' : ''}">
+              <div class="exo-head-strip flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono-code text-xs font-bold" style="color:${bloc.color}">EXERCICE ${dispIdx + 1}</span>
                   ${palierBadge(ex)}
@@ -43460,39 +44123,41 @@ const MECA_QUIZ_EXTRA = [
             </div>
           </div>
 
-          <!-- En-tête Chapitre -->
-          <div class="flex flex-wrap items-center gap-2 mb-1.5">
-            <span class="text-[11px] font-mono-code font-bold uppercase px-2.5 py-0.5 rounded-full" style="background:${bloc.bg};color:${bloc.color}">
-              ${bloc.label} · ${bloc.short}
-            </span>
-            <span class="text-xs font-mono-code uppercase tracking-wider text-indigo-400">
-              Chapitre ${pad2(num)} / 31
-            </span>
-            ${isDeep ? `<span class="text-[11px] font-mono-code font-bold px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-400/35">★ Cours Palier 1 Intégral · ${lp.total} leçons</span>` : ''}
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">${lm.title}</h1>
-          <p class="text-xs sm:text-sm mb-4 max-w-3xl" style="color:var(--text-secondary)">${ch.summary || ''}</p>
-
-          <!-- Barre de Maîtrise du Chapitre + Durées + Imprimer -->
-          <div class="obs-card rounded-2xl p-3.5 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-3 no-print">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-mono-code uppercase tracking-wider mr-1" style="color:var(--text-muted)">Maîtrise (${mp.pct}%)</span>
-              ${MATHS_MASTERY_KEYS.map(k => {
-                const checked = !!mp.data[k.id];
-                return `
-                  <button onclick="toggleMathsMastery(${num}, '${k.id}')"
-                          aria-pressed="${checked}"
-                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-all"
-                          style="${checked
-                            ? 'background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.5);color:#10B981'
-                            : 'background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)'}">
-                    <span>${checked ? '☑' : '☐'}</span><span>${k.label}</span>
-                  </button>
-                `;
-              }).join('')}
+          <!-- En-tête Chapitre Maths unifié (Titre + Maîtrise + Durées + Imprimer) -->
+          <div class="chap-hero-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-mono-code font-bold uppercase px-2.5 py-0.5 rounded-full" style="background:${bloc.bg};color:${bloc.color}">
+                  ${bloc.label} · ${bloc.short}
+                </span>
+                <span class="text-xs font-mono-code uppercase tracking-wider font-semibold text-indigo-400">
+                  Chapitre ${pad2(num)} / 31
+                </span>
+                ${isDeep ? `<span class="text-[11px] font-mono-code font-bold px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-400/35">★ Cours Palier 1 Intégral · ${lp.total} leçons</span>` : ''}
+              </div>
+              <span class="text-xs font-mono-code font-semibold" style="color:var(--text-muted)">
+                Maîtrise : ${mp.pct}% · Plan A ${ch.hoursA || '6h'} · B ${ch.hoursB || '12h'}
+              </span>
             </div>
-            <div class="flex items-center gap-2">
-              <span class="hidden sm:inline text-[11px] font-mono-code" style="color:var(--text-muted)">Plan A : ${ch.hoursA || '6h'} · B : ${ch.hoursB || '12h'}</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">${lm.title}</h1>
+            <p class="text-sm mb-4 max-w-4xl leading-relaxed" style="color:var(--text-secondary)">${ch.summary || ''}</p>
+
+            <div class="pt-3.5 border-t flex flex-wrap items-center justify-between gap-3 no-print" style="border-color:var(--border-subtle)">
+              <div class="flex flex-wrap items-center gap-2">
+                ${MATHS_MASTERY_KEYS.map(k => {
+                  const checked = !!mp.data[k.id];
+                  return `
+                    <button onclick="toggleMathsMastery(${num}, '${k.id}')"
+                            aria-pressed="${checked}"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all"
+                            style="${checked
+                              ? 'background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.5);color:#10B981'
+                              : 'background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)'}">
+                      <span>${checked ? '☑' : '☐'}</span><span>${k.label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
               <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium hover:border-indigo-400/60 transition-colors"
                       style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)">
                 <span>🖨</span><span>Imprimer</span>
@@ -47162,7 +47827,7 @@ _mecaResetParticle('lor');
       function drawLoop() {
         const w = canvas.width / window.devicePixelRatio;
         const h = canvas.height / window.devicePixelRatio;
-        const isDark = state.theme === 'dark';
+        const isDark = (document.documentElement.getAttribute('data-mode') || 'dark') !== 'light';
 
         ctx.clearRect(0, 0, w, h);
 
@@ -47845,18 +48510,58 @@ _mecaResetParticle('lor');
 
 
     /* ========================================================================
-       3. GESTION DU THÈME SOMBRE / CLAIR, DRAWER & RACCOURCIS CLAVIER
+       3. STUDIO D'APPARENCE (6 THÈMES · 6 PALETTES · POLICE · TAILLE) & DRAWER
        ======================================================================== */
-    function applyTheme(theme) {
-      state.theme = theme;
-      document.documentElement.setAttribute('data-theme', theme);
-      try { localStorage.setItem('profsaad_theme', theme); } catch (e) {}
+    const THEME_META = {
+      dark:     { mode: 'dark',  label: 'Obsidian' },
+      midnight: { mode: 'dark',  label: 'Minuit Royal' },
+      forest:   { mode: 'dark',  label: 'Émeraude Nuit' },
+      light:    { mode: 'light', label: 'Papier Ivoire' },
+      sepia:    { mode: 'light', label: 'Sépia Livre' },
+      lavender: { mode: 'light', label: 'Aurore Lavande' }
+    };
+    const VALID_ACCENTS = ['indigo', 'cyan', 'emerald', 'amber', 'rose', 'violet'];
+    const VALID_FONTS   = ['sans', 'serif', 'jakarta'];
+    const VALID_SIZES   = ['sm', 'md', 'lg'];
+
+    function syncThemeStudioUI() {
+      const curTheme  = document.documentElement.getAttribute('data-theme')  || 'dark';
+      const curAccent = document.documentElement.getAttribute('data-accent') || 'indigo';
+      const curFont   = document.documentElement.getAttribute('data-font')   || 'sans';
+      const curSize   = document.documentElement.getAttribute('data-size')   || 'md';
+
+      document.querySelectorAll('[data-theme-pick]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-theme-pick') === curTheme);
+      });
+      document.querySelectorAll('[data-accent-pick]').forEach(b => {
+        const ok = b.getAttribute('data-accent-pick') === curAccent;
+        b.classList.toggle('active', ok);
+        b.textContent = ok ? '✓' : '';
+      });
+      document.querySelectorAll('[data-font-pick]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-font-pick') === curFont);
+      });
+      document.querySelectorAll('[data-size-pick]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-size-pick') === curSize);
+      });
+    }
+
+    function applyTheme(theme, silent) {
+      const key = THEME_META[theme] ? theme : 'dark';
+      const meta = THEME_META[key];
+      state.theme = key;
+      document.documentElement.setAttribute('data-theme', key);
+      document.documentElement.setAttribute('data-mode', meta.mode);
+      try {
+        localStorage.setItem('profsaad_theme', key);
+        localStorage.setItem(meta.mode === 'dark' ? 'profsaad_last_dark' : 'profsaad_last_light', key);
+      } catch (e) {}
 
       const iconSun = document.getElementById('iconSun');
       const iconMoon = document.getElementById('iconMoon');
       const drawerLabel = document.getElementById('drawerThemeLabel');
 
-      if (theme === 'dark') {
+      if (meta.mode === 'dark') {
         if (iconSun) iconSun.classList.remove('hidden');
         if (iconMoon) iconMoon.classList.add('hidden');
         if (drawerLabel) drawerLabel.textContent = 'Passer en Mode Clair';
@@ -47865,11 +48570,74 @@ _mecaResetParticle('lor');
         if (iconMoon) iconMoon.classList.remove('hidden');
         if (drawerLabel) drawerLabel.textContent = 'Passer en Mode Sombre';
       }
+      syncThemeStudioUI();
+      if (!silent) showToast(`Thème « ${meta.label} » activé`);
     }
 
+    function applyAccent(accent, silent) {
+      const a = VALID_ACCENTS.includes(accent) ? accent : 'indigo';
+      document.documentElement.setAttribute('data-accent', a);
+      try { localStorage.setItem('profsaad_accent', a); } catch (e) {}
+      syncThemeStudioUI();
+      if (!silent) showToast(`Palette d’accentuation : ${a}`);
+    }
+
+    function applyFont(font, silent) {
+      const f = VALID_FONTS.includes(font) ? font : 'sans';
+      document.documentElement.setAttribute('data-font', f);
+      try { localStorage.setItem('profsaad_font', f); } catch (e) {}
+      syncThemeStudioUI();
+      if (!silent) {
+        const names = { sans: 'Moderne (Inter)', serif: 'Livre Académique (Serif)', jakarta: 'Géométrique (Jakarta)' };
+        showToast(`Style d’écriture : ${names[f]}`);
+      }
+    }
+
+    function applyFontSize(size, silent) {
+      const sz = VALID_SIZES.includes(size) ? size : 'md';
+      document.documentElement.setAttribute('data-size', sz);
+      try { localStorage.setItem('profsaad_size', sz); } catch (e) {}
+      syncThemeStudioUI();
+      if (!silent) {
+        const names = { sm: 'Compact', md: 'Confort', lg: 'Grand confort' };
+        showToast(`Taille de lecture : ${names[sz]}`);
+      }
+    }
+
+    function toggleThemeStudio(ev, forceOpen) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      const pop = document.getElementById('themeStudioPopover');
+      if (!pop) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !pop.classList.contains('open');
+      pop.classList.toggle('open', shouldOpen);
+      if (shouldOpen) syncThemeStudioUI();
+    }
+
+    document.addEventListener('click', function (e) {
+      const pop = document.getElementById('themeStudioPopover');
+      const btn = document.getElementById('themeStudioBtn');
+      if (!pop || !pop.classList.contains('open')) return;
+      if (pop.contains(e.target) || (btn && btn.contains(e.target))) return;
+      pop.classList.remove('open');
+    });
+
+    // Effet Spotlight subtil au curseur sur toutes les cartes interactives
+    document.addEventListener('pointermove', function (e) {
+      const card = e.target && e.target.closest ? e.target.closest('.obs-card-interactive') : null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+
     function toggleTheme() {
-      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-      showToast(state.theme === 'dark' ? 'Mode Sombre activé' : 'Mode Clair activé');
+      const isDark = (document.documentElement.getAttribute('data-mode') || 'dark') === 'dark';
+      let next = isDark ? 'light' : 'dark';
+      try {
+        const saved = localStorage.getItem(isDark ? 'profsaad_last_light' : 'profsaad_last_dark');
+        if (saved && THEME_META[saved]) next = saved;
+      } catch (e) {}
+      applyTheme(next);
     }
 
     function toggleDrawer(open) {
@@ -47902,6 +48670,7 @@ _mecaResetParticle('lor');
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         toggleDrawer(false);
+        toggleThemeStudio(null, false);
         if (typeof closePlanCellEditor === 'function') closePlanCellEditor();
         if (typeof closePhysPdf === 'function') closePhysPdf();
         if (typeof closeDrivePreview === 'function') closeDrivePreview();
@@ -48815,7 +49584,7 @@ _mecaResetParticle('lor');
       const raw = (location.hash || '').replace(/^#/, '');
       if (!raw) return false;
       const parts = raw.split('/');
-      if (parts[0] === 'light' || parts[0] === 'dark') { applyTheme(parts[0]); parts.shift(); }
+      if (THEME_META[parts[0]]) { applyTheme(parts[0], true); parts.shift(); }
       const route = parts[0];
       if (route === 'opt1' || route === 'opt2' || route === 'opt3') {
         ouvrirChapitre(route, parts[1] || 'cours', parts[2] || null);
@@ -48869,7 +49638,10 @@ _mecaResetParticle('lor');
     });
 
     window.onload = function () {
-      applyTheme(state.theme);
+      applyTheme(state.theme, true);
+      applyAccent(localStorage.getItem('profsaad_accent') || 'indigo', true);
+      applyFont(localStorage.getItem('profsaad_font') || 'sans', true);
+      applyFontSize(localStorage.getItem('profsaad_size') || 'md', true);
       if (!applyHashRoute()) render();
     };
 
