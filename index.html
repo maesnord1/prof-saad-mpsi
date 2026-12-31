@@ -584,7 +584,23 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
-    #phys-pdf-modal.open { display: flex; }
+    #phys-pdf-modal.open, #bib-pdf-modal.open { display: flex; }
+    #bib-pdf-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      background: rgba(5, 7, 12, 0.90);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #bib-pdf-frame {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #111827;
+    }
     .pdf-modal-bar {
       display: flex;
       flex-wrap: wrap;
@@ -33192,6 +33208,7 @@ if (typeof MATHS_RAPPELS_EXTRA !== 'undefined') {
         toggleDrawer(false);
         if (typeof closePlanCellEditor === 'function') closePlanCellEditor();
         if (typeof closePhysPdf === 'function') closePhysPdf();
+        if (typeof closeDrivePreview === 'function') closeDrivePreview();
         return;
       }
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -33424,7 +33441,7 @@ if (typeof MATHS_RAPPELS_EXTRA !== 'undefined') {
                style="border-color: var(--border-subtle); color: var(--text-muted);">
             <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>31 Chapitres Maths (Cours P1 &amp; TD)</span>
             <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>28 Chapitres Physique (Cours, TD &amp; PDF A4)</span>
-            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Bibliographie Drive (1 678 PDF &amp; Docs)</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Bibliographie Resources (1 589 PDF &amp; Docs)</span>
             <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>Pomodoro, Labo 2D/3D &amp; Planning CPGE</span>
           </div>
         </section>
@@ -33494,7 +33511,7 @@ if (typeof MATHS_RAPPELS_EXTRA !== 'undefined') {
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="openBiblioFiltered('physique','all')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white transition-all hover:brightness-110"
                       style="background: linear-gradient(135deg, #059669, #10B981);">
-                📚 Bibliographie Physique (518 PDF Drive) →
+                📚 Bibliographie Physique (493 PDF Resources) →
               </button>
             </div>
           </div>
@@ -33992,11 +34009,34 @@ if (typeof MATHS_RAPPELS_EXTRA !== 'undefined') {
     </div>
   </div>
 
-  <!-- Modules Physique MPSI (28 Chapitres) & Bibliographie PDF/Docs Drive -->
+  <!-- Modale Visionneuse PDF intégrée (Google Drive Resources) -->
+  <div id="bib-pdf-modal" role="dialog" aria-modal="true" aria-label="Visionneuse PDF Google Drive">
+    <div class="pdf-modal-bar no-print">
+      <div class="min-w-0 flex-1 pr-3">
+        <div id="bib-pdf-title" class="text-xs sm:text-sm font-bold truncate" style="color: var(--text-primary);">Document PDF</div>
+        <div id="bib-pdf-meta" class="text-[11px] font-mono-code truncate" style="color: var(--text-secondary);"></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a id="bib-pdf-open-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-xl text-xs font-semibold text-white shadow hover:brightness-110 transition-all"
+           style="background: linear-gradient(135deg, #0891B2, #06B6D4);">↗ Ouvrir Drive</a>
+        <a id="bib-pdf-dl-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-xl border text-xs font-medium hover:border-emerald-400 transition-colors"
+           style="background: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">⬇ Télécharger</a>
+        <button onclick="closeDrivePreview()" aria-label="Fermer le lecteur PDF"
+                class="px-3 py-1.5 rounded-xl border text-xs font-semibold hover:border-rose-400 text-rose-400 transition-colors"
+                style="background: var(--bg-elevated); border-color: var(--border-strong);">✕ Fermer</button>
+      </div>
+    </div>
+    <iframe id="bib-pdf-frame" src="about:blank" title="Aperçu PDF Google Drive" allow="autoplay"></iframe>
+  </div>
+
+  <!-- Modules Physique MPSI (28 Chapitres) & Bibliographie Drive Resources (synchrone, 0 CORS) -->
   <script src="js/phys_meta.js"></script>
   <script src="js/phys_content_1.js"></script>
   <script src="js/phys_content_2.js"></script>
   <script src="js/phys_content_3.js"></script>
+  <script src="js/biblio_data.js"></script>
   <script src="js/phys_biblio_ext.js"></script>
 </body>
 </html>
