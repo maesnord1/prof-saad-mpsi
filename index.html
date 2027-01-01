@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prof. Saad • CPGE MPSI — Portail Scientifique</title>
+  <title>Maestr CPGE — Portail Scientifique MPSI</title>
   <script>
     (function () {
       var lightSet = { light: 1, sepia: 1, lavender: 1 };
       var validThemes = { dark: 1, midnight: 1, forest: 1, light: 1, sepia: 1, lavender: 1 };
-      var t = null, a = null, f = null, sz = null;
+      var t = null, a = null, f = null, sz = null, mo = null;
       try {
         t = localStorage.getItem('profsaad_theme');
         a = localStorage.getItem('profsaad_accent');
         f = localStorage.getItem('profsaad_font');
         sz = localStorage.getItem('profsaad_size');
+        mo = localStorage.getItem('profsaad_motion');
       } catch (e) {}
       var h = (location.hash || '').replace(/^#/, '').split('/')[0];
       if (validThemes[h]) t = h;
@@ -24,6 +25,7 @@
       if (a) doc.setAttribute('data-accent', a);
       doc.setAttribute('data-font', f || 'jakarta');
       if (sz) doc.setAttribute('data-size', sz);
+      if (mo === 'reduced') doc.setAttribute('data-motion', 'reduced');
     })();
   </script>
 
@@ -43,7 +45,7 @@
   <style>
     /* ==========================================================================
        1. SYSTÈME DE THÈMES (6 THÈMES · 6 PALETTES D'ACCENT · 3 POLICES · 3 TAILLES)
-          Prof. Saad • CPGE MPSI — Édition Design Académique v4
+          Maestr CPGE — Édition Design Académique v6 (Logos Animés & Effets Matières)
        ========================================================================== */
     :root,
     [data-theme="dark"] {
@@ -589,7 +591,7 @@
       box-shadow: 0 4px 12px -4px var(--accent-1);
     }
 
-    /* Drawer latéral du menu ☰ */
+    /* Drawer latéral GAUCHE du menu & paramètres ☰ */
     .drawer-backdrop {
       opacity: 0;
       pointer-events: none;
@@ -600,13 +602,42 @@
       pointer-events: auto;
     }
     .drawer-panel {
-      transform: translateX(100%);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       background-color: var(--bg-surface);
-      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      box-shadow: 24px 0 60px -16px rgba(0, 0, 0, 0.5);
     }
     .drawer-panel.open {
       transform: translateX(0);
+    }
+
+    /* Bouton menu ☰ gauche + Logo Crest Maestr CPGE */
+    .menu-trigger-btn:hover {
+      background-color: var(--bg-elevated) !important;
+      border-color: var(--accent-border) !important;
+      color: var(--accent-1) !important;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .maestr-crest {
+      box-shadow: 0 6px 18px -8px var(--accent-1);
+    }
+    .maestr-crest::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 0deg, transparent 0%, var(--accent-1) 25%, transparent 50%, var(--accent-2) 75%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      animation: spin 6s linear infinite;
+    }
+    .group:hover .maestr-crest::before { opacity: 0.22; }
+    .dd-subj-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex: none;
+      display: inline-block;
     }
 
     /* Formules mathématiques stylisées */
@@ -675,43 +706,201 @@
     summary.chap { cursor: pointer; }
     .n { width: 1.9rem; flex: none; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
 
-    /* Animations des icônes (classe .go) */
+    /* Animations des icônes, logos animés HD & effets visuels propres à chaque matière */
     .go svg { overflow: visible; }
-    .go [data-ico] svg, [data-ico].go svg { animation: pop .9s ease; }
-    @keyframes pop { 40% { transform: scale(1.18); } }
-    .go path[pathLength], .go line[pathLength] { stroke-dasharray: 1; animation: draw .9s ease both; }
-    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-    .g1 { transform-origin: 24px 36px; }
-    .g2 { transform-origin: 44px 22px; }
-    .go .g1 { animation: spin 1.1s linear; }
-    .go .g2 { animation: spin 1.1s linear reverse; }
+    .go [data-ico] svg, [data-ico].go svg { animation: pop .45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes pop { 45% { transform: scale(1.12); } }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .go [data-ico="physique"] line:nth-of-type(n+2), [data-ico="physique"].go line:nth-of-type(n+2) { animation-delay: .3s; }
-    .go [data-ico="chimie"] circle, [data-ico="chimie"].go circle { animation: bulle .9s ease-in-out; }
-    @keyframes bulle { 50% { transform: translateY(-7px); } }
-    .go [data-ico="info"] circle, [data-ico="info"].go circle, .go [data-ico="maths"] circle, [data-ico="maths"].go circle { transform-box: fill-box; transform-origin: center; animation: noeud .45s ease 2; }
-    @keyframes noeud { 50% { transform: scale(1.8); } }
-    .go [data-ico] circle:nth-of-type(2) { animation-delay: .15s; }
-    .go [data-ico] circle:nth-of-type(3) { animation-delay: .3s; }
-    @media (prefers-reduced-motion: reduce) { .go * { animation: none !important; } }
+
+    /* Médaillon logo matière + barre d'énergie supérieure + particules thématiques */
+    .subj-card-beam {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      opacity: 0.55;
+      transition: opacity 0.28s ease, height 0.25s ease;
+      z-index: 2;
+    }
+    .carte:hover .subj-card-beam {
+      opacity: 1;
+      height: 4px;
+    }
+    .subj-emblem-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+    .carte:hover .subj-emblem-wrap {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 12px 26px -10px var(--accent-color, var(--accent-1));
+    }
+    .subj-fx-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+    .subj-fx-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.14rem 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+    .carte:hover .subj-fx-pill {
+      border-color: var(--accent-color, var(--accent-border));
+      color: var(--accent-color, var(--accent-1));
+      animation: fxTagFloat 2.4s ease-in-out infinite alternate;
+    }
+    .carte:hover .subj-fx-pill:nth-child(2) { animation-delay: 0.25s; }
+    .carte:hover .subj-fx-pill:nth-child(3) { animation-delay: 0.5s; }
+    .carte:hover .subj-fx-pill:nth-child(4) { animation-delay: 0.75s; }
+    @keyframes fxTagFloat {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-3px); }
+    }
+
+    /* Scène animée dans l'en-tête de chaque matière */
+    .subj-hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--subj-acc, var(--accent-1));
+    }
+    .subj-stage-box {
+      width: 210px;
+      height: 108px;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 50% 50%, var(--subj-soft, var(--accent-soft)), var(--bg-elevated) 78%);
+      padding: 0.35rem;
+      flex: none;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    /* Keyframes continus des logos animés (style GIF vectoriel 60fps hors-ligne) */
+    .subj-anim-svg, .subj-stage-svg { overflow: visible; }
+    .fx-orbit-cw   { transform-box: view-box; animation: spin 7.5s linear infinite; }
+    .fx-orbit-ccw  { transform-box: view-box; animation: spin 9.5s linear infinite reverse; }
+    .fx-orbit-fast { transform-box: view-box; animation: spin 5.5s linear infinite; }
+    .fx-orbit-slow { transform-box: view-box; animation: spin 16s linear infinite; }
+    .fx-gear-cw    { transform-box: view-box; animation: spin 8s linear infinite; }
+    .fx-gear-ccw   { transform-box: view-box; animation: spin 6s linear infinite reverse; }
+    .carte:hover .fx-orbit-cw   { animation-duration: 3.4s; }
+    .carte:hover .fx-orbit-ccw  { animation-duration: 4.2s; }
+    .carte:hover .fx-orbit-fast { animation-duration: 2.5s; }
+    .carte:hover .fx-gear-cw    { animation-duration: 3.2s; }
+    .carte:hover .fx-gear-ccw   { animation-duration: 2.4s; }
+
+    .fx-wave-flow {
+      stroke-dasharray: 85 16;
+      animation: fxDash 3.6s linear infinite;
+    }
+    .fx-wave-flow-2 {
+      stroke-dasharray: 40 12;
+      animation: fxDash 5s linear infinite reverse;
+    }
+    .fx-beam-flow {
+      stroke-dasharray: 14 5;
+      animation: fxDash 1.4s linear infinite;
+    }
+    .fx-stream {
+      animation: fxDash 1.6s linear infinite;
+    }
+    @keyframes fxDash {
+      to { stroke-dashoffset: -101; }
+    }
+
+    .fx-pulse-dot, .fx-pulse-dot-d2, .fx-pulse-dot-d3 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: fxPulse 2.2s ease-in-out infinite;
+    }
+    .fx-pulse-dot-d2 { animation-delay: 0.7s; }
+    .fx-pulse-dot-d3 { animation-delay: 1.4s; }
+    @keyframes fxPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50%      { transform: scale(1.42); opacity: 1; }
+    }
+
+    .fx-liquid-sway {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: fxSway 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes fxSway {
+      0%   { transform: skewX(-2deg) scaleY(0.97); }
+      100% { transform: skewX(2deg) scaleY(1.03); }
+    }
+    .fx-bubble {
+      animation: fxBubbleRise 2.4s ease-in infinite;
+    }
+    .fx-b2 { animation-delay: -0.8s; animation-duration: 2.1s; }
+    .fx-b3 { animation-delay: -1.6s; animation-duration: 2.7s; }
+    @keyframes fxBubbleRise {
+      0%   { transform: translateY(4px) scale(0.7); opacity: 0; }
+      25%  { opacity: 0.95; }
+      85%  { opacity: 0.75; }
+      100% { transform: translateY(-20px) scale(1.15); opacity: 0; }
+    }
+
+    .fx-blink {
+      animation: fxBlink 1.15s steps(2, start) infinite;
+    }
+    @keyframes fxBlink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0.12; }
+    }
+
+    .fx-glow-soft {
+      animation: fxGlowPulse 3s ease-in-out infinite alternate;
+    }
+    @keyframes fxGlowPulse {
+      from { opacity: 0.7; }
+      to   { opacity: 1; }
+    }
 
     /* Fonds animés par matière */
-    .fond { position: absolute; inset: 0; opacity: .16; pointer-events: none; }
-    .fond svg { width: 100%; height: 100%; transform: translate(var(--x,0), var(--y,0)) scale(1.1); transition: transform .2s ease-out; }
-    .carte > div:not(.fond):not(.absolute) { position: relative; z-index: 1; }
-    .carte:hover .fond, .carte.go .fond { opacity: .32; }
-    .page-fond { position: fixed; inset: 0 0 0 auto; width: min(56vw, 500px); height: 100vh; opacity: .08; z-index: -1; }
-    .fond .glisse { animation: glisse 4s linear infinite; }
-    .fond .tourne { animation: spin 9s linear infinite; }
-    .fond .inverse { animation: spin 6s linear infinite reverse; }
+    .fond { position: absolute; inset: 0; opacity: .14; pointer-events: none; transition: opacity 0.3s ease; }
+    .fond svg { width: 100%; height: 100%; transform: translate(var(--x,0), var(--y,0)) scale(1.08); transition: transform .2s ease-out; }
+    .carte > div:not(.fond):not(.absolute):not(.subj-card-beam) { position: relative; z-index: 1; }
+    .carte:hover .fond, .carte.go .fond { opacity: .28; }
+    .page-fond { position: fixed; inset: 0 0 0 auto; width: min(56vw, 500px); height: 100vh; opacity: .075; z-index: -1; }
+    .fond .glisse { animation: glisse 4.5s linear infinite; }
+    .fond .tourne { animation: spin 10s linear infinite; }
+    .fond .inverse { animation: spin 7s linear infinite reverse; }
     .fond .monte { animation: monte 4s ease-in infinite; }
-    .fond .flux { stroke-dasharray: 6 6; animation: flux 1s linear infinite; }
+    .fond .flux { stroke-dasharray: 6 6; animation: flux 1.1s linear infinite; }
     .carte .fond * { animation-play-state: paused; }
     .carte:hover .fond *, .carte.go .fond * { animation-play-state: running; }
     @keyframes glisse { to { transform: translateX(100px); } }
     @keyframes monte { from { transform: translateY(60px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-130px); opacity: 0; } }
     @keyframes flux { to { stroke-dashoffset: -12; } }
-    @media (prefers-reduced-motion: reduce) { .fond * { animation: none !important; } .fond svg { transform: none; } }
+
+    /* Mode Calme (réduction des animations — système ou réglage du menu gauche) */
+    [data-motion="reduced"] .ambient-glow,
+    [data-motion="reduced"] .fond *,
+    [data-motion="reduced"] .subj-anim-svg *,
+    [data-motion="reduced"] .subj-stage-svg *,
+    [data-motion="reduced"] .maestr-crest::before,
+    [data-motion="reduced"] .subj-fx-pill {
+      animation: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .go *, .fond *, .subj-anim-svg *, .subj-stage-svg *, .maestr-crest::before, .subj-fx-pill { animation: none !important; }
+      .fond svg { transform: none; }
+    }
 
     /* ==========================================================================
        4. ZONE LECTURE ÉDITORIALE : COURS, RÉSUMÉ, TD & DS (SPACIEUX & LISIBLE)
@@ -1606,25 +1795,44 @@
   </div>
 
   <!-- ========================================================================
-       HEADER MINIMALISTE (LOGO PROF. SAAD À GAUCHE • ORG, THÈME & MENU ☰ À DROITE)
+       HEADER MAESTR CPGE (MENU & PARAMÈTRES ☰ + LOGO À GAUCHE • NAV • THÈMES À DROITE)
        ======================================================================== -->
   <header class="obs-glass-header sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Identité Prof. Saad -->
-      <button onclick="navigate('home')" class="flex items-center gap-3 group focus:outline-none text-left">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center border transition-colors"
-             style="background-color: var(--bg-elevated); border-color: var(--border-strong);">
-          <svg class="w-5 h-5 text-indigo-400 group-hover:text-cyan-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
-            <path d="M9.5 9.5C9.5 8.1 10.6 7.5 12 7.5C13.4 7.5 14.5 8.2 14.5 9.3C14.5 11.4 9.5 11.1 9.5 13.7C9.5 15 10.6 15.8 12 15.8C13.5 15.8 14.6 15 14.6 13.7" stroke-linecap="round"/>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Gauche : Bouton Menu & Paramètres (☰) + Identité Maestr CPGE -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+        <button id="menuOpenBtn" onclick="toggleDrawer(true)" aria-label="Ouvrir le menu et les paramètres" title="Menu & Paramètres"
+                class="menu-trigger-btn p-2.5 rounded-xl border transition-all flex items-center justify-center hover:border-indigo-400/60"
+                style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3.5" y1="6.5" x2="20.5" y2="6.5"></line>
+            <line x1="3.5" y1="12" x2="16.5" y2="12"></line>
+            <line x1="3.5" y1="17.5" x2="19" y2="17.5"></line>
           </svg>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="font-semibold tracking-tight text-sm sm:text-base" style="color: var(--text-primary);">Prof. Saad</span>
-          <span class="text-xs opacity-40">•</span>
-          <span class="text-xs sm:text-sm font-medium tracking-wide" style="color: var(--text-secondary);">MPSI</span>
-        </div>
-      </button>
+        </button>
+
+        <button onclick="navigate('home')" class="flex items-center gap-2.5 group focus:outline-none text-left">
+          <div class="maestr-crest w-9 h-9 rounded-xl flex items-center justify-center border transition-all relative overflow-hidden"
+               style="background: linear-gradient(135deg, var(--accent-soft), var(--bg-elevated)); border-color: var(--accent-border);">
+            <svg class="w-5 h-5 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 28 28" fill="none">
+              <defs>
+                <linearGradient id="maestrGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="var(--accent-1)"/>
+                  <stop offset="100%" stop-color="var(--accent-2)"/>
+                </linearGradient>
+              </defs>
+              <polygon points="14 2 24.5 8 24.5 20 14 26 3.5 20 3.5 8" stroke="url(#maestrGrad)" stroke-width="1.8" fill="none"/>
+              <path d="M8.5 18.8V9.5L14 15.3L19.5 9.5V18.8" stroke="url(#maestrGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="14" cy="6.2" r="1.25" fill="var(--accent-2)"/>
+            </svg>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-tight text-base sm:text-lg leading-none" style="color: var(--text-primary); font-family: var(--font-heading);">Maestr</span>
+            <span class="text-xs font-mono-code font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border"
+                  style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-1);">CPGE</span>
+          </div>
+        </button>
+      </div>
 
       <!-- Navigation unifiée : Accueil · Matières · Bibliothèque · Outils -->
       <nav class="hidden md:flex items-center gap-1.5" aria-label="Navigation principale">
@@ -1636,11 +1844,11 @@
             <span>Matières</span><span class="text-xs opacity-65">▾</span>
           </button>
           <div id="ddMatieres" class="nav-dd-panel">
-            <button onclick="closeNavMenus(); openSubject('maths')" class="nav-dd-item"><span>📐 Mathématiques</span><span class="nav-dd-meta">31 ch.</span></button>
-            <button onclick="closeNavMenus(); openSubject('physique')" class="nav-dd-item"><span>⚡ Physique</span><span class="nav-dd-meta">28 ch.</span></button>
-            <button onclick="closeNavMenus(); openSubject('si')" class="nav-dd-item"><span>⚙ Sciences de l’Ingénieur</span><span class="nav-dd-meta">14 ch.</span></button>
-            <button onclick="closeNavMenus(); openSubject('chimie')" class="nav-dd-item"><span>🧪 Chimie</span><span class="nav-dd-meta">10 ch.</span></button>
-            <button onclick="closeNavMenus(); openSubject('info')" class="nav-dd-item"><span>💻 Informatique MPSI</span><span class="nav-dd-meta">12 ch.</span></button>
+            <button onclick="closeNavMenus(); openSubject('maths')" class="nav-dd-item"><span class="flex items-center gap-2.5"><span class="dd-subj-dot" style="background:#6366F1;box-shadow:0 0 8px #6366F180"></span>Mathématiques</span><span class="nav-dd-meta">31 ch.</span></button>
+            <button onclick="closeNavMenus(); openSubject('physique')" class="nav-dd-item"><span class="flex items-center gap-2.5"><span class="dd-subj-dot" style="background:#06B6D4;box-shadow:0 0 8px #06B6D480"></span>Physique</span><span class="nav-dd-meta">28 ch.</span></button>
+            <button onclick="closeNavMenus(); openSubject('si')" class="nav-dd-item"><span class="flex items-center gap-2.5"><span class="dd-subj-dot" style="background:#F59E0B;box-shadow:0 0 8px #F59E0B80"></span>Sciences de l’Ingénieur</span><span class="nav-dd-meta">14 ch.</span></button>
+            <button onclick="closeNavMenus(); openSubject('chimie')" class="nav-dd-item"><span class="flex items-center gap-2.5"><span class="dd-subj-dot" style="background:#10B981;box-shadow:0 0 8px #10B98180"></span>Chimie</span><span class="nav-dd-meta">10 ch.</span></button>
+            <button onclick="closeNavMenus(); openSubject('info')" class="nav-dd-item"><span class="flex items-center gap-2.5"><span class="dd-subj-dot" style="background:#A855F7;box-shadow:0 0 8px #A855F780"></span>Informatique MPSI</span><span class="nav-dd-meta">12 ch.</span></button>
           </div>
         </div>
 
@@ -1662,7 +1870,7 @@
         </div>
       </nav>
 
-      <!-- Contrôles à droite : Thèmes + Mode Sombre/Clair + Menu ☰ -->
+      <!-- Contrôles à droite : Thèmes + Bascule rapide Sombre / Clair -->
       <div class="flex items-center gap-2">
         <!-- Bouton Studio Apparence (6 Thèmes · 6 Palettes · Police · Taille) -->
         <button id="themeStudioBtn" onclick="toggleThemeStudio(event)" title="Thèmes, palette de couleurs & style d'écriture"
@@ -1674,7 +1882,7 @@
 
         <!-- Bouton Switch Rapide Sombre / Clair -->
         <button id="themeToggleBtn" onclick="toggleTheme()" title="Basculer Sombre / Clair"
-                class="hidden sm:flex p-2.5 rounded-xl border transition-colors items-center justify-center hover:border-indigo-400/50"
+                class="flex p-2.5 rounded-xl border transition-colors items-center justify-center hover:border-indigo-400/50"
                 style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">
           <svg id="iconSun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -1682,17 +1890,6 @@
           </svg>
           <svg id="iconMoon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <!-- Bouton Menu à trois traits (☰) -->
-        <button id="menuOpenBtn" onclick="toggleDrawer(true)" aria-label="Ouvrir le menu"
-                class="p-2.5 rounded-xl border transition-colors flex items-center gap-2 hover:border-indigo-400/50"
-                style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
           </svg>
         </button>
       </div>
@@ -1780,16 +1977,25 @@
   </div>
 
   <!-- ========================================================================
-       MENU LATÉRAL DROIT (OUVERT VIA LES TROIS TRAITS ☰)
+       MENU & PARAMÈTRES LATÉRAL GAUCHE (OUVERT VIA LES TROIS TRAITS ☰ À GAUCHE)
        ======================================================================== -->
   <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="drawer-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm z-50"></div>
-  <aside id="drawerPanel" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-sm z-50 flex flex-col justify-between p-6 overflow-y-auto">
+  <aside id="drawerPanel" class="drawer-panel fixed top-0 left-0 h-full w-full max-w-sm z-50 flex flex-col justify-between p-6 overflow-y-auto">
     <div>
       <!-- Entête du drawer -->
       <div class="flex items-center justify-between pb-5 mb-5 border-b" style="border-color: var(--border-subtle);">
-        <div>
-          <p class="text-xs font-mono-code uppercase tracking-widest text-indigo-400">Navigation</p>
-          <p class="text-base font-semibold mt-0.5">Prof. Saad • CPGE MPSI</p>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center border"
+               style="background: var(--accent-soft); border-color: var(--accent-border);">
+            <svg class="w-4 h-4" viewBox="0 0 28 28" fill="none">
+              <polygon points="14 2 24.5 8 24.5 20 14 26 3.5 20 3.5 8" stroke="var(--accent-1)" stroke-width="2" fill="none"/>
+              <path d="M8.5 18.8V9.5L14 15.3L19.5 9.5V18.8" stroke="var(--accent-1)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-mono-code uppercase tracking-widest" style="color: var(--accent-1);">Menu &amp; Paramètres</p>
+            <p class="text-base font-bold mt-0.5" style="font-family: var(--font-heading);">Maestr CPGE</p>
+          </div>
         </div>
         <button onclick="toggleDrawer(false)" aria-label="Fermer le menu"
                 class="p-2 rounded-lg border transition-colors hover:border-indigo-400/50"
@@ -1955,12 +2161,27 @@
       </div>
     </div>
 
-    <!-- Pied du drawer -->
-    <div class="pt-5 mt-6 border-t flex items-center justify-between" style="border-color: var(--border-subtle);">
-      <span class="text-xs" style="color: var(--text-muted);">Thème d'affichage</span>
-      <button onclick="toggleTheme()" class="text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors hover:border-indigo-400/50"
-              style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-        <span id="drawerThemeLabel">Mode Clair</span>
+    <!-- Paramètres rapides en pied du tiroir gauche -->
+    <div class="pt-5 mt-6 border-t space-y-3" style="border-color: var(--border-subtle);">
+      <p class="text-xs font-mono-code uppercase tracking-wider font-semibold" style="color: var(--text-muted);">Paramètres rapides</p>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs" style="color: var(--text-secondary);">Apparence</span>
+        <button onclick="toggleTheme()" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors hover:border-indigo-400/50"
+                style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+          <span id="drawerThemeLabel">Mode Clair</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs" style="color: var(--text-secondary);">Effets &amp; Animations</span>
+        <button onclick="toggleMotionMode()" class="text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors hover:border-indigo-400/50"
+                style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+          <span id="drawerMotionLabel">Activés</span>
+        </button>
+      </div>
+      <button onclick="toggleDrawer(false); setTimeout(function(){ toggleThemeStudio(null, true); }, 180)"
+              class="w-full py-2 px-3 rounded-xl border text-xs font-semibold transition-colors hover:border-indigo-400/60 flex items-center justify-center gap-2"
+              style="background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-1);">
+        <span>🎨 Ouvrir le Studio d’Apparence</span>
       </button>
     </div>
   </aside>
@@ -1973,11 +2194,11 @@
   </main>
 
   <!-- ========================================================================
-       FOOTER SOBRIÉTÉ & SIGNATURE PROF. SAAD
+       FOOTER SOBRIÉTÉ & SIGNATURE MAESTR CPGE
        ======================================================================== -->
   <footer class="relative z-10 border-t mt-12" style="border-color: var(--border-subtle);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="color: var(--text-muted);">
-      <p>© 2026–2027 <strong style="color: var(--text-secondary);">Prof. Saad • CPGE MPSI</strong> — Enseignement Supérieur Scientifique.</p>
+      <p>© 2026–2027 <strong style="color: var(--text-secondary);">Maestr CPGE</strong> — Portail Scientifique MPSI.</p>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <button onclick="openSubject('maths')" class="hover:text-indigo-400 transition-colors">Maths Maroc (31 ch.)</button>
         <button onclick="openSubject('physique')" class="hover:text-cyan-400 transition-colors">Physique (28 ch.)</button>
@@ -27782,7 +28003,7 @@ MATHS_CHAPS[14] = {
 
 /* ============================================================================
    BANQUE DE PROBLÈMES DE SYNTHÈSE, QUIZ DE COLLES & RAPPELS BREFS — MPSI
-   Portail Prof. Saad • CPGE MPSI (Les Matheux + Drive Ourida/Karakhi/Azeddine + BibMath)
+   Maestr CPGE — Problèmes & Quiz Maths MPSI (Les Matheux + Drive + BibMath)
    ============================================================================ */
 
 const MATHS_PROBLEMS = [
@@ -32525,19 +32746,44 @@ if (typeof MATHS_CHAPS !== 'undefined') {
         short: 'Maths',
         chaptersCount: '31 chapitres',
         accent: '#6366F1',
+        accent2: '#8B5CF6',
         accentClass: 'text-indigo-400',
         badgeBg: 'rgba(99, 102, 241, 0.14)',
+        fxTags: ['∫', '∑', 'π', 'ℝ'],
         subtitle: 'Programme CPGE Maroc · 31 chapitres · Cours Palier 1, TD P0/P1/CNC & 4 DS types',
         description: 'Cours complets Palier 1, 254 leçons, TD progressifs (★→★★★), 16 problèmes CNC, 4 DS corrigés et plans A/B/C.',
         hours: '12h / semaine',
         iconSvg: `
-          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="10" y1="50" x2="54" y2="50" opacity="0.5"/>
-            <line x1="18" y1="12" x2="18" y2="56" opacity="0.5"/>
-            <path d="M12 46 C 22 46, 28 24, 48 16" stroke-width="2"/>
-            <path d="M26 14 C 24 14, 24 22, 22 26 C 20 30, 19 30, 18 30" opacity="0.85"/>
-            <path d="M40 36 h10 l-6 7 6 7 h-10" opacity="0.85"/>
-            <circle cx="34" cy="27" r="2.5" fill="currentColor"/>
+          <svg class="w-12 h-12 subj-anim-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+            <line x1="11" y1="45" x2="53" y2="45" stroke-opacity="0.35" stroke-width="1.3"/>
+            <line x1="17" y1="13" x2="17" y2="51" stroke-opacity="0.35" stroke-width="1.3"/>
+            <path class="fx-wave-flow" d="M12 41 C 19 41, 21 20, 29 20 C 37 20, 39 40, 47 26 C 50 21, 52 17, 54 15" stroke-width="2.3"/>
+            <g class="fx-orbit-ccw" style="transform-origin:43px 23px">
+              <circle cx="43" cy="23" r="9.5" stroke-dasharray="3 3" stroke-opacity="0.55" stroke-width="1.2"/>
+              <circle cx="52.5" cy="23" r="2.6" fill="currentColor" stroke="none"/>
+            </g>
+            <path d="M26 16 C 23.5 16, 23 22, 21.5 27 C 20 32, 19.5 36, 17 36" stroke-width="2.1" class="fx-glow-soft"/>
+            <path d="M36 37 h11 l-6.5 6.5 L47 50 H36" stroke-width="1.9" opacity="0.9"/>
+            <circle class="fx-pulse-dot" cx="29" cy="20" r="2.8" fill="currentColor" stroke="none"/>
+          </svg>`,
+        heroAnimSvg: `
+          <svg class="w-full h-full subj-stage-svg" viewBox="0 0 220 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <g opacity="0.16" stroke-width="1">
+              <line x1="12" y1="56" x2="208" y2="56"/><line x1="48" y1="10" x2="48" y2="102"/><line x1="108" y1="10" x2="108" y2="102"/>
+            </g>
+            <g class="fx-orbit-ccw" style="transform-origin:48px 56px">
+              <circle cx="48" cy="56" r="28" stroke-width="1.5" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+              <line x1="48" y1="56" x2="76" y2="56" stroke-width="2" stroke-opacity="0.9"/>
+              <circle cx="76" cy="56" r="4" fill="currentColor" stroke="none"/>
+            </g>
+            <circle cx="48" cy="56" r="3" fill="currentColor" stroke="none" opacity="0.7"/>
+            <path class="fx-wave-flow" d="M88 56 C 102 18, 118 18, 132 56 C 146 94, 162 94, 176 56 C 186 30, 198 28, 208 48" stroke-width="2.6"/>
+            <path class="fx-wave-flow-2" d="M88 56 C 102 32, 118 32, 132 56 C 146 80, 162 80, 176 56 C 186 42, 198 40, 208 52" stroke-width="1.3" opacity="0.45"/>
+            <circle class="fx-pulse-dot" cx="110" cy="27" r="3.5" fill="currentColor" stroke="none"/>
+            <circle class="fx-pulse-dot-d2" cx="154" cy="85" r="3.5" fill="currentColor" stroke="none"/>
+            <text x="16" y="24" fill="currentColor" stroke="none" font-size="13" font-family="serif" font-weight="700" opacity="0.75">∫ f(x)dx</text>
+            <text x="172" y="24" fill="currentColor" stroke="none" font-size="12" font-family="serif" font-weight="700" opacity="0.72">e<tspan dy="-4" font-size="9">iθ</tspan></text>
           </svg>`,
         cours: [
           {
@@ -32602,19 +32848,46 @@ if (typeof MATHS_CHAPS !== 'undefined') {
         short: 'Physique',
         chaptersCount: '20 chapitres',
         accent: '#06B6D4',
+        accent2: '#3B82F6',
         accentClass: 'text-cyan-400',
         badgeBg: 'rgba(6, 182, 212, 0.14)',
+        fxTags: ['λ', 'ℏ', 'ω₀', 'γ'],
         subtitle: '6 Parties · 28 chapitres complets (Cours, TD, PDF A4) + Carnot YouTube + 4 DS',
         description: 'Électronique, Optique (Ch. 1–3), Mécanique (8 ch. + 105 vidéos Carnot), Quantique, Thermo & Électromagnétisme.',
         hours: '6h / semaine',
         iconSvg: `
-          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="24 14 10 46 38 46" stroke-width="1.8"/>
-            <line x1="4" y1="34" x2="17" y2="31"/>
-            <line x1="31" y1="30" x2="54" y2="23"/>
-            <line x1="32" y1="33" x2="54" y2="33" opacity="0.75"/>
-            <line x1="33" y1="36" x2="54" y2="43" opacity="0.5"/>
-            <path d="M40 14 Q 44 8, 48 14 T 56 14" stroke-width="1.8"/>
+          <svg class="w-12 h-12 subj-anim-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+            <g class="fx-orbit-cw" style="transform-origin:32px 32px">
+              <ellipse cx="32" cy="32" rx="20" ry="8" stroke-opacity="0.65"/>
+              <circle cx="52" cy="32" r="2.6" fill="#38BDF8" stroke="none"/>
+            </g>
+            <g class="fx-orbit-ccw" style="transform-origin:32px 32px">
+              <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(60 32 32)" stroke-opacity="0.7"/>
+              <circle cx="42" cy="49.3" r="2.4" fill="#818CF8" stroke="none"/>
+            </g>
+            <g class="fx-orbit-fast" style="transform-origin:32px 32px">
+              <ellipse cx="32" cy="32" rx="20" ry="8" transform="rotate(120 32 32)" stroke-opacity="0.55"/>
+              <circle cx="22" cy="14.7" r="2.4" fill="#F59E0B" stroke="none"/>
+            </g>
+            <circle class="fx-pulse-dot" cx="32" cy="32" r="4.5" fill="currentColor" stroke="none"/>
+            <circle cx="32" cy="32" r="8" stroke-opacity="0.28" stroke-width="1.2"/>
+          </svg>`,
+        heroAnimSvg: `
+          <svg class="w-full h-full subj-stage-svg" viewBox="0 0 220 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <line class="fx-beam-flow" x1="8" y1="68" x2="64" y2="56" stroke="#E0F2FE" stroke-width="2.4"/>
+            <polygon points="78,20 48,88 108,88" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/>
+            <line class="fx-beam-flow" x1="92" y1="50" x2="152" y2="30" stroke="#818CF8" stroke-width="2"/>
+            <line class="fx-beam-flow" x1="95" y1="56" x2="156" y2="52" stroke="#06B6D4" stroke-width="2.2"/>
+            <line class="fx-beam-flow" x1="98" y1="62" x2="154" y2="72" stroke="#10B981" stroke-width="2"/>
+            <line class="fx-beam-flow" x1="101" y1="68" x2="148" y2="90" stroke="#F59E0B" stroke-width="2"/>
+            <g class="fx-orbit-cw" style="transform-origin:182px 56px">
+              <ellipse cx="182" cy="56" rx="26" ry="10" stroke-width="1.4" stroke-opacity="0.7"/>
+              <ellipse cx="182" cy="56" rx="26" ry="10" transform="rotate(60 182 56)" stroke-width="1.4" stroke-opacity="0.55"/>
+              <ellipse cx="182" cy="56" rx="26" ry="10" transform="rotate(120 182 56)" stroke-width="1.4" stroke-opacity="0.55"/>
+              <circle cx="208" cy="56" r="3" fill="#38BDF8" stroke="none"/>
+            </g>
+            <circle class="fx-pulse-dot" cx="182" cy="56" r="4.5" fill="currentColor" stroke="none"/>
           </svg>`,
         cours: [
           {
@@ -32732,19 +33005,46 @@ if (typeof MATHS_CHAPS !== 'undefined') {
         short: 'SI',
         chaptersCount: '14 chapitres',
         accent: '#F59E0B',
+        accent2: '#EF4444',
         accentClass: 'text-amber-400',
         badgeBg: 'rgba(245, 158, 11, 0.14)',
+        fxTags: ['H(p)', 'ω', 'ξ', 'dB'],
         subtitle: 'Cinématique, Asservissements linéaires & Modélisation SysML',
         description: 'Schémas cinématiques, fonctions de transfert, diagrammes de Bode et analyse des systèmes complexes.',
         hours: '2h (+2h option)',
         iconSvg: `
-          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <g class="g1"><circle cx="24" cy="36" r="10"/>
-            <circle cx="24" cy="36" r="4"/>
-            <path d="M24 22v4M24 46v4M10 36h4M34 36h4M14 26l3 3M31 43l3 3M34 26l-3 3M17 43l-3 3"/>
-            </g><g class="g2"><circle cx="44" cy="22" r="7"/>
-            <circle cx="44" cy="22" r="2.5"/>
-            <path d="M44 12v3M44 29v3M34 22h3M51 22h3"/></g>
+          <svg class="w-12 h-12 subj-anim-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+            <g class="fx-gear-cw" style="transform-origin:24px 36px">
+              <circle cx="24" cy="36" r="10.5" stroke-width="2"/>
+              <circle cx="24" cy="36" r="4" fill="currentColor" fill-opacity="0.22"/>
+              <path d="M24 22v3.5M24 46.5V50M10 36h3.5M34.5 36H38M14.1 26.1l2.5 2.5M31.4 43.4l2.5 2.5M33.9 26.1l-2.5 2.5M16.6 43.4l-2.5 2.5" stroke-width="2.2"/>
+            </g>
+            <g class="fx-gear-ccw" style="transform-origin:43px 22px">
+              <circle cx="43" cy="22" r="7.5" stroke-width="1.9"/>
+              <circle cx="43" cy="22" r="2.7" fill="currentColor"/>
+              <path d="M43 11.5v3M43 29.5v3M32.5 22h3M50.5 22h3M35.6 14.6l2.1 2.1M48.3 27.3l2.1 2.1M50.4 14.6l-2.1 2.1M37.7 27.3l-2.1 2.1" stroke-width="2"/>
+            </g>
+            <path class="fx-wave-flow" d="M35 49 C 38 40, 41 42, 44 46 C 47 49, 50 45, 54 45" stroke-width="1.8" opacity="0.85"/>
+          </svg>`,
+        heroAnimSvg: `
+          <svg class="w-full h-full subj-stage-svg" viewBox="0 0 220 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <g class="fx-gear-cw" style="transform-origin:46px 64px">
+              <circle cx="46" cy="64" r="22" stroke-width="6" stroke-dasharray="5 5"/>
+              <circle cx="46" cy="64" r="15" stroke-width="1.8"/>
+              <circle cx="46" cy="64" r="5" fill="currentColor" fill-opacity="0.35" stroke-width="1.6"/>
+            </g>
+            <g class="fx-gear-ccw" style="transform-origin:84px 36px">
+              <circle cx="84" cy="36" r="14" stroke-width="5" stroke-dasharray="4 4.5"/>
+              <circle cx="84" cy="36" r="9" stroke-width="1.6"/>
+              <circle cx="84" cy="36" r="3" fill="currentColor"/>
+            </g>
+            <line x1="112" y1="88" x2="208" y2="88" stroke-opacity="0.35" stroke-width="1.4"/>
+            <line x1="116" y1="22" x2="116" y2="92" stroke-opacity="0.35" stroke-width="1.4"/>
+            <line x1="116" y1="44" x2="206" y2="44" stroke-dasharray="3 3" stroke-opacity="0.45" stroke-width="1.2"/>
+            <path class="fx-wave-flow" d="M116 88 C 126 86, 132 22, 146 28 C 158 34, 162 56, 174 42 C 184 36, 192 47, 206 44" stroke-width="2.5"/>
+            <circle class="fx-pulse-dot" cx="146" cy="28" r="3.5" fill="currentColor" stroke="none"/>
+            <text x="122" y="24" fill="currentColor" stroke="none" font-size="11" font-family="monospace" font-weight="700" opacity="0.72">SLCI · ξ=0.45</text>
           </svg>`,
         cours: [
           {
@@ -32793,20 +33093,43 @@ if (typeof MATHS_CHAPS !== 'undefined') {
         short: 'Chimie',
         chaptersCount: '12 chapitres',
         accent: '#10B981',
+        accent2: '#06B6D4',
         accentClass: 'text-emerald-400',
         badgeBg: 'rgba(16, 185, 129, 0.14)',
+        fxTags: ['pH', 'K°', 'H⁺', 'mol'],
         subtitle: 'Solutions aqueuses, Thermochimie, Cinétique & Cristallographie',
         description: 'Équilibres acido-basiques, diagrammes E-pH, lois de vitesse et méthodologie de travaux pratiques.',
         hours: '2h / semaine',
         iconSvg: `
-          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 14h12M25 14v12l-10 20a3 3 0 0 0 2.7 4.4h20.6a3 3 0 0 0 2.7-4.4L31 26V14"/>
-            <path d="M18 40h20" opacity="0.7"/>
-            <circle cx="48" cy="20" r="3"/>
-            <circle cx="54" cy="30" r="2.5"/>
-            <line x1="49.5" y1="22.5" x2="52.8" y2="27.8"/>
-            <circle cx="25" cy="45" r="1.5" fill="currentColor"/>
-            <circle cx="31" cy="43" r="1.5" fill="currentColor"/>
+          <svg class="w-12 h-12 subj-anim-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+            <path d="M20 14h12M23 14v12l-9.5 19.5a3.2 3.2 0 0 0 2.9 4.7h19.2a3.2 3.2 0 0 0 2.9-4.7L29 26V14" stroke-width="1.9"/>
+            <path class="fx-liquid-sway" d="M16.5 40 Q 21 37.5, 26 40 T 35.5 40 L 38 46.5 a2.5 2.5 0 0 1-2.3 3.5 H16.3 a2.5 2.5 0 0 1-2.3-3.5 Z" fill="currentColor" fill-opacity="0.26" stroke="none"/>
+            <circle class="fx-bubble fx-b1" cx="23" cy="44" r="2" fill="currentColor" stroke="none"/>
+            <circle class="fx-bubble fx-b2" cx="28" cy="42" r="1.6" fill="currentColor" stroke="none"/>
+            <circle class="fx-bubble fx-b3" cx="25.5" cy="36" r="1.4" fill="currentColor" stroke="none"/>
+            <g class="fx-orbit-slow" style="transform-origin:47px 23px">
+              <polygon points="47,14.5 54,18.7 54,27.3 47,31.5 40,27.3 40,18.7" stroke-width="1.6" opacity="0.88"/>
+              <circle cx="47" cy="23" r="4.2" stroke-dasharray="2.5 2" stroke-width="1.2" opacity="0.7"/>
+            </g>
+          </svg>`,
+        heroAnimSvg: `
+          <svg class="w-full h-full subj-stage-svg" viewBox="0 0 220 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M36 16h24M42 16v20L24 80a6 6 0 0 0 5.4 8.6h37.2A6 6 0 0 0 72 80L54 36V16" stroke-width="2.2"/>
+            <path class="fx-liquid-sway" d="M31 66 Q 40 61, 48 66 T 65 66 L 71 81 a5 5 0 0 1-4.5 7 H29.5 a5 5 0 0 1-4.5-7 Z" fill="currentColor" fill-opacity="0.25" stroke="none"/>
+            <circle class="fx-bubble fx-b1" cx="42" cy="74" r="3" fill="currentColor" stroke="none"/>
+            <circle class="fx-bubble fx-b2" cx="52" cy="70" r="2.4" fill="currentColor" stroke="none"/>
+            <circle class="fx-bubble fx-b3" cx="47" cy="56" r="2" fill="currentColor" stroke="none"/>
+            <g class="fx-orbit-slow" style="transform-origin:144px 56px">
+              <polygon points="144,24 172,40 172,72 144,88 116,72 116,40" stroke-width="2" fill="currentColor" fill-opacity="0.07"/>
+              <circle cx="144" cy="56" r="16" stroke-dasharray="5 4" stroke-width="1.5" opacity="0.7"/>
+              <circle cx="144" cy="24" r="4" fill="currentColor" stroke="none"/>
+              <circle cx="172" cy="72" r="4" fill="currentColor" stroke="none"/>
+              <circle cx="116" cy="72" r="4" fill="currentColor" stroke="none"/>
+            </g>
+            <line x1="172" y1="40" x2="196" y2="28" stroke-width="1.8" opacity="0.75"/>
+            <circle class="fx-pulse-dot" cx="198" cy="27" r="5" fill="currentColor" fill-opacity="0.35" stroke-width="1.8"/>
+            <text x="178" y="92" fill="currentColor" stroke="none" font-size="11" font-family="monospace" font-weight="700" opacity="0.72">pH = pKa</text>
           </svg>`,
         cours: [
           {
@@ -32855,21 +33178,40 @@ if (typeof MATHS_CHAPS !== 'undefined') {
         short: 'Info',
         chaptersCount: '12 chapitres',
         accent: '#A855F7',
+        accent2: '#06B6D4',
         accentClass: 'text-violet-400',
         badgeBg: 'rgba(168, 85, 247, 0.14)',
+        fxTags: ['O(n)', 'def', '01', 'BFS'],
         subtitle: 'Programme Officiel MPSI CPGE Maroc · Python, Piles/Files, Fichiers, NumPy, Images & Numérique',
         description: 'Architecture, Python, preuves & complexité, récursivité, piles/files, fichiers CSV, NumPy/Matplotlib, traitement d’images et ingénierie numérique.',
         hours: '2h / semaine',
         iconSvg: `
-          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="8" y="16" width="24" height="18" rx="3"/>
-            <path d="M16 22l-3 3 3 3M24 22l3 3-3 3M20 21l-1 8"/>
-            <circle cx="46" cy="20" r="3.5"/>
-            <circle cx="38" cy="40" r="3.5"/>
-            <circle cx="52" cy="42" r="3.5"/>
-            <line x1="44.5" y1="23.2" x2="39.5" y2="36.8"/>
-            <line x1="47.2" y1="23.3" x2="51" y2="38.6"/>
-            <line x1="41.5" y1="40.5" x2="48.5" y2="41.5"/>
+          <svg class="w-12 h-12 subj-anim-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="52" height="52" rx="14" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
+            <rect x="11" y="15" width="24" height="19" rx="4" fill="currentColor" fill-opacity="0.1" stroke-width="1.8"/>
+            <path d="M16 22 l3.5 2.8 -3.5 2.8" stroke-width="2"/>
+            <line class="fx-blink" x1="22.5" y1="27.6" x2="29.5" y2="27.6" stroke-width="2.2"/>
+            <path class="fx-stream" d="M35 24 L48 20 L40 41 L52 45 L48 20" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <circle class="fx-pulse-dot" cx="48" cy="20" r="3.4" fill="currentColor" stroke="none"/>
+            <circle class="fx-pulse-dot-d2" cx="40" cy="41" r="3.4" fill="currentColor" stroke="none"/>
+            <circle class="fx-pulse-dot-d3" cx="52" cy="45" r="3.2" fill="#06B6D4" stroke="none"/>
+            <path d="M14 43 h14 M14 48 h9" stroke-opacity="0.55" stroke-width="1.8"/>
+          </svg>`,
+        heroAnimSvg: `
+          <svg class="w-full h-full subj-stage-svg" viewBox="0 0 220 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="12" y="18" width="94" height="74" rx="10" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="24" cy="29" r="2.6" fill="#FB7185" stroke="none"/><circle cx="33" cy="29" r="2.6" fill="#FBBF24" stroke="none"/><circle cx="42" cy="29" r="2.6" fill="#34D399" stroke="none"/>
+            <line x1="12" y1="38" x2="106" y2="38" stroke-opacity="0.3" stroke-width="1.2"/>
+            <text x="20" y="54" fill="currentColor" stroke="none" font-size="10.5" font-family="monospace" font-weight="700" opacity="0.9">def bfs(G,s):</text>
+            <text x="24" y="68" fill="currentColor" stroke="none" font-size="10" font-family="monospace" opacity="0.65">q = deque([s])</text>
+            <text x="24" y="82" fill="#06B6D4" stroke="none" font-size="10" font-family="monospace" opacity="0.85">return dist</text>
+            <rect class="fx-blink" x="92" y="73" width="5" height="10" rx="1" fill="currentColor" stroke="none"/>
+            <path class="fx-stream" d="M126 56 L154 28 L196 38 L166 84 L126 56 M154 28 L166 84 M196 38 L204 78 L166 84" stroke-width="1.8" stroke-dasharray="5 5"/>
+            <circle class="fx-pulse-dot" cx="126" cy="56" r="5.5" fill="currentColor" stroke="none"/>
+            <circle class="fx-pulse-dot-d2" cx="154" cy="28" r="5" fill="#06B6D4" stroke="none"/>
+            <circle class="fx-pulse-dot-d3" cx="196" cy="38" r="5" fill="currentColor" stroke="none"/>
+            <circle class="fx-pulse-dot" cx="166" cy="84" r="5" fill="#06B6D4" stroke="none"/>
+            <circle class="fx-pulse-dot-d2" cx="204" cy="78" r="4.5" fill="currentColor" stroke="none"/>
           </svg>`,
         cours: [
           {
@@ -33033,7 +33375,6 @@ if (typeof MATHS_CHAPS !== 'undefined') {
 
     Object.values(SUBJECTS).forEach(s => {
       s.chaptersCount = PROG[s.id].reduce((n, m) => n + m[1].split('|').length, 0) + ' chapitres';
-      s.iconSvg = s.id === 'si' ? s.iconSvg : s.iconSvg.replace(/<(path|line) /g, '<$1 pathLength="1" ');
     });
 
     function chapterList(s) {
@@ -33189,8 +33530,8 @@ if (typeof MATHS_CHAPS !== 'undefined') {
     function playAndOpen(card, id) {
       if (card.classList.contains('go')) return;
       card.classList.add('go');
-      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      setTimeout(() => openSubject(id), calme ? 0 : 1000);
+      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-motion') === 'reduced';
+      setTimeout(() => openSubject(id), calme ? 0 : 240);
     }
     function replay(el) { el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }
 
@@ -37080,7 +37421,7 @@ MECA_CHAPS[5] = {
   sims: [
     {
       name: 'Labo Virtuel — Oscillateur harmonique, amorti & portrait de phase',
-      source: 'Portail Prof. Saad (Interne)',
+      source: 'Maestr CPGE (Interne)',
       desc: 'Faites varier la raideur, la masse, le facteur de qualité Q et observez en direct x(t), les énergies et le portrait de phase.',
       internalLab: 'oscillateur',
       url: null
@@ -37783,8 +38124,8 @@ MECA_CHAPS[6] = {
   },
   sims: [
     {
-      name: 'Labo Virtuel — Oscillateur & Pendule (Portail Prof. Saad)',
-      source: 'Portail Prof. Saad (Interne)',
+      name: 'Labo Virtuel — Oscillateur & Pendule (Maestr CPGE)',
+      source: 'Maestr CPGE (Interne)',
       desc: 'Testez l’influence de l’inertie et de l’amortissement sur les oscillations libres et le portrait de phase.',
       internalLab: 'oscillateur',
       url: null
@@ -38420,7 +38761,7 @@ MECA_CHAPS[7] = {
   sims: [
     {
       name: 'Labo Virtuel — Orbites de Kepler & Énergie potentielle effective',
-      source: 'Portail Prof. Saad (Interne)',
+      source: 'Maestr CPGE (Interne)',
       desc: 'Faites varier la vitesse initiale et l’excentricité pour visualiser cercle, ellipse, parabole, hyperbole et loi des aires.',
       internalLab: 'kepler',
       url: null
@@ -39092,8 +39433,8 @@ MECA_CHAPS[8] = {
   },
   sims: [
     {
-      name: 'Labo Virtuel — Mécanique céleste & Trajectoires (Portail Prof. Saad)',
-      source: 'Portail Prof. Saad (Interne)',
+      name: 'Labo Virtuel — Mécanique céleste & Trajectoires (Maestr CPGE)',
+      source: 'Maestr CPGE (Interne)',
       desc: 'Comparez les trajectoires dans le référentiel inertiel et le puits de potentiel effectif centrifuge.',
       internalLab: 'kepler',
       url: null
@@ -39388,7 +39729,7 @@ MECA_CHAPS[8] = {
 /* ============================================================================
    OPTIQUE LYCÉE CARNOT · 4 SUJETS DE DS CHRONOMÉTRÉS (OPTIQUE & MÉCANIQUE)
    RAPPELS BREFS MÉCANIQUE (CH. 1–8) · QUIZ DE COLLES MÉCANIQUE (16 QUESTIONS)
-   Portail Prof. Saad • CPGE Maroc MPSI (Physique)
+   Maestr CPGE — Banque DS & Parcours Lycée Carnot (Physique)
    ============================================================================ */
 
 /* ============================================================================
@@ -39545,7 +39886,7 @@ const OPTIQUE_CARNOT = {
     sims: [
       {
         name: 'Labo Lentille Mince 2D/3D (intégré)',
-        source: 'Portail Prof. Saad',
+        source: 'Maestr CPGE',
         internalLab: 'optique',
         url: null,
         desc: '3 rayons particuliers, objet réel/virtuel, LC/LD en direct.'
@@ -39612,7 +39953,7 @@ const OPTIQUE_CARNOT = {
     sims: [
       {
         name: 'Labo Lentille Mince 2D/3D (intégré)',
-        source: 'Portail Prof. Saad',
+        source: 'Maestr CPGE',
         internalLab: 'optique',
         url: null,
         desc: '3 rayons particuliers, objet réel/virtuel, LC/LD en direct.'
@@ -43757,10 +44098,17 @@ const MECA_QUIZ_EXTRA = [
             <div class="banner-overlay"></div>
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div class="lg:col-span-7">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-mono-code tracking-wider uppercase mb-3"
-                     style="background:var(--bg-surface);border-color:var(--border-strong);color:#818CF8">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>Programme CPGE Maroc / CNC · 31 chapitres · 254 leçons · 100 % Autonome</span>
+                <div class="flex flex-wrap items-center gap-3 mb-3">
+                  <div data-ico="maths" onclick="replay(this)" title="Cliquer pour animer"
+                       class="go cursor-pointer subj-emblem-wrap border shrink-0"
+                       style="width:56px;height:56px;background:linear-gradient(145deg,rgba(99,102,241,0.22),var(--bg-surface));border-color:rgba(99,102,241,0.5);color:#818CF8;">
+                    ${s.iconSvg}
+                  </div>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono-code tracking-wider uppercase"
+                       style="background:var(--bg-surface);border-color:var(--border-strong);color:#818CF8">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span>Maestr CPGE · Maths Maroc / CNC · 31 chapitres</span>
+                  </div>
                 </div>
                 <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2" style="color:var(--text-primary)">
                   Mathématiques MPSI — Cours Palier 1, TD &amp; DS Types
@@ -43787,12 +44135,13 @@ const MECA_QUIZ_EXTRA = [
                 </div>
               </div>
 
-              <!-- Carte Progression Live -->
+              <!-- Carte Progression Live + Scène animée Maths -->
               <div class="lg:col-span-5 obs-card rounded-2xl p-5 backdrop-blur-md space-y-4">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-mono-code uppercase tracking-wider text-indigo-400">Avancement Année MPSI</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-mono-code uppercase tracking-wider text-indigo-400 font-semibold">Avancement Année MPSI</span>
                   <span class="text-xs font-mono-code font-bold text-emerald-400">${stats.pctChaps}% maîtrisé</span>
                 </div>
+                ${s.heroAnimSvg ? `<div class="w-full h-24 rounded-xl border overflow-hidden px-2" style="background:radial-gradient(circle at 50% 50%, rgba(99,102,241,0.14), var(--bg-elevated) 78%);border-color:var(--border-subtle);color:#818CF8" aria-hidden="true">${s.heroAnimSvg}</div>` : ''}
 
                 <div>
                   <div class="flex items-center justify-between text-xs mb-1">
@@ -51259,6 +51608,26 @@ const MECA_QUIZ_EXTRA = [
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
     }, { passive: true });
 
+    function syncMotionUI() {
+      const reduced = document.documentElement.getAttribute('data-motion') === 'reduced';
+      const lbl = document.getElementById('drawerMotionLabel');
+      if (lbl) lbl.textContent = reduced ? 'Calme (Off)' : 'Activés';
+    }
+
+    function toggleMotionMode() {
+      const isReduced = document.documentElement.getAttribute('data-motion') === 'reduced';
+      if (isReduced) {
+        document.documentElement.removeAttribute('data-motion');
+        try { localStorage.setItem('profsaad_motion', 'full'); } catch (e) {}
+        showToast('Effets & animations activés');
+      } else {
+        document.documentElement.setAttribute('data-motion', 'reduced');
+        try { localStorage.setItem('profsaad_motion', 'reduced'); } catch (e) {}
+        showToast('Mode calme activé (animations réduites)');
+      }
+      syncMotionUI();
+    }
+
     function toggleTheme() {
       const isDark = (document.documentElement.getAttribute('data-mode') || 'dark') === 'dark';
       let next = isDark ? 'light' : 'dark';
@@ -51441,36 +51810,46 @@ const MECA_QUIZ_EXTRA = [
       const cardsHtml = Object.values(SUBJECTS).map(s => `
         <button onclick="playAndOpen(this,'${s.id}')"
                 style="--accent-color: ${s.accent};"
-                class="carte obs-card obs-card-interactive group rounded-2xl p-6 text-left flex flex-col justify-between relative overflow-hidden focus:outline-none">
+                class="carte obs-card obs-card-interactive group rounded-2xl p-5 sm:p-6 text-left flex flex-col justify-between relative overflow-hidden focus:outline-none">
+          <div class="subj-card-beam" style="background: linear-gradient(90deg, ${s.accent}, ${s.accent2 || s.accent});"></div>
           ${fond(s)}
-          <div class="absolute -top-10 -right-10 w-28 h-28 rounded-full opacity-15 group-hover:opacity-25 transition-opacity blur-2xl pointer-events-none"
-               style="background-color: ${s.accent};"></div>
+          <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full opacity-15 group-hover:opacity-30 transition-opacity blur-2xl pointer-events-none"
+               style="background: radial-gradient(circle, ${s.accent}, transparent 70%);"></div>
 
           <div>
-            <div class="flex items-center justify-between gap-1.5 mb-5">
-              <span class="text-[10px] font-mono-code font-medium px-2 py-0.5 rounded-full whitespace-nowrap"
+            <div class="flex items-center justify-between gap-1.5 mb-4">
+              <span class="text-xs font-mono-code font-semibold px-2.5 py-0.5 rounded-full whitespace-nowrap"
                     style="background-color: ${s.badgeBg}; color: ${s.accent};">
                 ${s.chaptersCount}
               </span>
-              <span class="text-[10px] font-mono-code whitespace-nowrap" style="color: var(--text-muted);">${s.hours}</span>
+              <span class="text-xs font-mono-code whitespace-nowrap" style="color: var(--text-muted);">${s.hours}</span>
             </div>
 
-            <div data-ico="${s.id}" class="mb-5 transition-transform duration-300 group-hover:scale-105" style="color: ${s.accent};">
-              ${s.iconSvg}
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <div data-ico="${s.id}" class="subj-emblem-wrap border"
+                   style="background: linear-gradient(145deg, ${s.badgeBg}, var(--bg-elevated)); border-color: ${s.accent}40; color: ${s.accent};">
+                ${s.iconSvg}
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full opacity-75 group-hover:scale-125 transition-transform"
+                    style="background: ${s.accent}; box-shadow: 0 0 12px ${s.accent};"></span>
             </div>
 
-            <h2 class="text-lg font-semibold tracking-tight mb-2" style="color: var(--text-primary);">
+            <h2 class="text-lg font-bold tracking-tight mb-1.5" style="color: var(--text-primary);">
               ${s.name}
             </h2>
-            <p class="text-xs leading-relaxed mb-5" style="color: var(--text-secondary);">
+            <p class="text-xs leading-relaxed mb-3.5" style="color: var(--text-secondary);">
               ${s.description}
             </p>
+
+            <div class="subj-fx-tags" aria-hidden="true">
+              ${(s.fxTags || []).map(tag => `<span class="subj-fx-pill">${tag}</span>`).join('')}
+            </div>
           </div>
 
-          <div class="pt-4 border-t flex items-center justify-between text-xs font-medium"
+          <div class="pt-3.5 border-t flex items-center justify-between text-xs font-semibold"
                style="border-color: var(--border-subtle); color: ${s.accent};">
-            <span>Découvrir les cours</span>
-            <span class="transform transition-transform group-hover:translate-x-1">→</span>
+            <span>Ouvrir la matière</span>
+            <span class="transform transition-transform duration-200 group-hover:translate-x-1.5">→</span>
           </div>
         </button>
       `).join('');
@@ -51492,10 +51871,12 @@ const MECA_QUIZ_EXTRA = [
         <section class="fade-in space-y-7">
           <!-- 1. TITRE COURT + RECHERCHE GLOBALE (Compact : les 5 matières visibles immédiatement !) -->
           <div class="pt-1 sm:pt-2 max-w-4xl mx-auto text-center space-y-4">
-            <div class="space-y-1.5">
-              <p class="text-xs font-mono-code uppercase tracking-widest font-semibold" style="color: var(--accent-1);">
-                Prof. Saad · CPGE MPSI Maroc · 95 chapitres
-              </p>
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono-code font-semibold tracking-wider uppercase"
+                   style="background: var(--bg-surface); border-color: var(--accent-border); color: var(--accent-1);">
+                <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent-2);"></span>
+                <span>Maestr CPGE · MPSI Maroc · 95 chapitres</span>
+              </div>
               <h1 class="text-2xl sm:text-4xl font-bold tracking-tight" style="color: var(--text-primary);">
                 Votre portail scientifique MPSI
               </h1>
@@ -51503,9 +51884,13 @@ const MECA_QUIZ_EXTRA = [
 
             <div class="max-w-2xl mx-auto text-left">
               <div class="relative">
+                <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7.5"></circle>
+                  <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                </svg>
                 <input id="chapterSearchInput" type="search" oninput="chercher(this.value)" aria-label="Chercher un chapitre ou un PDF"
                        placeholder="Rechercher un chapitre, un DS, une notion ou un PDF (Kepler, Bode, Matrices, NumPy, LYDEX…)"
-                       class="obs-card w-full rounded-2xl pl-5 pr-20 py-3.5 text-sm sm:text-base focus:outline-none focus:border-indigo-400"
+                       class="obs-card w-full rounded-2xl pl-11 pr-20 py-3.5 text-sm sm:text-base focus:outline-none focus:border-indigo-400"
                        style="color:var(--text-primary)">
                 <span class="hidden sm:inline-flex items-center gap-1 absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono-code px-2.5 py-1 rounded-lg border pointer-events-none"
                       style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-muted)">Ctrl+K</span>
@@ -51903,30 +52288,49 @@ const MECA_QUIZ_EXTRA = [
           </div>
 
           <!-- En-tête Matière -->
-          <div class="obs-card rounded-2xl p-6 sm:p-8 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div class="flex items-start sm:items-center gap-5">
-              <div data-ico="${s.id}" onclick="replay(this)" class="go cursor-pointer p-3 rounded-2xl border shrink-0" style="background-color: ${s.badgeBg}; border-color: ${s.accent}44; color: ${s.accent};">
-                ${s.iconSvg}
+          <div class="obs-card subj-hero-banner rounded-2xl p-6 sm:p-8 mb-6 flex flex-col gap-5"
+               style="--subj-acc: ${s.accent}; --subj-soft: ${s.badgeBg};">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div class="flex items-start sm:items-center gap-4 sm:gap-5 min-w-0">
+                <div data-ico="${s.id}" onclick="replay(this)" title="Cliquer pour animer"
+                     class="go cursor-pointer subj-emblem-wrap border shrink-0"
+                     style="width:68px;height:68px;background: linear-gradient(145deg, ${s.badgeBg}, var(--bg-elevated)); border-color: ${s.accent}55; color: ${s.accent};">
+                  ${s.iconSvg}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <p class="text-xs font-mono-code uppercase tracking-wider font-bold" style="color: ${s.accent};">Maestr CPGE • MPSI</p>
+                    <span class="text-xs font-mono-code px-2 py-0.5 rounded-full" style="background:${s.badgeBg};color:${s.accent}">${s.chaptersCount}</span>
+                  </div>
+                  <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-1">${s.name}</h1>
+                  <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">${s.subtitle}</p>
+                </div>
               </div>
-              <div>
-                <p class="text-xs font-mono-code uppercase tracking-wider mb-1" style="color: ${s.accent};">CPGE MPSI • Prof. Saad</p>
-                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-1">${s.name}</h1>
-                <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">${s.subtitle}</p>
-              </div>
+
+              ${s.heroAnimSvg ? `
+                <div class="subj-stage-box hidden md:flex items-center justify-center" style="color: ${s.accent};" aria-hidden="true">
+                  ${s.heroAnimSvg}
+                </div>
+              ` : ''}
             </div>
 
             <!-- Sélecteur d'onglets uniformes (Cours · TD · DS · Quiz · Fiches · PDF) -->
-            <div class="flex flex-wrap items-center gap-1 p-1.5 rounded-xl border self-start sm:self-center"
-                 style="background-color: var(--bg-main); border-color: var(--border-subtle);">
-              ${tabs.map(t => `
-                <button onclick="state.subjectTab='${t.id}'; render()"
-                        class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all"
-                        style="${activeTab === t.id
-                          ? `background-color: ${s.accent}; color: #FFFFFF;`
-                          : `color: var(--text-secondary);`}">
-                  ${t.label}
-                </button>
-              `).join('')}
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t" style="border-color: var(--border-subtle);">
+              <div class="flex flex-wrap items-center gap-1 p-1.5 rounded-xl border"
+                   style="background-color: var(--bg-main); border-color: var(--border-subtle);">
+                ${tabs.map(t => `
+                  <button onclick="state.subjectTab='${t.id}'; render()"
+                          class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all"
+                          style="${activeTab === t.id
+                            ? `background: linear-gradient(135deg, ${s.accent}, ${s.accent2 || s.accent}); color: #FFFFFF; box-shadow: 0 6px 16px -6px ${s.accent};`
+                            : `color: var(--text-secondary);`}">
+                    ${t.label}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="hidden sm:flex items-center gap-1.5" aria-hidden="true">
+                ${(s.fxTags || []).map(tag => `<span class="subj-fx-pill" style="border-color:${s.accent}35;color:${s.accent}">${tag}</span>`).join('')}
+              </div>
             </div>
           </div>
 
@@ -52260,7 +52664,7 @@ const MECA_QUIZ_EXTRA = [
         <section class="fade-in max-w-4xl mx-auto">
           <button onclick="navigate('home')" class="inline-flex items-center gap-2 text-xs font-medium hover:text-indigo-400 mb-3" style="color: var(--text-secondary);">← Retour à l’accueil</button>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Programme Officiel CPGE MPSI</h1>
-          <p class="text-sm mb-8" style="color: var(--text-secondary);">Organisation hebdomadaire et axes majeurs encadrés par <strong style="color: var(--text-primary);">Prof. Saad</strong>.</p>
+          <p class="text-sm mb-8" style="color: var(--text-secondary);">Organisation hebdomadaire et axes majeurs du cursus scientifique sur <strong style="color: var(--text-primary);">Maestr CPGE</strong>.</p>
 
           <div class="obs-card rounded-2xl overflow-hidden mb-6">
             <div class="overflow-x-auto">
@@ -52288,7 +52692,7 @@ const MECA_QUIZ_EXTRA = [
           ${Object.values(SUBJECTS).map(s => `<details class="mb-3"><summary class="obs-card rounded-2xl p-4 cursor-pointer font-semibold" style="color:${s.accent}">${s.name} : ${s.chaptersCount}</summary><div class="pt-4">${chapterList(s)}</div></details>`).join('')}
 
           <div class="obs-card rounded-2xl p-6 mt-6">
-            <h2 class="font-semibold text-base mb-2">Méthodologie de réussite — Prof. Saad</h2>
+            <h2 class="font-semibold text-base mb-2">Méthodologie de réussite — Maestr CPGE</h2>
             <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
               La réussite en MPSI repose sur trois piliers : la maîtrise parfaite des <strong>définitions et hypothèses de théorèmes</strong> avant chaque colle, la pratique régulière des <strong>Rappels Brefs</strong> et la compréhension physique des phénomènes grâce aux <strong>simulations du Laboratoire Virtuel</strong>.
             </p>
@@ -52369,6 +52773,7 @@ const MECA_QUIZ_EXTRA = [
       applyAccent(localStorage.getItem('profsaad_accent') || 'indigo', true);
       applyFont(localStorage.getItem('profsaad_font') || 'jakarta', true);
       applyFontSize(localStorage.getItem('profsaad_size') || 'md', true);
+      syncMotionUI();
       if (!applyHashRoute()) render();
     };
 

@@ -1,5 +1,5 @@
 /* ============================================================================
-   Prof. Saad • CPGE MPSI Maroc — Informatique 1re année (Programme Officiel)
+   Maestr CPGE — Informatique 1re année MPSI (Programme Officiel)
    3 Parties · 12 Chapitres complets (S1 Architecture/Python/Algo,
    S2 Structures/Fichiers/NumPy/Images, Algo Classique & Ingénierie Numérique)
    Schémas SVG, questions de colle & TD progressifs corrigés type CNC

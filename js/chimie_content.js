@@ -1,5 +1,5 @@
 /* ============================================================================
-   Prof. Saad • CPGE MPSI — Chimie MPSI Complète (3 Parties, 10 Chapitres)
+   Maestr CPGE — Chimie MPSI Complète (3 Parties, 10 Chapitres)
    Cours détaillés, schémas SVG, questions de colle & TD progressifs corrigés
    Sources : LYMED MPSI 1 & 2, LYDEX Benguerir, Ibn Timiya Marrakech, Programme CPGE
    ============================================================================ */

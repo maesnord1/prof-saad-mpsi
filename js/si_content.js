@@ -1,5 +1,5 @@
 /* ============================================================================
-   Prof. Saad • CPGE MPSI — Sciences de l'Ingénieur (SI) Complète (3 Parties, 14 Chapitres)
+   Maestr CPGE — Sciences de l'Ingénieur (SI) Complète (3 Parties, 14 Chapitres)
    Cours détaillés, schémas SVG, questions de colle & TD progressifs corrigés
    Sources : LYMED MPSI 1 & 2, LYDEX Benguerir, Klub Prépa SII, Programme CPGE
    ============================================================================ */

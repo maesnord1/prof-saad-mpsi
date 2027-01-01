@@ -1,5 +1,5 @@
 /* ============================================================================
-   Prof. Saad • CPGE MPSI — Moteur Multi-Matières (Physique 28, Chimie 10,
+   Maestr CPGE — Moteur Multi-Matières (Physique 28, Chimie 10,
    SI 14, Info 9 · Export PDF A4) & Bibliothèque Scientifique Indépendante
    (PDFs locaux bibliotheque/ avec repli Google Drive, Favoris, Récents, Packs)
    ============================================================================ */
@@ -821,7 +821,7 @@
     return `
       <div class="pdf-header">
         <div>
-          <div class="pdf-brand">Prof. Saad • CPGE MPSI — ${escHtml(b.name)} (Programme Officiel 2026–2027)</div>
+          <div class="pdf-brand">Maestr CPGE — ${escHtml(b.name)} (Programme Officiel 2026–2027)</div>
           <div class="pdf-sub">Partie ${part.num} : ${escHtml(part.name)} • Chapitre ${escHtml(meta.code)}</div>
         </div>
         <div class="pdf-badge">${escHtml(modeTitles[mode] || 'Document')}</div>
@@ -830,7 +830,7 @@
       ${inner}
       <div class="pdf-footer">
         <span>Sources : ${escHtml((meta.sources || []).join(' · '))}</span>
-        <span>Portail Prof. Saad — CPGE MPSI</span>
+        <span>Maestr CPGE — Portail MPSI</span>
       </div>
     `;
   }
