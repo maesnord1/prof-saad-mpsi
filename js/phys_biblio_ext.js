@@ -35,100 +35,158 @@
     try { localStorage.setItem(BIB_REC_KEY, JSON.stringify(rec.slice(0, 8))); } catch (e) {}
   }
 
-  /* Catalogue ordonné des Cours / Leçons par Matière */
-  const LESSONS = {
+  /* Catalogue condensé & ordonné des Cours / Leçons par Matière et Grande Partie */
+  const LESSON_GROUPS = {
     physique: [
-      { id: 'p1-1', part: 'p1', label: '1.1 · Électronique — ARQS & Lois générales', chap: 'p1-1' },
-      { id: 'p1-2', part: 'p1', label: '1.2 · Électronique — Dipôles & Circuits linéaires', chap: 'p1-2' },
-      { id: 'p1-3', part: 'p1', label: '1.3 · Électronique — Régime transitoire (RC, RL, RLC)', chap: 'p1-3' },
-      { id: 'p1-4', part: 'p1', label: '1.4 · Électronique — Régime sinusoïdal forcé (RSF)', chap: 'p1-4' },
-      { id: 'p1-5', part: 'p1', label: '1.5 · Électronique — Filtrage linéaire', chap: 'p1-5' },
-      { id: 'p1-6', part: 'p1', label: '1.6 · Électronique — Amplificateur Linéaire Intégré (ALI)', chap: 'p1-6' },
-      { id: 'p1-0', part: 'p1', label: 'Électronique — Problèmes, DS & Synthèses' },
-      { id: 'p2-1', part: 'p2', label: '2.1 · Optique — Approximation géométrique & Rayon lumineux', chap: 'p2-1' },
-      { id: 'p2-2', part: 'p2', label: '2.2 · Optique — Formation des images (Gauss, Lentilles, Miroirs)', chap: 'p2-2' },
-      { id: 'p2-3', part: 'p2', label: '2.3 · Optique — Instruments & Dispositifs optiques', chap: 'p2-3' },
-      { id: 'p2-0', part: 'p2', label: 'Optique — Problèmes, DS & Synthèses' },
-      { id: 'p3-1', part: 'p3', label: '3.1 · Mécanique — Cinématique & Paramétrage du mouvement', chap: 'p3-1' },
-      { id: 'p3-2', part: 'p3', label: '3.2 · Mécanique — Dynamique en référentiel galiléen', chap: 'p3-2' },
-      { id: 'p3-3', part: 'p3', label: '3.3 · Mécanique — Puissance, Travail & Énergie (TEC)', chap: 'p3-3' },
-      { id: 'p3-4', part: 'p3', label: '3.4 · Mécanique — Particules chargées dans E et B', chap: 'p3-4' },
-      { id: 'p3-5', part: 'p3', label: '3.5 · Mécanique — Oscillateur linéaire 1 DDL', chap: 'p3-5' },
-      { id: 'p3-6', part: 'p3', label: '3.6 · Mécanique — Théorème du moment cinétique', chap: 'p3-6' },
-      { id: 'p3-7', part: 'p3', label: '3.7 · Mécanique — Forces centrales conservatives & Kepler', chap: 'p3-7' },
-      { id: 'p3-8', part: 'p3', label: '3.8 · Mécanique — Dynamique en référentiel non galiléen', chap: 'p3-8' },
-      { id: 'p3-0', part: 'p3', label: 'Mécanique — Problèmes, DS & Synthèses' },
-      { id: 'p4-1', part: 'p4', label: '4.1 · Physique quantique — Introduction au monde quantique', chap: 'p4-1' },
-      { id: 'p5-1', part: 'p5', label: '5.1 · Thermodynamique — Gaz parfait & Systèmes à l’équilibre', chap: 'p5-1' },
-      { id: 'p5-2', part: 'p5', label: '5.2 · Thermodynamique — Statique des fluides', chap: 'p5-2' },
-      { id: 'p5-3', part: 'p5', label: '5.3 · Thermodynamique — Premier principe (système fermé)', chap: 'p5-3' },
-      { id: 'p5-4', part: 'p5', label: '5.4 · Thermodynamique — Second principe & Entropie', chap: 'p5-4' },
-      { id: 'p5-5', part: 'p5', label: '5.5 · Thermodynamique — Changement d’état du corps pur', chap: 'p5-5' },
-      { id: 'p5-6', part: 'p5', label: '5.6 · Thermodynamique — Machines thermiques', chap: 'p5-6' },
-      { id: 'p5-0', part: 'p5', label: 'Thermodynamique — Problèmes, DS & Synthèses' },
-      { id: 'p6-1', part: 'p6', label: '6.1 · Électromagnétisme — Champ & Potentiel électrostatiques', chap: 'p6-1' },
-      { id: 'p6-2', part: 'p6', label: '6.2 · Électromagnétisme — Dipôle électrostatique', chap: 'p6-2' },
-      { id: 'p6-3', part: 'p6', label: '6.3 · Électromagnétisme — Champ magnétostatique', chap: 'p6-3' },
-      { id: 'p6-4', part: 'p6', label: '6.4 · Électromagnétisme — Dipôle magnétique', chap: 'p6-4' },
-      { id: 'p6-0', part: 'p6', label: 'Électromagnétisme — Problèmes & Synthèses' },
-      { id: 'p-ds', part: 'gen', label: 'DS, DM/DL & Résumés généraux Physique (toutes écoles)' },
-      { id: 'p-spe', part: 'spe', label: 'Approfondissement Concours / Spé (Ondes, Induction, Solide, Thermique)' }
+      { id: 'p1', title: 'I · Électronique & Filtrage', color: '#06B6D4' },
+      { id: 'p2', title: 'II · Optique Géométrique', color: '#6366F1' },
+      { id: 'p3', title: 'III · Mécanique du Point & Solide', color: '#0EA5E9' },
+      { id: 'p4', title: 'IV · Physique Quantique', color: '#A855F7' },
+      { id: 'p5', title: 'V · Thermodynamique', color: '#F59E0B' },
+      { id: 'p6', title: 'VI · Électromagnétisme', color: '#10B981' },
+      { id: 'gen', title: 'VII · Annales DS & Approfondissements', color: '#EC4899' }
     ],
     maths: [
-      { id: 'm-01', part: 'm1', label: '01 · Logique, Raisonnements & Récurrence' },
-      { id: 'm-02', part: 'm3', label: '02 · Ensembles, Relations & Applications' },
-      { id: 'm-03', part: 'm1', label: '03 · Calculs algébriques, Sommes, Produits & Trigonométrie' },
-      { id: 'm-04', part: 'm1', label: '04 · Nombres complexes' },
-      { id: 'm-05', part: 'm2', label: '05 · Fonctions usuelles & Étude de fonctions' },
-      { id: 'm-06', part: 'm2', label: '06 · Primitives & Équations différentielles linéaires' },
-      { id: 'm-07', part: 'm3', label: '07 · Nombres réels' },
-      { id: 'm-08', part: 'm3', label: '08 · Suites numériques' },
-      { id: 'm-09', part: 'm4', label: '09 · Limite & Continuité' },
-      { id: 'm-10', part: 'm4', label: '10 · Dérivabilité & Fonctions convexes' },
-      { id: 'm-11', part: 'm5', label: '11 · Analyse asymptotique & Développements limités' },
-      { id: 'm-12', part: 'm3', label: '12 · Arithmétique dans ℤ' },
-      { id: 'm-13', part: 'm5', label: '13 · Structures algébriques (Groupes, Anneaux, Corps)' },
-      { id: 'm-14', part: 'm4', label: '14 · Polynômes & Fractions rationnelles' },
-      { id: 'm-15', part: 'm3', label: '15 · Calcul matriciel & Systèmes linéaires' },
-      { id: 'm-16', part: 'm5', label: '16 · Espaces vectoriels & Applications linéaires' },
-      { id: 'm-17', part: 'm5', label: '17 · Dimension finie & Représentation matricielle' },
-      { id: 'm-18', part: 'm5', label: '18 · Groupe symétrique & Déterminants' },
-      { id: 'm-19', part: 'm5', label: '19 · Espaces préhilbertiens réels, Géométrie & Affines' },
-      { id: 'm-20', part: 'm5', label: '20 · Séries numériques & Familles sommables' },
-      { id: 'm-21', part: 'm6', label: '21 · Intégration sur un segment' },
-      { id: 'm-22', part: 'm6', label: '22 · Dénombrement, Probabilités & Variables aléatoires' },
-      { id: 'm-23', part: 'm4', label: '23 · Courbes paramétrées & Fonctions de 2 variables' },
-      { id: 'm-spe', part: 'spe', label: 'Approfondissement Spé (EVN, Réduction, Séries de fonctions, Intégrales impropres)' },
-      { id: 'm-ds', part: 'gen', label: 'DS, DM/DL, Problèmes, Colles & Livres Maths (toutes écoles)' }
+      { id: 'm1', title: 'I · Logique, Ensembles & Calcul Algébrique', color: '#6366F1' },
+      { id: 'm2', title: 'II · Analyse, Fonctions, Suites & DL', color: '#06B6D4' },
+      { id: 'm3', title: 'III · Arithmétique, Structures & Polynômes', color: '#8B5CF6' },
+      { id: 'm4', title: 'IV · Algèbre Linéaire, Matrices & Préhilbertiens', color: '#10B981' },
+      { id: 'm5', title: 'V · Séries, Intégration, Probas & Annales DS', color: '#F59E0B' }
     ],
     chimie: [
-      { id: 'c-01', part: 'c1', label: '01 · Transformation chimique & Cinétique', chap: 'c1-1' },
-      { id: 'c-02', part: 'c2', label: '02 · Atomistique (Atome H & Polyélectroniques)', chap: 'c2-1' },
-      { id: 'c-03', part: 'c2', label: '03 · Architecture & Géométrie moléculaire (Lewis, VSEPR)', chap: 'c2-2' },
-      { id: 'c-04', part: 'c2', label: '04 · Cristallographie & Solides cristallins', chap: 'c2-3' },
-      { id: 'c-05', part: 'c3', label: '05 · Réactions acido-basiques & Solutions aqueuses', chap: 'c3-1' },
-      { id: 'c-06', part: 'c3', label: '06 · Complexation & Précipitation', chap: 'c3-2' },
-      { id: 'c-07', part: 'c3', label: '07 · Oxydoréduction & Diagrammes E-pH', chap: 'c3-4' },
-      { id: 'c-08', part: 'gen', label: '08 · Thermochimie, Diagrammes binaires & Ellingham' },
-      { id: 'c-ds', part: 'gen', label: 'DS, DM & Problèmes généraux Chimie' }
+      { id: 'c1', title: 'I · Transformations & Cinétique', color: '#10B981' },
+      { id: 'c2', title: 'II · Atomistique, Molécules & Cristaux', color: '#06B6D4' },
+      { id: 'c3', title: 'III · Solutions Aqueuses, Thermochimie & DS', color: '#F59E0B' }
     ],
     si: [
-      { id: 's-01', part: 's1', label: '01 · Étude des systèmes, Chaînes & Actionneurs', chap: 's1-1' },
-      { id: 's-02', part: 's2', label: '02 · Liaisons & Agencement des solides', chap: 's2-1' },
-      { id: 's-03', part: 's2', label: '03 · Cinématique du solide indéformable', chap: 's2-2' },
-      { id: 's-04', part: 's2', label: '04 · Statique des solides & Actions mécaniques (PFS)', chap: 's2-3' },
-      { id: 's-05', part: 's2', label: '05 · Cinétique, Dynamique & Énergétique' },
-      { id: 's-06', part: 's2', label: '06 · Théorie des mécanismes, Mobilité & Hyperstatisme', chap: 's2-1' },
-      { id: 's-07', part: 's3', label: '07 · Automatique & Asservissements (SLCI, Laplace, Bode)', chap: 's3-4' },
-      { id: 's-08', part: 's3', label: '08 · Systèmes combinatoires, séquentiels (SED) & Codeurs', chap: 's3-2' },
-      { id: 's-ds', part: 'gen', label: 'DS, DM/DL, Cours complets & Annales SI' }
+      { id: 's1', title: 'I · Analyse & Modélisation des Systèmes', color: '#F59E0B' },
+      { id: 's2', title: 'II · Mécanique des Solides & Mécanismes', color: '#0EA5E9' },
+      { id: 's3', title: 'III · Automatique, SLCI, SED & Annales', color: '#8B5CF6' }
     ]
   };
+
+  const LESSONS = {
+    physique: [
+      { id: 'p1-1', part: 'p1', code: '1.1', label: 'ARQS & Lois générales', chap: 'p1-1' },
+      { id: 'p1-2', part: 'p1', code: '1.2', label: 'Dipôles & Circuits linéaires', chap: 'p1-2' },
+      { id: 'p1-3', part: 'p1', code: '1.3', label: 'Régime transitoire (RC, RL, RLC)', chap: 'p1-3' },
+      { id: 'p1-4', part: 'p1', code: '1.4', label: 'Régime sinusoïdal forcé (RSF)', chap: 'p1-4' },
+      { id: 'p1-5', part: 'p1', code: '1.5', label: 'Filtrage linéaire & Bode', chap: 'p1-5' },
+      { id: 'p1-6', part: 'p1', code: '1.6', label: 'Amplificateur Linéaire Intégré (ALI)', chap: 'p1-6' },
+      { id: 'p1-0', part: 'p1', code: '1.★', label: 'Synthèses, Problèmes & DS Électronique' },
+      { id: 'p2-1', part: 'p2', code: '2.1', label: 'Approximation géométrique & Rayon lumineux', chap: 'p2-1' },
+      { id: 'p2-2', part: 'p2', code: '2.2', label: 'Formation des images (Gauss, Lentilles, Miroirs)', chap: 'p2-2' },
+      { id: 'p2-3', part: 'p2', code: '2.3', label: 'Instruments & Dispositifs optiques', chap: 'p2-3' },
+      { id: 'p2-0', part: 'p2', code: '2.★', label: 'Synthèses, Problèmes & DS Optique' },
+      { id: 'p3-1', part: 'p3', code: '3.1', label: 'Cinématique & Paramétrage', chap: 'p3-1' },
+      { id: 'p3-2', part: 'p3', code: '3.2', label: 'Dynamique en référentiel galiléen', chap: 'p3-2' },
+      { id: 'p3-3', part: 'p3', code: '3.3', label: 'Travail, Puissance & Énergie (TEC)', chap: 'p3-3' },
+      { id: 'p3-4', part: 'p3', code: '3.4', label: 'Particules chargées dans E et B', chap: 'p3-4' },
+      { id: 'p3-5', part: 'p3', code: '3.5', label: 'Oscillateur linéaire 1 DDL', chap: 'p3-5' },
+      { id: 'p3-6', part: 'p3', code: '3.6', label: 'Théorème du moment cinétique', chap: 'p3-6' },
+      { id: 'p3-7', part: 'p3', code: '3.7', label: 'Forces centrales conservatives & Kepler', chap: 'p3-7' },
+      { id: 'p3-8', part: 'p3', code: '3.8', label: 'Référentiels non galiléens & Coriolis', chap: 'p3-8' },
+      { id: 'p3-0', part: 'p3', code: '3.★', label: 'Synthèses, Problèmes & DS Mécanique' },
+      { id: 'p4-1', part: 'p4', code: '4.1', label: 'Introduction à la physique quantique', chap: 'p4-1' },
+      { id: 'p5-1', part: 'p5', code: '5.1', label: 'Gaz parfait & Équilibre thermodynamique', chap: 'p5-1' },
+      { id: 'p5-2', part: 'p5', code: '5.2', label: 'Statique des fluides', chap: 'p5-2' },
+      { id: 'p5-3', part: 'p5', code: '5.3', label: 'Premier principe (système fermé)', chap: 'p5-3' },
+      { id: 'p5-4', part: 'p5', code: '5.4', label: 'Second principe & Entropie', chap: 'p5-4' },
+      { id: 'p5-5', part: 'p5', code: '5.5', label: 'Changements d’état du corps pur', chap: 'p5-5' },
+      { id: 'p5-6', part: 'p5', code: '5.6', label: 'Machines thermiques & Carnot', chap: 'p5-6' },
+      { id: 'p5-0', part: 'p5', code: '5.★', label: 'Synthèses, Problèmes & DS Thermodynamique' },
+      { id: 'p6-1', part: 'p6', code: '6.1', label: 'Champ & Potentiel électrostatiques', chap: 'p6-1' },
+      { id: 'p6-2', part: 'p6', code: '6.2', label: 'Dipôle électrostatique', chap: 'p6-2' },
+      { id: 'p6-3', part: 'p6', code: '6.3', label: 'Champ magnétostatique', chap: 'p6-3' },
+      { id: 'p6-4', part: 'p6', code: '6.4', label: 'Dipôle magnétique', chap: 'p6-4' },
+      { id: 'p6-0', part: 'p6', code: '6.★', label: 'Synthèses & Problèmes Électromagnétisme' },
+      { id: 'p-ds', part: 'gen', code: 'DS',  label: 'Annales DS, DM/DL & Résumés Physique' },
+      { id: 'p-spe', part: 'gen', code: 'Spé', label: 'Approfondissement Concours / Spé' }
+    ],
+    maths: [
+      { id: 'm-01', part: 'm1', code: '01', label: 'Logique, Raisonnements & Récurrence', mathsNum: 1 },
+      { id: 'm-02', part: 'm1', code: '02', label: 'Ensembles, Relations & Applications', mathsNum: 9 },
+      { id: 'm-03', part: 'm1', code: '03', label: 'Calculs algébriques, Sommes & Trigonométrie', mathsNum: 4 },
+      { id: 'm-04', part: 'm1', code: '04', label: 'Nombres complexes', mathsNum: 3 },
+      { id: 'm-05', part: 'm2', code: '05', label: 'Fonctions usuelles & Étude de fonctions', mathsNum: 5 },
+      { id: 'm-06', part: 'm2', code: '06', label: 'Primitives & Équations différentielles', mathsNum: 8 },
+      { id: 'm-07', part: 'm2', code: '07', label: 'Nombres réels', mathsNum: 12 },
+      { id: 'm-08', part: 'm2', code: '08', label: 'Suites numériques', mathsNum: 13 },
+      { id: 'm-09', part: 'm2', code: '09', label: 'Limite & Continuité', mathsNum: 15 },
+      { id: 'm-10', part: 'm2', code: '10', label: 'Dérivabilité & Fonctions convexes', mathsNum: 17 },
+      { id: 'm-11', part: 'm2', code: '11', label: 'Analyse asymptotique & Développements limités', mathsNum: 23 },
+      { id: 'm-23', part: 'm2', code: '12', label: 'Courbes paramétrées & Fonctions de 2 variables' },
+      { id: 'm-12', part: 'm3', code: '13', label: 'Arithmétique dans ℤ', mathsNum: 14 },
+      { id: 'm-13', part: 'm3', code: '14', label: 'Structures algébriques (Groupes, Anneaux, Corps)', mathsNum: 19 },
+      { id: 'm-14', part: 'm3', code: '15', label: 'Polynômes & Fractions rationnelles', mathsNum: 16 },
+      { id: 'm-15', part: 'm4', code: '16', label: 'Calcul matriciel & Systèmes linéaires', mathsNum: 11 },
+      { id: 'm-16', part: 'm4', code: '17', label: 'Espaces vectoriels & Applications linéaires', mathsNum: 20 },
+      { id: 'm-17', part: 'm4', code: '18', label: 'Dimension finie & Représentation matricielle', mathsNum: 22 },
+      { id: 'm-18', part: 'm4', code: '19', label: 'Groupe symétrique & Déterminants', mathsNum: 27 },
+      { id: 'm-19', part: 'm4', code: '20', label: 'Espaces préhilbertiens réels & Géométrie', mathsNum: 26 },
+      { id: 'm-20', part: 'm5', code: '21', label: 'Séries numériques & Familles sommables', mathsNum: 25 },
+      { id: 'm-21', part: 'm5', code: '22', label: 'Intégration sur un segment', mathsNum: 31 },
+      { id: 'm-22', part: 'm5', code: '23', label: 'Dénombrement, Probabilités & Variables aléatoires', mathsNum: 29 },
+      { id: 'm-ds',  part: 'm5', code: 'DS',  label: 'DS, DM/DL, Problèmes, Colles & Livres Maths' },
+      { id: 'm-spe', part: 'm5', code: 'Spé', label: 'Approfondissement Spé (EVN, Réduction, Séries)' }
+    ],
+    chimie: [
+      { id: 'c-01', part: 'c1', code: '01', label: 'Transformation chimique & Cinétique', chap: 'c1-1' },
+      { id: 'c-02', part: 'c2', code: '02', label: 'Atomistique (Atome H & Polyélectroniques)', chap: 'c2-1' },
+      { id: 'c-03', part: 'c2', code: '03', label: 'Architecture moléculaire (Lewis, VSEPR)', chap: 'c2-2' },
+      { id: 'c-04', part: 'c2', code: '04', label: 'Cristallographie & Solides cristallins', chap: 'c2-3' },
+      { id: 'c-05', part: 'c3', code: '05', label: 'Réactions acido-basiques & Solutions aqueuses', chap: 'c3-1' },
+      { id: 'c-06', part: 'c3', code: '06', label: 'Complexation & Précipitation', chap: 'c3-2' },
+      { id: 'c-07', part: 'c3', code: '07', label: 'Oxydoréduction & Diagrammes E-pH', chap: 'c3-4' },
+      { id: 'c-08', part: 'c3', code: '08', label: 'Thermochimie, Diagrammes binaires & Ellingham' },
+      { id: 'c-ds', part: 'c3', code: 'DS', label: 'DS, DM & Problèmes généraux Chimie' }
+    ],
+    si: [
+      { id: 's-01', part: 's1', code: '01', label: 'Étude des systèmes, Chaînes & Actionneurs', chap: 's1-1' },
+      { id: 's-02', part: 's2', code: '02', label: 'Liaisons & Agencement des solides', chap: 's2-1' },
+      { id: 's-03', part: 's2', code: '03', label: 'Cinématique du solide indéformable', chap: 's2-2' },
+      { id: 's-04', part: 's2', code: '04', label: 'Statique des solides & PFS', chap: 's2-3' },
+      { id: 's-05', part: 's2', code: '05', label: 'Cinétique, Dynamique & Énergétique' },
+      { id: 's-06', part: 's2', code: '06', label: 'Théorie des mécanismes & Hyperstatisme', chap: 's2-1' },
+      { id: 's-07', part: 's3', code: '07', label: 'Automatique & SLCI (Laplace, Bode, PID)', chap: 's3-4' },
+      { id: 's-08', part: 's3', code: '08', label: 'Systèmes combinatoires, SED & Codeurs', chap: 's3-2' },
+      { id: 's-ds', part: 's3', code: 'DS', label: 'DS, DM/DL, Cours complets & Annales SI' }
+    ]
+  };
+
+  /* Annuaire visuel des Écoles CPGE Maroc & France (avec photos dédiées) */
+  const SCHOOL_DIRECTORY = {
+    'LYDEX Benguerir':             { photo: 'lydex',         city: 'Benguerir · Maroc',    badge: 'Lycée d’Excellence', accent: '#06B6D4' },
+    'LYMED MPSI 1':                { photo: 'lymed',         city: 'Tétouan / M’diq',      badge: 'Lycée Méditerranéen · MPSI 1', accent: '#6366F1' },
+    'LYMED MPSI 2':                { photo: 'lymed',         city: 'Tétouan / M’diq',      badge: 'Lycée Méditerranéen · MPSI 2', accent: '#3B82F6' },
+    'Ibn Timiya Marrakech':        { photo: 'ibntimiya',     city: 'Marrakech · Maroc',    badge: 'CPGE Ibn Timiya', accent: '#F59E0B' },
+    'Lycée Mohammed V Casablanca': { photo: 'med5',          city: 'Casablanca · Maroc',   badge: 'CPGE Mohammed V', accent: '#10B981', aliasOf: 'Synthèse CPGE Maroc' },
+    'Lycée Ibn Ghazi Rabat':       { photo: 'ibnghazi',      city: 'Rabat · Maroc',        badge: 'CPGE Ibn Ghazi', accent: '#8B5CF6', aliasOf: 'Synthèse CPGE Maroc' },
+    'Moulay Youssef Rabat':        { photo: 'moulayyoussef', city: 'Rabat · Maroc',        badge: 'CPGE Moulay Youssef', accent: '#EC4899' },
+    'Lycée Louis-le-Grand (LLG)':  { photo: 'llg',           city: 'Paris · Quartier Latin', badge: 'CPGE Louis-le-Grand', accent: '#F43F5E' },
+    'Banque IDIR':                 { photo: 'cpge_lib',      city: 'Concours Maroc',       badge: 'Banque IDIR · Cours & Pb', accent: '#0EA5E9' },
+    'Banque Classiques CPGE':      { photo: 'cpge_lib',      city: 'CPGE Maroc & France',  badge: 'Classiques Concours', accent: '#6366F1' },
+    'CPGE France':                 { photo: 'llg',           city: 'France',               badge: 'Lycées Préparatoires France', accent: '#818CF8' },
+    'Klub Prépa SII':              { photo: 'cpge_lib',      city: 'Sciences Ingénieur',   badge: 'Spécialité SII', accent: '#F59E0B' },
+    'CPGE Zahraoui':               { photo: 'ibnghazi',      city: 'Maroc',                badge: 'CPGE Zahraoui', accent: '#14B8A6' },
+    'Synthèse CPGE Maroc':         { photo: 'med5',          city: 'Med V · Ibn Ghazi · Maroc', badge: 'CPGE Maroc (Med V & Ibn Ghazi)', accent: '#10B981' },
+    'Livres CPGE':                 { photo: 'cpge_lib',      city: 'Bibliothèque',         badge: 'Ouvrages de référence', accent: '#94A3B8' }
+  };
+
+  function getSchoolPhotoSrc(schoolName) {
+    const info = SCHOOL_DIRECTORY[schoolName] || { photo: 'cpge_lib' };
+    const sp = window.SCHOOL_PHOTOS || {};
+    return sp[info.photo] || sp.cpge_lib || (window.PHOTOS && window.PHOTOS.hero) || '';
+  }
+
+  function getSchoolMeta(schoolName) {
+    return SCHOOL_DIRECTORY[schoolName] || { photo: 'cpge_lib', city: 'CPGE', badge: 'Établissement CPGE', accent: '#6366F1' };
+  }
 
   const LESSON_LOOKUP = {};
   Object.keys(LESSONS).forEach(subj => {
     LESSONS[subj].forEach((l, idx) => {
-      LESSON_LOOKUP[l.id] = { subj: subj, idx: idx, label: l.label, part: l.part, chap: l.chap || '' };
+      LESSON_LOOKUP[l.id] = { subj: subj, idx: idx, code: l.code || '', label: l.label, part: l.part, chap: l.chap || '', mathsNum: l.mathsNum || 0 };
     });
   });
 
@@ -404,6 +462,10 @@
     window.state.physChapId = chId;
     window.state.physChapTab = (tab === 'biblio' && !b.hasBib) ? 'cours' : (tab || 'cours');
     window.state.physLvlFilter = 0;
+    const _m = getPhysMetaById(chId);
+    if (_m && typeof window.recordLastChapter === 'function') {
+      window.recordLastChapter(`${b.name} · Ch. ${_m.code}`, _m.title, b.accent, `ouvrirChapitreCours('${chId}')`);
+    }
     try { history.replaceState(null, '', '#' + b.route + '/' + chId + '/' + window.state.physChapTab); } catch (e) {}
     window.scrollTo({ top: 0, behavior: 'instant' });
     window.render();
@@ -629,39 +691,7 @@
       bodyHtml = `<div class="cours">${collesHtml}${filterBar}${exCardsHtml}</div>`;
     } else if (tab === 'biblio') {
       const targetLesson = meta.bibLesson || chId;
-      const all = getBiblioData().filter(it => it.subj === b.subj);
-      const exact = all.filter(it => it.lesson === targetLesson);
-      const partExtra = (b.subj === 'physique') ? all.filter(it => it.part === meta.part && it.lesson !== chId && it.lesson.endsWith('-0')) : [];
-      const combined = exact.concat(partExtra);
-      const grpCours = combined.filter(it => (TYPE_META[it.type] || {}).cat === 'cours');
-      const grpTd = combined.filter(it => (TYPE_META[it.type] || {}).cat === 'td');
-      const grpEval = combined.filter(it => (TYPE_META[it.type] || {}).cat === 'eval');
-      const hasLocal = combined.some(x => !!x.local);
-
-      const renderBucket = (title, color, arr) => `
-        <div class="bloc">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <h2 style="color:${color};margin:0">${title}</h2>
-            <span class="text-xs font-mono-code px-2.5 py-0.5 rounded-full" style="background:${color}22;color:${color}">${arr.length}</span>
-          </div>
-          ${arr.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${arr.map(x => renderDocCompact(x, false)).join('')}</div>`
-                       : `<p class="text-xs" style="color:var(--text-muted)">Aucun document dans cette catégorie pour ce chapitre.</p>`}
-        </div>
-      `;
-
-      bodyHtml = `
-        <div class="cours">
-          <div class="obs-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="text-xs sm:text-sm" style="color:var(--text-secondary)">
-              <strong style="color:var(--text-primary)">${combined.length} PDF &amp; documents${hasLocal ? ' locaux' : ' Drive'}</strong> pour ce chapitre de <strong>${escHtml(b.name)}</strong> (${exact.length} ciblés sur cette leçon).
-            </div>
-            <button onclick="openBiblioFiltered('${b.subj}', '${escHtml(targetLesson)}')" class="puce text-xs">📚 Ouvrir toute la Bibliothèque ${escHtml(b.name)} →</button>
-          </div>
-          ${renderBucket('📘 Cours & Résumés (par École)', '#06B6D4', grpCours)}
-          ${renderBucket('✏️ TD & Corrigés (par École)', '#6366F1', grpTd)}
-          ${renderBucket('📝 DS, DM & Problèmes (par École)', '#F59E0B', grpEval)}
-        </div>
-      `;
+      bodyHtml = window.renderDriveDocsForLesson(b.subj, targetLesson, b.subj === 'physique' ? meta.part : null);
     }
 
     return `
@@ -860,25 +890,33 @@
   };
 
   /* ==========================================================================
-     6. BIBLIOTHÈQUE SCIENTIFIQUE INDÉPENDANTE (PDFs locaux + repli Drive)
-        Triée par Matière -> Cours/Leçon -> École -> Cours / TD / DS + Favoris
+     6. BIBLIOTHÈQUE SCIENTIFIQUE INDÉPENDANTE — PARCOURS GUIDÉ EN 3 ÉTAPES
+        1. Matière -> 2. Cours condensés -> 3. École (avec photos) -> 4. PDFs
      ========================================================================== */
   const bibState = {
-    subj: 'physique', // 'physique' | 'maths' | 'chimie' | 'si'
-    mode: 'cours',    // 'cours' | 'ecole' | 'type' | 'favs'
-    school: 'all',
-    typeCat: 'all',   // 'all' | 'cours' | 'td' | 'ds' | 'dm' | 'probleme' | 'colle'
-    lesson: 'all',
+    subj: 'maths',    // 'maths' | 'physique' | 'chimie' | 'si'
+    viewMode: 'flow', // 'flow' (Cours -> École -> Docs) | 'ecoles' (Annuaire Photo) | 'favs'
+    lesson: '',       // '' = choix du cours | lessonId = choix de l'école ou documents
+    school: '',       // '' = choix de l'école | '__ALL__' ou nom d'école = affichage docs
+    typeCat: 'all',   // 'all' | 'cours' | 'td' | 'eval'
     search: '',
     expanded: {}
   };
 
+  const chapterSchoolSel = {}; // { "subj:lessonId": schoolName | '__ALL__' | '' }
+
   window.openBiblioFiltered = function (subj, lessonOrPart) {
     bibState.subj = SUBJ_META[subj] ? subj : 'physique';
-    bibState.mode = 'cours';
-    bibState.school = 'all';
+    if (lessonOrPart === 'ecoles') {
+      bibState.viewMode = 'ecoles';
+      bibState.lesson = '';
+      bibState.school = '';
+    } else {
+      bibState.viewMode = 'flow';
+      bibState.lesson = (lessonOrPart && LESSON_LOOKUP[lessonOrPart]) ? lessonOrPart : '';
+      bibState.school = '';
+    }
     bibState.typeCat = 'all';
-    bibState.lesson = (lessonOrPart && LESSON_LOOKUP[lessonOrPart]) ? lessonOrPart : 'all';
     bibState.search = '';
     bibState.expanded = {};
     window.navigate('bibliographie');
@@ -886,16 +924,14 @@
 
   function matchType(type, cat) {
     if (cat === 'all') return true;
-    if (cat === 'cours') return type === 'cours' || type === 'resume' || type === 'livre';
-    if (cat === 'td') return type === 'td' || type === 'td_corr';
-    if (cat === 'ds') return type === 'ds' || type === 'ds_corr';
-    if (cat === 'dm') return type === 'dm' || type === 'dm_corr';
-    if (cat === 'probleme') return type === 'probleme' || type === 'classique';
-    if (cat === 'colle') return type === 'colle';
+    const c = (TYPE_META[type] || {}).cat || 'cours';
+    if (cat === 'cours') return c === 'cours';
+    if (cat === 'td') return c === 'td';
+    if (cat === 'eval') return c === 'eval';
     return type === cat;
   }
 
-  function renderDocCompact(it, hideSchool) {
+  function renderDocCard(it, hideSchool) {
     const tm = TYPE_META[it.type] || TYPE_META.cours;
     const ext = (it.ext || 'PDF').toUpperCase();
     const sz = fmtSize(it.size);
@@ -907,50 +943,88 @@
     const dlAttr = locUrl ? `download="${escHtml((it.title || 'document').replace(/[^A-Za-z0-9._-]+/g, '_') + '.' + ext.toLowerCase())}"` : '';
 
     return `
-      <div class="bib-row p-2.5 rounded-xl border transition-colors" style="background:var(--bg-elevated);border-color:${fav ? 'rgba(245,158,11,0.45)' : 'var(--border-subtle)'}">
-        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[10px] font-mono-code font-semibold px-1.5 py-0.5 rounded" style="background:${tm.bg};color:${tm.color}">${tm.label}</span>
-            ${!hideSchool ? `<button type="button" onclick="bibToggleSchool('${escHtml(it.school)}')" class="text-[10px] font-mono-code px-1.5 py-0.5 rounded border hover:border-cyan-400 transition-colors" style="background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-secondary)">🏫 ${escHtml(it.school)}</button>` : ''}
-            ${locUrl ? `<span class="text-[10px] font-mono-code px-1.5 py-0.5 rounded" style="background:rgba(16,185,129,0.14);color:#10B981">✓ Local</span>` : ''}
-            <span class="text-[10px] font-mono-code" style="color:var(--text-muted)">${escHtml(ext)}${sz ? ' · ' + sz : ''}</span>
+      <article class="bib-doc-card" style="border-color:${fav ? 'rgba(245,158,11,0.5)' : 'var(--border-subtle)'}">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded-full" style="background:${tm.bg};color:${tm.color}">${tm.label}</span>
+              ${!hideSchool ? `<span class="text-xs font-medium px-2.5 py-0.5 rounded-full border" style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)">🏫 ${escHtml(it.school)}</span>` : ''}
+              ${locUrl ? `<span class="text-xs font-mono-code px-2 py-0.5 rounded-full" style="background:rgba(16,185,129,0.14);color:#10B981">✓ Local</span>` : ''}
+              <span class="text-xs font-mono-code" style="color:var(--text-muted)">${escHtml(ext)}${sz ? ' · ' + sz : ''}</span>
+            </div>
+            <button type="button" onclick="bibToggleFav('${idJs}')" title="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}"
+                    class="text-base px-2 py-0.5 rounded-lg transition-colors ${fav ? 'text-amber-400' : 'opacity-45 hover:opacity-100'}"
+                    aria-pressed="${fav}">${fav ? '★' : '☆'}</button>
           </div>
-          <button type="button" onclick="bibToggleFav('${idJs}')" title="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}"
-                  class="bib-fav-btn text-xs px-1.5 py-0.5 rounded-md transition-colors ${fav ? 'text-amber-400' : 'opacity-45 hover:opacity-100'}"
-                  aria-pressed="${fav}">${fav ? '★' : '☆'}</button>
+          <h4 class="bib-doc-title break-words">${escHtml(it.title)}</h4>
         </div>
-        <div class="text-xs font-medium leading-snug break-words mb-2" style="color:var(--text-primary)">${escHtml(it.title)}</div>
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t" style="border-color:var(--border-subtle)">
           <button type="button" onclick="openDrivePreview('${idJs}')"
-                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-white transition-all hover:brightness-110"
-                  style="background: linear-gradient(135deg, #0891B2, #06B6D4);">${locUrl ? '👁 Lire sur le site' : '👁 Lire'}</button>
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white transition-all hover:brightness-110 shadow-sm"
+                  style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2));">👁 Lire le document</button>
           <a href="${openHref}" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium border hover:border-cyan-400 transition-colors"
-             style="background:var(--bg-surface);border-color:var(--border-strong);color:var(--text-primary)">${locUrl ? '↗ Ouvrir ' + escHtml(ext) : '↗ Drive'}</a>
-          <a href="${dlHref}" ${dlAttr} target="_blank" rel="noopener noreferrer" title="Télécharger directement"
-             class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium border hover:border-emerald-400 transition-colors"
-             style="background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-secondary)">⬇</a>
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border hover:border-cyan-400 transition-colors"
+             style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)">${locUrl ? '↗ Ouvrir' : '↗ Drive'}</a>
+          <a href="${dlHref}" ${dlAttr} target="_blank" rel="noopener noreferrer" title="Télécharger"
+             class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold border hover:border-emerald-400 transition-colors"
+             style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)">⬇ Télécharger</a>
         </div>
-      </div>
+      </article>
     `;
   }
 
-  function renderColBox(title, accent, items, grpKey, hideSchool) {
-    const limit = bibState.expanded[grpKey] ? items.length : 8;
-    const shown = items.slice(0, limit);
-    const rest = items.length - shown.length;
+  function renderSchoolPhotoCard(schoolName, stats, onclickExpr, subtitleOverride) {
+    const meta = getSchoolMeta(schoolName);
+    const photoSrc = getSchoolPhotoSrc(schoolName);
     return `
-      <div class="rounded-2xl p-3 border flex flex-col" style="background:var(--bg-main);border-color:var(--border-subtle)">
-        <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b" style="border-color:var(--border-subtle)">
-          <span class="text-xs font-bold" style="color:${accent}">${title}</span>
-          <span class="text-[10px] font-mono-code font-semibold px-2 py-0.5 rounded-full" style="background:${accent}22;color:${accent}">${items.length}</span>
+      <button type="button" onclick="${onclickExpr}" class="bib-school-card group">
+        <div class="bib-school-photo">
+          <img src="${photoSrc}" alt="${escHtml(schoolName)}" loading="lazy" />
+          <div class="bib-school-photo-fade"></div>
+          <span class="absolute top-3 left-3 text-xs font-mono-code font-bold px-2.5 py-1 rounded-full backdrop-blur-md"
+                style="background:${meta.accent}dd;color:#fff">${escHtml(meta.city)}</span>
+          <span class="absolute top-3 right-3 text-xs font-mono-code font-bold px-2.5 py-1 rounded-full bg-black/60 text-white backdrop-blur-md">
+            ${stats.total} PDF
+          </span>
+          <div class="absolute bottom-3 left-3.5 right-3.5">
+            <span class="block text-base sm:text-lg font-bold text-white leading-tight drop-shadow">${escHtml(schoolName)}</span>
+          </div>
         </div>
-        ${items.length ? `
-          <div class="space-y-2 flex-1">${shown.map(x => renderDocCompact(x, hideSchool)).join('')}</div>
-          ${rest > 0 ? `<button type="button" onclick="bibExpand('${escHtml(grpKey)}')" class="mt-2.5 w-full py-1.5 rounded-lg border text-[11px] font-medium hover:border-cyan-400 transition-colors" style="background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-secondary)">+ Voir les ${rest} autres</button>` : ''}
-        ` : `<p class="text-[11px] py-3 text-center" style="color:var(--text-muted)">Aucun document</p>`}
-      </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+          <p class="text-xs sm:text-sm" style="color:var(--text-secondary)">${escHtml(subtitleOverride || meta.badge)}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t" style="border-color:var(--border-subtle)">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono-code">
+              <span class="px-2 py-0.5 rounded-md" style="background:rgba(6,182,212,0.14);color:#06B6D4">${stats.cours} Cours</span>
+              <span class="px-2 py-0.5 rounded-md" style="background:rgba(99,102,241,0.15);color:#818CF8">${stats.td} TD</span>
+              <span class="px-2 py-0.5 rounded-md" style="background:rgba(245,158,11,0.14);color:#F59E0B">${stats.eval} DS/Pb</span>
+            </div>
+            <span class="text-xs font-bold" style="color:${meta.accent}">Ouvrir →</span>
+          </div>
+        </div>
+      </button>
     `;
+  }
+
+  function countCats(arr) {
+    let cours = 0, td = 0, ev = 0;
+    arr.forEach(x => {
+      const c = (TYPE_META[x.type] || {}).cat || 'cours';
+      if (c === 'cours') cours++;
+      else if (c === 'td') td++;
+      else ev++;
+    });
+    return { total: arr.length, cours, td, eval: ev };
+  }
+
+  function openCourseSiteAction(lInfo) {
+    if (!lInfo) return '';
+    if (lInfo.mathsNum) return `ouvrirChapitreMaths(${lInfo.mathsNum})`;
+    if (lInfo.chap) {
+      if (OPT_MAP[lInfo.chap]) return `ouvrirChapitre('${OPT_MAP[lInfo.chap]}')`;
+      if (MEC_MAP[lInfo.chap]) return `ouvrirMecanique(${MEC_MAP[lInfo.chap]})`;
+      return `ouvrirChapitreCours('${lInfo.chap}')`;
+    }
+    return '';
   }
 
   function getSubjItems() {
@@ -958,241 +1032,370 @@
     return all.filter(it => it.subj === bibState.subj);
   }
 
-  function getFilteredItems() {
-    const q = normTxt(bibState.search.trim());
-    return getSubjItems().filter(it => {
-      if (bibState.school !== 'all' && it.school !== bibState.school) return false;
-      if (bibState.lesson !== 'all' && it.lesson !== bibState.lesson) return false;
-      if (!matchType(it.type, bibState.typeCat)) return false;
-      if (q) {
-        const lInfo = LESSON_LOOKUP[it.lesson];
-        const hay = normTxt(it.title + ' ' + it.school + ' ' + (it.folder || '') + ' ' + (lInfo ? lInfo.label : '') + ' ' + it.type);
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }
-
   function renderBiblioBody() {
     const box = document.getElementById('biblio-results-container');
-    const countEl = document.getElementById('biblio-filtered-count');
     if (!box) return;
-
     const allData = getBiblioData();
     if (!allData.length) {
-      box.innerHTML = '<div class="obs-card rounded-2xl p-8 text-center text-sm text-rose-400">Données bibliographiques introuvables (vérifiez la présence de <code>js/biblio_data.js</code>).</div>';
+      box.innerHTML = '<div class="obs-card rounded-2xl p-8 text-center text-sm text-rose-400">Données bibliographiques introuvables.</div>';
       return;
     }
 
-    if (bibState.mode === 'favs') {
+    const sm = SUBJ_META[bibState.subj] || SUBJ_META.maths;
+    const subjItems = getSubjItems();
+    const q = normTxt((bibState.search || '').trim());
+
+    /* --- 0. MODE FAVORIS --- */
+    if (bibState.viewMode === 'favs') {
       const favIds = getBibFavs();
       const favItems = allData.filter(x => favIds.includes(x.id));
-      if (countEl) countEl.textContent = `${favItems.length} document${favItems.length > 1 ? 's' : ''} dans vos Favoris (toutes matières)`;
       if (!favItems.length) {
         box.innerHTML = `
-          <div class="obs-card rounded-2xl p-10 text-center">
-            <p class="text-base font-semibold mb-2">⭐ Aucun document en favori pour le moment</p>
-            <p class="text-xs mb-4" style="color:var(--text-secondary)">Cliquez sur l’étoile <strong>☆</strong> sur n’importe quel cours, TD ou DS pour construire votre liste de lecture personnelle.</p>
-            <button onclick="bibSetMode('cours')" class="puce text-xs">📖 Parcourir la Bibliothèque</button>
-          </div>
-        `;
+          <div class="obs-card rounded-3xl p-10 text-center">
+            <p class="text-lg font-bold mb-2">⭐ Votre liste de favoris est vide</p>
+            <p class="text-sm mb-5" style="color:var(--text-secondary)">Cliquez sur l’étoile <strong>☆</strong> sur n’importe quel document pour le retrouver ici en un clic.</p>
+            <button onclick="bibSetViewMode('flow')" class="puce">📖 Choisir un cours</button>
+          </div>`;
         return;
       }
       box.innerHTML = `
-        <div class="obs-card rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 mb-3.5">
-            <h3 class="text-sm sm:text-base font-bold text-amber-400">⭐ Ma Liste de Lecture &amp; Favoris (${favItems.length})</h3>
-            <button onclick="bibClearFavs()" class="text-xs text-rose-400 hover:underline">Tout vider</button>
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl font-bold text-amber-400">⭐ Mes Documents Favoris (${favItems.length})</h2>
+            <button onclick="bibClearFavs()" class="text-xs font-semibold text-rose-400 hover:underline">Tout vider</button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            ${favItems.map(x => renderDocCompact(x, false)).join('')}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${favItems.map(x => renderDocCard(x, false)).join('')}
           </div>
-        </div>
-      `;
+        </div>`;
       return;
     }
 
-    const items = getFilteredItems();
-    const sm = SUBJ_META[bibState.subj] || SUBJ_META.physique;
-    const nCours = items.filter(x => (TYPE_META[x.type] || {}).cat === 'cours').length;
-    const nTd = items.filter(x => (TYPE_META[x.type] || {}).cat === 'td').length;
-    const nEval = items.filter(x => (TYPE_META[x.type] || {}).cat === 'eval').length;
-
-    if (countEl) {
-      countEl.textContent = `${items.length} document${items.length > 1 ? 's' : ''} en ${sm.label} — ${nCours} Cours/Résumés · ${nTd} TD/Corrigés · ${nEval} DS/DM/Problèmes/Colles`;
-    }
-
-    if (!items.length) {
+    /* --- 0B. MODE RECHERCHE INSTANTANÉE --- */
+    if (q.length >= 2) {
+      const hits = subjItems.filter(it => {
+        const lInfo = LESSON_LOOKUP[it.lesson];
+        const hay = normTxt(it.title + ' ' + (it.orig || '') + ' ' + it.school + ' ' + (it.folder || '') + ' ' + (lInfo ? lInfo.label : '') + ' ' + it.type);
+        return hay.includes(q);
+      });
+      const shown = bibState.expanded.search ? hits : hits.slice(0, 24);
+      const rest = hits.length - shown.length;
       box.innerHTML = `
-        <div class="obs-card rounded-2xl p-10 text-center">
-          <p class="text-base font-semibold mb-2">Aucun PDF ne correspond à ces filtres</p>
-          <p class="text-xs mb-4" style="color:var(--text-secondary)">Essayez une autre école, une autre leçon ou réinitialisez les filtres.</p>
-          <button onclick="bibResetFilters()" class="puce text-xs">↺ Réinitialiser les filtres</button>
-        </div>
-      `;
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-bold">🔍 ${hits.length} résultat${hits.length > 1 ? 's' : ''} en ${sm.label} pour « ${escHtml(bibState.search)} »</h2>
+            <button onclick="bibClearSearch()" class="puce text-xs">✕ Effacer la recherche</button>
+          </div>
+          ${hits.length ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${shown.map(x => renderDocCard(x, false)).join('')}</div>
+            ${rest > 0 ? `<div class="text-center pt-2"><button onclick="bibExpand('search')" class="puce">+ Afficher les ${rest} autres résultats</button></div>` : ''}
+          ` : `<div class="obs-card rounded-2xl p-8 text-center text-sm" style="color:var(--text-secondary)">Aucun document trouvé pour cette recherche.</div>`}
+        </div>`;
       return;
     }
 
-    if (bibState.mode === 'cours') {
-      const lessonList = LESSONS[bibState.subj] || [];
+    /* --- 0C. MODE ANNUAIRE PHOTO DES ÉCOLES CPGE MAROC & FRANCE --- */
+    if (bibState.viewMode === 'ecoles') {
+      const bySchool = new Map();
+      subjItems.forEach(it => {
+        if (!bySchool.has(it.school)) bySchool.set(it.school, []);
+        bySchool.get(it.school).push(it);
+      });
+
+      // Si une école précise est sélectionnée dans l'annuaire -> afficher ses documents triés par leçon
+      if (bibState.school) {
+        const realSchool = (SCHOOL_DIRECTORY[bibState.school] && SCHOOL_DIRECTORY[bibState.school].aliasOf) || bibState.school;
+        const arr = (bySchool.get(realSchool) || []).filter(x => matchType(x.type, bibState.typeCat));
+        const meta = getSchoolMeta(bibState.school);
+        const photoSrc = getSchoolPhotoSrc(bibState.school);
+        const shown = bibState.expanded.ann ? arr : arr.slice(0, 30);
+        const rest = arr.length - shown.length;
+
+        box.innerHTML = `
+          <div class="space-y-5">
+            <div class="obs-card rounded-3xl overflow-hidden">
+              <div class="relative h-44 sm:h-52">
+                <img src="${photoSrc}" alt="${escHtml(bibState.school)}" class="w-full h-full object-cover" />
+                <div class="bib-school-photo-fade"></div>
+                <div class="absolute inset-0 p-5 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <button onclick="bibPickSchool('')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-black/60 text-white backdrop-blur-md hover:bg-black/80">← Retour aux écoles</button>
+                  </div>
+                  <div>
+                    <span class="text-xs font-mono-code uppercase font-bold px-2.5 py-0.5 rounded-full" style="background:${meta.accent};color:#fff">${escHtml(meta.city)}</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">${escHtml(bibState.school)}</h2>
+                    <p class="text-xs sm:text-sm text-white/85">${sm.label} · ${arr.length} document${arr.length > 1 ? 's' : ''}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-wrap items-center justify-between gap-2 border-t" style="border-color:var(--border-subtle)">
+                <div class="flex flex-wrap gap-1.5">
+                  ${[['all','Tous'],['cours','📘 Cours & Résumés'],['td','✏️ TD & Corrigés'],['eval','📝 DS, DM & Problèmes']].map(([k,l]) => `
+                    <button onclick="bibSetType('${k}')" class="puce text-xs" style="${bibState.typeCat === k ? `background:${sm.accent};border-color:${sm.accent};color:#fff` : ''}">${l}</button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            ${arr.length ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${shown.map(x => renderDocCard(x, true)).join('')}</div>
+              ${rest > 0 ? `<div class="text-center"><button onclick="bibExpand('ann')" class="puce">+ Afficher les ${rest} autres documents</button></div>` : ''}
+            ` : `
+              <div class="obs-card rounded-2xl p-8 text-center space-y-3">
+                <p class="text-base font-bold">Supports CPGE Maroc (${escHtml(bibState.school)})</p>
+                <p class="text-sm max-w-xl mx-auto" style="color:var(--text-secondary)">Les cours et TD officiels conformes au programme de <strong>${escHtml(bibState.school)}</strong> sont directement intégrés dans le portail ${sm.label} (et dans les synthèses CPGE Maroc).</p>
+                <button onclick="openSubject('${bibState.subj}')" class="puce">📖 Ouvrir les cours ${sm.label} du portail →</button>
+              </div>
+            `}
+          </div>`;
+        return;
+      }
+
+      // Sinon : Galerie Photo de toutes les écoles (y compris Lycée Med V Casablanca & Lycée Ibn Ghazi Rabat !)
+      const presentSchools = Array.from(bySchool.entries()).sort((a, b) => b[1].length - a[1].length).map(([sc, arr]) => ({ sc, arr }));
+      const featuredMoroccan = [
+        { sc: 'Lycée Mohammed V Casablanca', sub: 'CPGE Casablanca · Synthèses & Programme CPGE Maroc' },
+        { sc: 'Lycée Ibn Ghazi Rabat',       sub: 'CPGE Rabat · Synthèses & Programme CPGE Maroc' }
+      ];
+      const synthArr = bySchool.get('Synthèse CPGE Maroc') || [];
+
+      box.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold mb-1">🏫 Écoles &amp; Centres CPGE — ${sm.label}</h2>
+            <p class="text-sm" style="color:var(--text-secondary)">Sélectionnez un établissement pour consulter directement ses cours, TD et DS.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${presentSchools.map(({ sc, arr }) => renderSchoolPhotoCard(sc, countCats(arr), `bibPickSchool('${escHtml(sc)}')`)).join('')}
+            ${featuredMoroccan.map(fm => renderSchoolPhotoCard(fm.sc, countCats(synthArr), `bibPickSchool('${escHtml(fm.sc)}')`, fm.sub)).join('')}
+          </div>
+        </div>`;
+      return;
+    }
+
+    /* ========================================================================
+       PARCOURS GUIDÉ PRINCIPAL (bibState.viewMode === 'flow') :
+       ÉTAPE 1 : Choisir le Cours (leçons condensées par grande partie)
+       ÉTAPE 2 : Choisir l'École pour CE cours (Cartes Photo)
+       ÉTAPE 3 : Documents de cette École pour CE cours
+       ======================================================================== */
+    const lInfo = bibState.lesson ? (LESSON_LOOKUP[bibState.lesson] || { label: bibState.lesson, code: '' }) : null;
+
+    // Fil d'Ariane visuel en 3 étapes
+    const stepperHtml = `
+      <div class="bib-stepper mb-6">
+        <button type="button" onclick="bibGoCourses()" class="bib-step-pill clickable ${!bibState.lesson ? 'active' : ''}">
+          <span>1.</span><span>Choisir le cours (${sm.label})</span>
+        </button>
+        <span style="color:var(--text-muted)">›</span>
+        <button type="button" ${bibState.lesson ? `onclick="bibGoSchools()"` : 'disabled'}
+                class="bib-step-pill ${bibState.lesson && !bibState.school ? 'active' : ''} ${bibState.lesson ? 'clickable' : 'opacity-45'}">
+          <span>2.</span><span class="truncate max-w-[200px]">${lInfo ? escHtml((lInfo.code ? lInfo.code + ' · ' : '') + lInfo.label) : 'Choisir l’école'}</span>
+        </button>
+        <span style="color:var(--text-muted)">›</span>
+        <span class="bib-step-pill ${bibState.lesson && bibState.school ? 'active' : 'opacity-45'}">
+          <span>3.</span><span class="truncate max-w-[200px]">${bibState.school ? (bibState.school === '__ALL__' ? 'Toutes les écoles' : escHtml(bibState.school)) : 'Documents PDF'}</span>
+        </span>
+      </div>`;
+
+    /* --- ÉTAPE 1 : CHOISIR LE COURS (LEÇONS CONDENSÉES & ORDONNÉES) --- */
+    if (!bibState.lesson) {
       const byLesson = new Map();
-      items.forEach(it => {
+      subjItems.forEach(it => {
         const k = it.lesson || 'other';
         if (!byLesson.has(k)) byLesson.set(k, []);
         byLesson.get(k).push(it);
       });
 
-      const orderedKeys = lessonList.map(l => l.id).filter(id => byLesson.has(id));
-      Array.from(byLesson.keys()).forEach(k => { if (!orderedKeys.includes(k)) orderedKeys.push(k); });
+      const groups = LESSON_GROUPS[bibState.subj] || [];
+      const lessonsList = LESSONS[bibState.subj] || [];
 
-      box.innerHTML = orderedKeys.map((lid, gi) => {
-        const arr = byLesson.get(lid);
-        const lInfo = LESSON_LOOKUP[lid] || { label: lid, chap: '' };
-        const cours = arr.filter(x => (TYPE_META[x.type] || {}).cat === 'cours');
-        const td = arr.filter(x => (TYPE_META[x.type] || {}).cat === 'td');
-        const evals = arr.filter(x => (TYPE_META[x.type] || {}).cat === 'eval');
-        const schools = Array.from(new Set(arr.map(x => x.school)));
-        const isOpen = gi < 4 || bibState.search.trim().length > 0 || bibState.lesson !== 'all' || bibState.school !== 'all';
-        const openChapBtn = lInfo.chap
-          ? `<button type="button" onclick="event.stopPropagation(); ${OPT_MAP[lInfo.chap] ? `ouvrirChapitre('${OPT_MAP[lInfo.chap]}')` : (MEC_MAP[lInfo.chap] ? `ouvrirMecanique(${MEC_MAP[lInfo.chap]})` : `ouvrirChapitreCours('${lInfo.chap}')`)}"
-                     class="text-[11px] font-medium px-2.5 py-1 rounded-lg border hover:border-cyan-400 transition-colors"
-                     style="background:var(--bg-elevated);border-color:var(--border-strong);color:${sm.accent}">📖 Cours du site →</button>`
-          : '';
-
+      const groupsHtml = groups.map(grp => {
+        const grpLessons = lessonsList.filter(l => l.part === grp.id && byLesson.has(l.id));
+        if (!grpLessons.length) return '';
         return `
-          <details class="obs-card rounded-2xl p-4 sm:p-5 mb-4" ${isOpen ? 'open' : ''}>
-            <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2.5">
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-sm sm:text-base font-bold" style="color:var(--text-primary)">${escHtml(lInfo.label)}</h3>
-                  <span class="text-[11px] font-mono-code px-2 py-0.5 rounded-full font-semibold" style="background:${sm.accent}20;color:${sm.accent}">${arr.length} PDF</span>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                  ${schools.slice(0, 6).map(sc => `<span class="text-[10px] font-mono-code px-2 py-0.5 rounded-full border" style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-secondary)">🏫 ${escHtml(sc)}</span>`).join('')}
-                  ${schools.length > 6 ? `<span class="text-[10px] font-mono-code" style="color:var(--text-muted)">+${schools.length - 6}</span>` : ''}
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                ${openChapBtn}
-                <div class="flex items-center gap-1.5 text-[11px] font-mono-code">
-                  <span class="px-2 py-0.5 rounded" style="background:rgba(6,182,212,0.14);color:#06B6D4">${cours.length} Cours</span>
-                  <span class="px-2 py-0.5 rounded" style="background:rgba(99,102,241,0.15);color:#818CF8">${td.length} TD</span>
-                  <span class="px-2 py-0.5 rounded" style="background:rgba(245,158,11,0.14);color:#F59E0B">${evals.length} DS/Pb</span>
-                </div>
-              </div>
-            </summary>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-4">
-              ${renderColBox('📘 Cours & Résumés', '#06B6D4', cours, 'c_' + lid + '_c', false)}
-              ${renderColBox('✏️ TD & Corrigés', '#818CF8', td, 'c_' + lid + '_t', false)}
-              ${renderColBox('📝 DS, DM, Problèmes & Colles', '#F59E0B', evals, 'c_' + lid + '_e', false)}
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 pb-2 border-b" style="border-color:var(--border-subtle)">
+              <span class="w-1.5 h-6 rounded-full" style="background:${grp.color}"></span>
+              <h2 class="text-lg sm:text-xl font-bold" style="color:var(--text-primary)">${escHtml(grp.title)}</h2>
+              <span class="text-xs font-mono-code px-2.5 py-0.5 rounded-full ml-auto" style="background:${grp.color}1a;color:${grp.color}">${grpLessons.length} cours</span>
             </div>
-          </details>
-        `;
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              ${grpLessons.map(l => {
+                const arr = byLesson.get(l.id) || [];
+                const scCount = new Set(arr.map(x => x.school)).size;
+                const st = countCats(arr);
+                return `
+                  <button type="button" onclick="bibSelectLesson('${escHtml(l.id)}')" class="bib-lesson-card group">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded-lg" style="background:${grp.color}1f;color:${grp.color}">
+                          ${escHtml(l.code || l.id)}
+                        </span>
+                        <span class="text-xs font-mono-code" style="color:var(--text-muted)">🏫 ${scCount} école${scCount > 1 ? 's' : ''}</span>
+                      </div>
+                      <h3 class="bib-lesson-title">${escHtml(l.label)}</h3>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2.5 border-t text-xs" style="border-color:var(--border-subtle)">
+                      <span class="font-mono-code" style="color:var(--text-secondary)">${st.cours}C · ${st.td}TD · ${st.eval}DS</span>
+                      <span class="font-bold transition-transform group-hover:translate-x-0.5" style="color:${grp.color}">Choisir l’école →</span>
+                    </div>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
       }).join('');
 
-    } else if (bibState.mode === 'ecole') {
+      box.innerHTML = stepperHtml + `<div class="space-y-8">${groupsHtml}</div>`;
+      return;
+    }
+
+    /* --- ÉTAPE 2 : CHOISIR L'ÉCOLE POUR CE COURS (CARTES PHOTO !) --- */
+    const lessonItems = subjItems.filter(it => it.lesson === bibState.lesson);
+    const openSiteFn = openCourseSiteAction(lInfo);
+
+    if (!bibState.school) {
       const bySchool = new Map();
-      items.forEach(it => {
+      lessonItems.forEach(it => {
         if (!bySchool.has(it.school)) bySchool.set(it.school, []);
         bySchool.get(it.school).push(it);
       });
-      const schools = Array.from(bySchool.entries()).sort((a, b) => b[1].length - a[1].length);
+      const schoolEntries = Array.from(bySchool.entries()).sort((a, b) => b[1].length - a[1].length);
+      const totalSt = countCats(lessonItems);
 
-      box.innerHTML = schools.map(([sc, arr], gi) => {
-        const cours = arr.filter(x => (TYPE_META[x.type] || {}).cat === 'cours');
-        const td = arr.filter(x => (TYPE_META[x.type] || {}).cat === 'td');
-        const evals = arr.filter(x => (TYPE_META[x.type] || {}).cat === 'eval');
-        const isOpen = gi < 2 || bibState.school !== 'all' || bibState.search.trim().length > 0;
-        const sk = 'sc_' + gi;
-
-        const sortByLesson = list => list.slice().sort((a, b) => {
-          const ia = LESSON_LOOKUP[a.lesson] ? LESSON_LOOKUP[a.lesson].idx : 999;
-          const ib = LESSON_LOOKUP[b.lesson] ? LESSON_LOOKUP[b.lesson].idx : 999;
-          return ia !== ib ? ia - ib : a.title.localeCompare(b.title);
-        });
-
-        return `
-          <details class="obs-card rounded-2xl p-4 sm:p-5 mb-4" ${isOpen ? 'open' : ''}>
-            <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="text-lg">🏫</span>
-                <h3 class="text-base font-bold" style="color:var(--text-primary)">${escHtml(sc)}</h3>
-                <span class="text-[11px] font-mono-code px-2 py-0.5 rounded-full font-semibold" style="background:${sm.accent}20;color:${sm.accent}">${arr.length} PDF</span>
-              </div>
-              <div class="flex items-center gap-2 text-[11px] font-mono-code">
-                <span style="color:#06B6D4">${cours.length} Cours</span>
-                <span style="color:#818CF8">${td.length} TD</span>
-                <span style="color:#F59E0B">${evals.length} DS/DM/Pb</span>
-              </div>
-            </summary>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-4">
-              ${renderColBox('📘 Cours & Résumés (triés par leçon)', '#06B6D4', sortByLesson(cours), sk + '_c', true)}
-              ${renderColBox('✏️ TD & Corrigés (triés par leçon)', '#818CF8', sortByLesson(td), sk + '_t', true)}
-              ${renderColBox('📝 DS, DM, Problèmes & Colles', '#F59E0B', sortByLesson(evals), sk + '_e', true)}
+      box.innerHTML = stepperHtml + `
+        <div class="space-y-6">
+          <!-- En-tête du cours sélectionné -->
+          <div class="obs-card rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-mono-code uppercase font-bold" style="color:${sm.accent}">Étape 2 · Choisir l’établissement</span>
+              <h2 class="text-xl sm:text-2xl font-bold mt-1">${escHtml((lInfo.code ? lInfo.code + ' · ' : '') + lInfo.label)}</h2>
+              <p class="text-sm mt-1" style="color:var(--text-secondary)">
+                <strong>${lessonItems.length} PDF</strong> disponibles dans <strong>${schoolEntries.length} école${schoolEntries.length > 1 ? 's' : ''}</strong> — choisissez une école ci-dessous.
+              </p>
             </div>
-          </details>
-        `;
-      }).join('');
-
-    } else {
-      const buckets = [
-        { k: 'cours',    title: '📘 Cours complets & Livres',           color: '#06B6D4', types: ['cours', 'livre'] },
-        { k: 'resume',   title: '📋 Résumés & Fiches',                  color: '#38BDF8', types: ['resume'] },
-        { k: 'td',       title: '✏️ Travaux Dirigés (Énoncés)',          color: '#6366F1', types: ['td'] },
-        { k: 'td_corr',  title: '✅ Corrigés de TD',                     color: '#10B981', types: ['td_corr'] },
-        { k: 'ds',       title: '📝 Devoirs Surveillés (DS & Corrigés)', color: '#F59E0B', types: ['ds', 'ds_corr'] },
-        { k: 'dm',       title: '📄 Devoirs Maison / Libres (DM & DL)', color: '#A855F7', types: ['dm', 'dm_corr'] },
-        { k: 'probleme', title: '🏆 Problèmes & Classiques Concours',    color: '#EC4899', types: ['probleme', 'classique'] },
-        { k: 'colle',    title: '🎤 Colles & Oraux',                     color: '#14B8A6', types: ['colle'] }
-      ];
-
-      box.innerHTML = buckets.map((b, bi) => {
-        const arr = items.filter(x => b.types.includes(x.type));
-        if (!arr.length) return '';
-        const gk = 'tp_' + b.k;
-        const limit = bibState.expanded[gk] ? arr.length : 18;
-        const shown = arr.slice(0, limit);
-        const rest = arr.length - shown.length;
-        return `
-          <details class="obs-card rounded-2xl p-4 sm:p-5 mb-4" ${bi < 2 || bibState.search.trim().length > 0 ? 'open' : ''}>
-            <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm sm:text-base font-bold" style="color:${b.color}">${b.title}</h3>
-              <span class="text-xs font-mono-code px-2.5 py-0.5 rounded-full" style="background:${b.color}22;color:${b.color}">${arr.length} docs</span>
-            </summary>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-3">
-              ${shown.map(x => renderDocCompact(x, false)).join('')}
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="bibGoCourses()" class="puce text-xs">← Changer de cours</button>
+              ${openSiteFn ? `<button onclick="${openSiteFn}" class="px-4 py-2 rounded-xl text-xs font-bold text-white shadow" style="background:${sm.accent}">📖 Ouvrir le cours du site →</button>` : ''}
             </div>
-            ${rest > 0 ? `<button onclick="bibExpand('${gk}')" class="puce text-xs mt-3">+ Afficher les ${rest} autres</button>` : ''}
-          </details>
-        `;
-      }).join('');
+          </div>
+
+          <!-- Grille Photo des Écoles pour ce cours -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${schoolEntries.map(([sc, arr]) => renderSchoolPhotoCard(sc, countCats(arr), `bibSelectSchool('${escHtml(sc)}')`)).join('')}
+
+            ${schoolEntries.length > 1 ? `
+              <button type="button" onclick="bibSelectSchool('__ALL__')" class="bib-school-card group">
+                <div class="bib-school-photo">
+                  <img src="${getSchoolPhotoSrc('Banque Classiques CPGE')}" alt="Toutes les écoles" loading="lazy" />
+                  <div class="bib-school-photo-fade"></div>
+                  <span class="absolute top-3 left-3 text-xs font-mono-code font-bold px-2.5 py-1 rounded-full bg-indigo-500 text-white">Vue combinée</span>
+                  <span class="absolute top-3 right-3 text-xs font-mono-code font-bold px-2.5 py-1 rounded-full bg-black/60 text-white">${totalSt.total} PDF</span>
+                  <div class="absolute bottom-3 left-3.5 right-3.5">
+                    <span class="block text-base sm:text-lg font-bold text-white">🌐 Toutes les écoles réunies</span>
+                  </div>
+                </div>
+                <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <p class="text-xs sm:text-sm" style="color:var(--text-secondary)">Comparer tous les Cours, TD et DS des ${schoolEntries.length} écoles sur une seule page.</p>
+                  <div class="flex items-center justify-between pt-2.5 border-t text-xs font-bold" style="border-color:var(--border-subtle);color:var(--accent-1)">
+                    <span>${totalSt.cours} Cours · ${totalSt.td} TD · ${totalSt.eval} DS</span>
+                    <span>Tout voir →</span>
+                  </div>
+                </div>
+              </button>` : ''}
+          </div>
+        </div>`;
+      return;
     }
+
+    /* --- ÉTAPE 3 : DOCUMENTS DE L'ÉCOLE POUR CE COURS --- */
+    const isAll = bibState.school === '__ALL__';
+    const baseDocs = isAll ? lessonItems : lessonItems.filter(x => x.school === bibState.school);
+    const docs = baseDocs.filter(x => matchType(x.type, bibState.typeCat));
+    const stBase = countCats(baseDocs);
+    const photoSrc = isAll ? getSchoolPhotoSrc('Banque Classiques CPGE') : getSchoolPhotoSrc(bibState.school);
+    const meta = isAll ? { city: 'Toutes les écoles', accent: sm.accent } : getSchoolMeta(bibState.school);
+
+    box.innerHTML = stepperHtml + `
+      <div class="space-y-5">
+        <!-- Bandeau Photo École + Cours -->
+        <div class="obs-card rounded-3xl overflow-hidden">
+          <div class="relative h-36 sm:h-44">
+            <img src="${photoSrc}" alt="${escHtml(isAll ? 'Toutes les écoles' : bibState.school)}" class="w-full h-full object-cover" />
+            <div class="bib-school-photo-fade"></div>
+            <div class="absolute inset-0 p-5 sm:p-6 flex flex-col justify-between">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="bibGoSchools()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-black/60 text-white backdrop-blur-md hover:bg-black/80">← Changer d’école</button>
+                <button onclick="bibGoCourses()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-black/45 text-white/90 backdrop-blur-md hover:bg-black/75">← Autre cours</button>
+              </div>
+              <div>
+                <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded-full" style="background:${meta.accent};color:#fff">${escHtml(meta.city)}</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mt-1.5">${escHtml(isAll ? 'Toutes les écoles' : bibState.school)} — ${escHtml(lInfo.label)}</h2>
+              </div>
+            </div>
+          </div>
+          <div class="p-4 flex flex-wrap items-center justify-between gap-3 border-t" style="border-color:var(--border-subtle)">
+            <div class="flex flex-wrap gap-2">
+              ${[
+                ['all', `Tous (${stBase.total})`],
+                ['cours', `📘 Cours & Résumés (${stBase.cours})`],
+                ['td', `✏️ TD & Corrigés (${stBase.td})`],
+                ['eval', `📝 DS, DM & Problèmes (${stBase.eval})`]
+              ].map(([k, lbl]) => `
+                <button onclick="bibSetType('${k}')" class="puce text-xs"
+                        style="${bibState.typeCat === k ? `background:${sm.accent};border-color:${sm.accent};color:#fff` : ''}">${lbl}</button>
+              `).join('')}
+            </div>
+            ${openSiteFn ? `<button onclick="${openSiteFn}" class="puce text-xs" style="color:${sm.accent};border-color:${sm.accent}66">📖 Cours du site →</button>` : ''}
+          </div>
+        </div>
+
+        ${docs.length ? `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${docs.map(x => renderDocCard(x, !isAll)).join('')}
+          </div>
+        ` : `
+          <div class="obs-card rounded-2xl p-8 text-center">
+            <p class="text-base font-semibold mb-2">Aucun document dans cette catégorie</p>
+            <button onclick="bibSetType('all')" class="puce text-xs">Afficher tous les documents (${stBase.total})</button>
+          </div>
+        `}
+      </div>`;
   }
 
+  /* Actions Bibliothèque */
   window.bibSetSubj = function (s) {
     bibState.subj = s;
-    bibState.school = 'all';
-    bibState.lesson = 'all';
+    bibState.viewMode = 'flow';
+    bibState.lesson = '';
+    bibState.school = '';
+    bibState.typeCat = 'all';
+    bibState.search = '';
     bibState.expanded = {};
     window.render();
   };
-  window.bibSetMode = function (m) { bibState.mode = m; bibState.expanded = {}; window.render(); };
-  window.bibSetType = function (t) { bibState.typeCat = t; bibState.expanded = {}; window.render(); };
-  window.bibSetLesson = function (l) { bibState.lesson = l; bibState.expanded = {}; renderBiblioBody(); };
-  window.bibToggleSchool = function (sc) {
-    bibState.school = (bibState.school === sc) ? 'all' : sc;
+  window.bibSetViewMode = function (vm) {
+    bibState.viewMode = vm;
+    if (vm !== 'flow') { bibState.school = ''; bibState.typeCat = 'all'; }
+    bibState.search = '';
     bibState.expanded = {};
     window.render();
   };
+  window.bibGoCourses = function () { bibState.lesson = ''; bibState.school = ''; bibState.typeCat = 'all'; renderBiblioBody(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.bibGoSchools = function () { bibState.school = ''; bibState.typeCat = 'all'; renderBiblioBody(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.bibSelectLesson = function (lid) { bibState.lesson = lid; bibState.school = ''; bibState.typeCat = 'all'; renderBiblioBody(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.bibSelectSchool = function (sc) { bibState.school = sc; bibState.typeCat = 'all'; renderBiblioBody(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.bibPickSchool = function (sc) { bibState.school = sc; bibState.typeCat = 'all'; bibState.expanded = {}; renderBiblioBody(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  window.bibSetType = function (t) { bibState.typeCat = t; renderBiblioBody(); };
   window.bibOnSearch = function (val) { bibState.search = val; renderBiblioBody(); };
-  window.bibExpand = function (gk) { bibState.expanded[gk] = true; renderBiblioBody(); };
-  window.bibResetFilters = function () {
-    bibState.school = 'all'; bibState.typeCat = 'all'; bibState.lesson = 'all'; bibState.search = '';
-    bibState.expanded = {};
-    window.render();
+  window.bibClearSearch = function () {
+    bibState.search = '';
+    const inp = document.getElementById('biblio-search-input');
+    if (inp) inp.value = '';
+    renderBiblioBody();
   };
+  window.bibExpand = function (gk) { bibState.expanded[gk] = true; renderBiblioBody(); };
+  window.bibToggleSchool = function (sc) { bibState.viewMode = 'ecoles'; bibState.school = sc; window.render(); };
+  window.bibSetMode = function (m) { window.bibSetViewMode(m === 'favs' ? 'favs' : (m === 'ecole' ? 'ecoles' : 'flow')); };
   window.bibToggleFav = function (id) {
     const favs = getBibFavs();
     const idx = favs.indexOf(id);
@@ -1203,29 +1406,15 @@
     } else {
       favs.unshift(id);
       saveBibFavs(favs);
-      if (typeof window.showToast === 'function') window.showToast('⭐ Ajouté à votre Bibliothèque Favoris');
+      if (typeof window.showToast === 'function') window.showToast('⭐ Ajouté aux Favoris');
     }
-    if (window.state && window.state.view === 'bibliographie') {
-      const y = window.scrollY;
-      window.render();
-      window.scrollTo({ top: y, behavior: 'instant' });
-    } else {
-      window.render();
-    }
+    const y = window.scrollY;
+    window.render();
+    window.scrollTo({ top: y, behavior: 'instant' });
   };
   window.bibClearFavs = function () {
     saveBibFavs([]);
-    if (typeof window.showToast === 'function') window.showToast('Liste des favoris vidée');
-    window.render();
-  };
-  window.bibQuickPack = function (subj, school, typeCat) {
-    bibState.subj = subj || 'physique';
-    bibState.mode = school && school !== 'all' ? 'ecole' : 'type';
-    bibState.school = school || 'all';
-    bibState.typeCat = typeCat || 'all';
-    bibState.lesson = 'all';
-    bibState.search = '';
-    bibState.expanded = {};
+    if (typeof window.showToast === 'function') window.showToast('Favoris vidés');
     window.render();
   };
   window.bibGetStats = function () {
@@ -1238,260 +1427,174 @@
       schoolsCount: new Set(all.map(x => x.school)).size
     };
   };
+
+  /* Sélecteur d'École avec Photos DANS les onglets PDF de chaque chapitre (Maths, Optique, Méca, Physique, Chimie, SI) */
+  window.setChapterBibSchool = function (key, schoolName) {
+    chapterSchoolSel[key] = schoolName || '';
+    window.render();
+  };
+
   window.renderDriveDocsForLesson = function (subj, lessonId, partId) {
     const all = getBiblioData().filter(it => it.subj === subj);
     const exact = all.filter(it => it.lesson === lessonId);
     const partExtra = partId ? all.filter(it => it.part === partId && it.lesson !== lessonId && String(it.lesson || '').endsWith('-0')) : [];
     const combined = exact.concat(partExtra);
-    const grpCours = combined.filter(it => (TYPE_META[it.type] || {}).cat === 'cours');
-    const grpTd = combined.filter(it => (TYPE_META[it.type] || {}).cat === 'td');
-    const grpEval = combined.filter(it => (TYPE_META[it.type] || {}).cat === 'eval');
-    const hasLocal = combined.some(x => !!x.local);
+    const key = subj + ':' + lessonId;
+    const selectedSchool = chapterSchoolSel[key] || '';
 
-    const renderBucket = (title, color, arr) => `
+    if (!combined.length) {
+      return `
+        <div class="cours">
+          <div class="obs-card rounded-2xl p-8 text-center space-y-3">
+            <p class="text-base font-bold">Aucun PDF externe rattaché directement à ce chapitre</p>
+            <p class="text-sm" style="color:var(--text-secondary)">Explorez toute la Bibliothèque par cours et par école.</p>
+            <button onclick="openBiblioFiltered('${escHtml(subj)}','')" class="puce">📚 Ouvrir la Bibliothèque →</button>
+          </div>
+        </div>`;
+    }
+
+    const bySchool = new Map();
+    combined.forEach(it => {
+      if (!bySchool.has(it.school)) bySchool.set(it.school, []);
+      bySchool.get(it.school).push(it);
+    });
+    const schoolEntries = Array.from(bySchool.entries()).sort((a, b) => b[1].length - a[1].length);
+
+    // Si aucune école choisie : afficher d'abord les Cartes Photo des Écoles !
+    if (!selectedSchool) {
+      const totalSt = countCats(combined);
+      return `
+        <div class="cours space-y-5">
+          <div class="obs-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-mono-code uppercase font-bold" style="color:var(--accent-1)">Choisissez votre école</p>
+              <h2 class="text-xl font-bold mt-0.5" style="margin-bottom:0">PDF du chapitre par École (${combined.length} documents · ${schoolEntries.length} écoles)</h2>
+            </div>
+            <button onclick="openBiblioFiltered('${escHtml(subj)}', '${escHtml(lessonId)}')" class="puce text-xs">📚 Ouvrir en plein écran →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${schoolEntries.map(([sc, arr]) => renderSchoolPhotoCard(sc, countCats(arr), `setChapterBibSchool('${escHtml(key)}','${escHtml(sc)}')`)).join('')}
+            ${schoolEntries.length > 1 ? renderSchoolPhotoCard('Banque Classiques CPGE', totalSt, `setChapterBibSchool('${escHtml(key)}','__ALL__')`, `Afficher les ${combined.length} documents de toutes les écoles`) : ''}
+          </div>
+        </div>`;
+    }
+
+    // École choisie : afficher les documents propres de cette école pour ce chapitre
+    const isAll = selectedSchool === '__ALL__';
+    const docs = isAll ? combined : (bySchool.get(selectedSchool) || []);
+    const grpCours = docs.filter(it => (TYPE_META[it.type] || {}).cat === 'cours');
+    const grpTd = docs.filter(it => (TYPE_META[it.type] || {}).cat === 'td');
+    const grpEval = docs.filter(it => (TYPE_META[it.type] || {}).cat === 'eval');
+
+    const renderBucket = (title, color, arr) => arr.length ? `
       <div class="bloc">
-        <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-4">
           <h2 style="color:${color};margin:0">${title}</h2>
-          <span class="text-xs font-mono-code px-2.5 py-0.5 rounded-full" style="background:${color}22;color:${color}">${arr.length}</span>
+          <span class="text-xs font-mono-code font-bold px-2.5 py-0.5 rounded-full" style="background:${color}22;color:${color}">${arr.length}</span>
         </div>
-        ${arr.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${arr.map(x => renderDocCompact(x, false)).join('')}</div>`
-                     : `<p class="text-xs" style="color:var(--text-muted)">Aucun document dans cette catégorie pour ce chapitre.</p>`}
-      </div>
-    `;
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${arr.map(x => renderDocCard(x, !isAll)).join('')}</div>
+      </div>` : '';
 
     return `
-      <div class="cours">
-        <div class="obs-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs sm:text-sm" style="color:var(--text-secondary)">
-            <strong style="color:var(--text-primary)">${combined.length} PDF &amp; documents${hasLocal ? ' locaux' : ''}</strong> issus de votre Bibliothèque <em>Resources</em> (${exact.length} spécifiques à ce chapitre · LYDEX, LYMED, Ibn Timiya, IDIR…).
+      <div class="cours space-y-5">
+        <div class="obs-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${getSchoolPhotoSrc(isAll ? 'Banque Classiques CPGE' : selectedSchool)}" alt="" class="w-14 h-10 rounded-xl object-cover shrink-0 border" style="border-color:var(--border-strong)" />
+            <div>
+              <p class="text-xs font-mono-code uppercase font-bold" style="color:var(--accent-1)">École sélectionnée</p>
+              <h3 class="text-base sm:text-lg font-bold">${escHtml(isAll ? 'Toutes les écoles réunies' : selectedSchool)} <span class="text-xs font-mono-code opacity-70">(${docs.length} PDF)</span></h3>
+            </div>
           </div>
-          <button onclick="openBiblioFiltered('${escHtml(subj)}', '${escHtml(lessonId)}')" class="puce text-xs">📚 Ouvrir dans la Bibliothèque →</button>
+          <button onclick="setChapterBibSchool('${escHtml(key)}','')" class="puce text-xs">← Changer d’école</button>
         </div>
-        ${renderBucket('📘 Cours & Résumés (par École)', '#06B6D4', grpCours)}
-        ${renderBucket('✏️ TD & Corrigés (par École)', '#6366F1', grpTd)}
-        ${renderBucket('📝 DS, DM & Problèmes (par École)', '#F59E0B', grpEval)}
-      </div>
-    `;
+        ${renderBucket('📘 Cours & Résumés', '#06B6D4', grpCours)}
+        ${renderBucket('✏️ TD & Corrigés', '#6366F1', grpTd)}
+        ${renderBucket('📝 DS, DM & Problèmes', '#F59E0B', grpEval)}
+      </div>`;
   };
 
   window.renderBibliographiePage = function () {
     const all = getBiblioData();
-    const subjItems = getSubjItems();
-    const sm = SUBJ_META[bibState.subj] || SUBJ_META.physique;
-
-    const scMap = new Map();
-    subjItems.forEach(it => scMap.set(it.school, (scMap.get(it.school) || 0) + 1));
-    const schools = Array.from(scMap.entries()).sort((a, b) => b[1] - a[1]);
-
-    const lMap = new Map();
-    subjItems.forEach(it => lMap.set(it.lesson, (lMap.get(it.lesson) || 0) + 1));
-    const lessons = (LESSONS[bibState.subj] || []).filter(l => lMap.has(l.id));
-
-    const totalCours = all.filter(x => (TYPE_META[x.type] || {}).cat === 'cours').length;
-    const totalTd = all.filter(x => (TYPE_META[x.type] || {}).cat === 'td').length;
-    const totalEval = all.filter(x => (TYPE_META[x.type] || {}).cat === 'eval').length;
-    const totalSchools = new Set(all.map(x => x.school)).size;
-    const localCount = all.filter(x => !!x.local).length;
-    const isLocalMode = localCount > 0;
+    const sm = SUBJ_META[bibState.subj] || SUBJ_META.maths;
     const favCount = getBibFavs().length;
-    const recentItems = getBibRecent().map(rid => all.find(x => x.id === rid)).filter(Boolean).slice(0, 5);
-
-    const modes = [
-      { id: 'cours', label: '📖 Par Cours / Leçon' },
-      { id: 'ecole', label: '🏫 Par École' },
-      { id: 'type',  label: '📂 Par Type' },
-      { id: 'favs',  label: `⭐ Mes Favoris (${favCount})` }
-    ];
-    const typePills = [
-      { id: 'all', label: 'Tous' },
-      { id: 'cours', label: 'Cours & Résumés' },
-      { id: 'td', label: 'TD & Corrigés' },
-      { id: 'ds', label: 'DS' },
-      { id: 'dm', label: 'DM / DL' },
-      { id: 'probleme', label: 'Problèmes & Classiques' },
-      { id: 'colle', label: 'Colles' }
-    ];
-    const hasFilter = bibState.school !== 'all' || bibState.typeCat !== 'all' || bibState.lesson !== 'all' || bibState.search.trim() !== '';
+    const recentItems = getBibRecent().map(rid => all.find(x => x.id === rid)).filter(Boolean).slice(0, 4);
 
     return `
-      <section class="fade-in">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <button onclick="navigate('home')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-cyan-400 transition-colors" style="color:var(--text-secondary)">
+      <section class="fade-in space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="navigate('home')" class="inline-flex items-center gap-2 text-sm font-medium hover:text-cyan-400 transition-colors" style="color:var(--text-secondary)">
             <span>←</span><span>Retour à l’accueil</span>
           </button>
-          <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-full border" style="background:var(--bg-surface);border-color:var(--border-subtle);color:#10B981">
-            ${isLocalMode ? `✓ PDFs hébergés sur le site (${localCount}/${all.length} locaux)` : '✓ 100 % Drive Resources · Chargement instantané'}
+          <span class="text-xs font-mono-code px-3 py-1 rounded-full border" style="background:var(--bg-surface);border-color:var(--border-subtle);color:#10B981">
+            ✓ ${all.length} PDF classés · Cours → École
           </span>
         </div>
 
-        <!-- En-tête Bibliothèque -->
-        <div class="obs-card rounded-3xl p-6 sm:p-8 mb-6 relative overflow-hidden">
-          <div class="absolute -top-20 -right-16 w-72 h-72 rounded-full opacity-15 blur-3xl pointer-events-none" style="background: linear-gradient(135deg, #06B6D4, #6366F1);"></div>
-          <div class="relative z-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-mono-code uppercase tracking-wider mb-3"
-                 style="background:var(--bg-elevated);border-color:var(--border-strong);color:#06B6D4">
-              <span>${isLocalMode ? '📚 Bibliothèque Locale Intégrée · bibliotheque/' : '📚 Bibliothèque Scientifique CPGE · Drive Resources'}</span>
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2">${isLocalMode ? 'PDF Cours, TD &amp; DS hébergés sur le site' : 'Bibliothèque MPSI — Manuels, Cours, TD &amp; DS'}</h1>
-            <p class="text-xs sm:text-sm max-w-3xl leading-relaxed mb-5" style="color:var(--text-secondary)">
-              ${isLocalMode
-                ? `Tous les <strong>${all.length} PDF &amp; documents</strong> extraits de votre Drive <em>Resources</em> (<strong>LYDEX Benguerir, LYMED MPSI 1 &amp; 2, Ibn Timiya Marrakech, Banque IDIR, CPGE France, Klub Prépa SII, Moulay Youssef, LLG…</strong>) sont <strong>stockés et rangés directement sur le site</strong> dans <code>bibliotheque/&lt;matière&gt;/&lt;leçon&gt;/</code> — avec <strong>lecteur intégré</strong>, <strong>Favoris (⭐)</strong> et historique récent.`
-                : `Accédez instantanément à vos <strong>${all.length} PDF &amp; documents</strong> (<strong>LYDEX Benguerir, LYMED MPSI 1 &amp; 2, Ibn Timiya Marrakech, Banque IDIR, CPGE France, Klub Prépa SII, Moulay Youssef, LLG…</strong>), triés par <strong>Matière</strong>, <strong>Cours / Leçon</strong> et <strong>École</strong> — avec <strong>lecteur PDF intégré (👁 Lire)</strong>, <strong>Favoris (⭐)</strong> et historique récent.`}
+        <!-- En-tête épuré Bibliothèque -->
+        <div class="obs-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono-code uppercase tracking-wider font-semibold mb-3"
+                  style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--accent-1)">
+              📚 Bibliothèque Scientifique CPGE
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-2">Choisissez votre Cours, puis votre École</h1>
+            <p class="text-sm sm:text-base leading-relaxed" style="color:var(--text-secondary)">
+              Toutes les leçons condensées et ordonnées par grande partie : sélectionnez un cours, puis choisissez l’établissement (<strong>LYDEX, LYMED, Lycée Med V, Ibn Ghazi, Ibn Timiya, Moulay Youssef, LLG…</strong>) pour lire ses Cours, TD et DS.
             </p>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="rounded-2xl p-3.5 border" style="background:var(--bg-elevated);border-color:var(--border-subtle)">
-                <div class="text-xl sm:text-2xl font-bold font-mono-code text-cyan-400">${all.length}</div>
-                <div class="text-[11px]" style="color:var(--text-secondary)">PDF &amp; Docs Resources</div>
-              </div>
-              <div class="rounded-2xl p-3.5 border" style="background:var(--bg-elevated);border-color:var(--border-subtle)">
-                <div class="text-xl sm:text-2xl font-bold font-mono-code text-indigo-400">${totalCours}</div>
-                <div class="text-[11px]" style="color:var(--text-secondary)">Cours, Résumés &amp; Livres</div>
-              </div>
-              <div class="rounded-2xl p-3.5 border" style="background:var(--bg-elevated);border-color:var(--border-subtle)">
-                <div class="text-xl sm:text-2xl font-bold font-mono-code text-emerald-400">${totalTd}</div>
-                <div class="text-[11px]" style="color:var(--text-secondary)">TD &amp; Corrigés de TD</div>
-              </div>
-              <div class="rounded-2xl p-3.5 border" style="background:var(--bg-elevated);border-color:var(--border-subtle)">
-                <div class="text-xl sm:text-2xl font-bold font-mono-code text-amber-400">${totalEval} <span class="text-xs font-normal" style="color:var(--text-muted)">· ${totalSchools} écoles</span></div>
-                <div class="text-[11px]" style="color:var(--text-secondary)">DS, DM, Problèmes &amp; Colles</div>
-              </div>
-            </div>
+          </div>
+          <!-- Recherche directe -->
+          <div class="w-full lg:w-96 shrink-0">
+            <input id="biblio-search-input" type="search" value="${escHtml(bibState.search)}"
+                   oninput="bibOnSearch(this.value)"
+                   placeholder="Recherche directe (ex. : Gauss, Matrices, DS 2024…)"
+                   class="w-full rounded-2xl px-4 py-3 text-sm border focus:outline-none focus:border-cyan-400"
+                   style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)" />
           </div>
         </div>
 
-        <!-- 0. Récemment ouverts + Packs & Collections rapides -->
-        ${recentItems.length ? `
-          <div class="obs-card rounded-2xl p-4 mb-5">
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="text-[11px] font-mono-code uppercase tracking-wider text-cyan-400 font-semibold">🕒 Récemment consultés</span>
-              <span class="text-[11px] font-mono-code" style="color:var(--text-muted)">Cliquez pour reprendre la lecture</span>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${recentItems.map(r => `
-                <button onclick="openDrivePreview('${escHtml(r.id)}')"
-                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium hover:border-cyan-400 transition-colors max-w-xs"
-                        style="background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-primary)">
-                  <span>📄</span>
-                  <span class="truncate">${escHtml(r.title)}</span>
-                  <span class="text-[10px] font-mono-code opacity-60 shrink-0">${escHtml(r.school)}</span>
-                </button>
-              `).join('')}
-            </div>
+        <!-- Barre Matières + Écoles CPGE + Favoris -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            ${['maths', 'physique', 'chimie', 'si'].map(k => {
+              const m = SUBJ_META[k];
+              const cnt = all.filter(x => x.subj === k).length;
+              const active = bibState.viewMode === 'flow' && bibState.subj === k;
+              return `
+                <button onclick="bibSetSubj('${k}')"
+                        class="px-4 py-2.5 rounded-2xl border text-sm font-bold transition-all flex items-center gap-2"
+                        style="${active
+                          ? `background:${m.accent};border-color:${m.accent};color:#fff;box-shadow:0 8px 20px -8px ${m.accent}aa`
+                          : `background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-primary)`}">
+                  <span>${m.icon} ${m.label}</span>
+                  <span class="text-xs font-mono-code px-2 py-0.5 rounded-full" style="${active ? 'background:rgba(255,255,255,0.22);color:#fff' : `background:${m.accent}1f;color:${m.accent}`}">${cnt}</span>
+                </button>`;
+            }).join('')}
           </div>
-        ` : ''}
 
-        <!-- Collections rapides CPGE Maroc -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-5">
-          ${[
-            { icon: '🏛', title: 'Pack LYDEX', sub: 'Benguerir', fn: "bibQuickPack('physique','LYDEX Benguerir','all')", col: '#06B6D4' },
-            { icon: '🎓', title: 'Pack LYMED', sub: 'MPSI 1 & 2', fn: "bibQuickPack('physique','LYMED MPSI 2','all')", col: '#6366F1' },
-            { icon: '📋', title: 'Résumés Ibn Timiya', sub: 'Marrakech', fn: "bibQuickPack('physique','Ibn Timiya Marrakech','all')", col: '#10B981' },
-            { icon: '🏆', title: 'Banque IDIR', sub: 'Problèmes', fn: "bibQuickPack('physique','Banque IDIR','probleme')", col: '#EC4899' },
-            { icon: '📝', title: 'Annales DS', sub: 'Sujets & Corrigés', fn: "bibQuickPack(bibState.subj,'all','ds')", col: '#F59E0B' },
-            { icon: '⭐', title: 'Mes Favoris', sub: favCount + ' sauvegardé' + (favCount > 1 ? 's' : ''), fn: "bibSetMode('favs')", col: '#FBBF24' }
-          ].map(p => `
-            <button onclick="${p.fn}"
-                    class="obs-card obs-card-interactive rounded-xl p-3 text-left flex items-center gap-2.5"
-                    style="--accent-color:${p.col}">
-              <span class="text-lg shrink-0">${p.icon}</span>
-              <div class="min-w-0">
-                <div class="text-xs font-bold truncate" style="color:var(--text-primary)">${p.title}</div>
-                <div class="text-[10px] font-mono-code truncate" style="color:var(--text-secondary)">${p.sub}</div>
-              </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="bibSetViewMode('ecoles')"
+                    class="px-4 py-2.5 rounded-2xl border text-sm font-semibold transition-all"
+                    style="${bibState.viewMode === 'ecoles' ? 'background:var(--accent-1);border-color:var(--accent-1);color:#fff' : 'background:var(--bg-surface);border-color:var(--border-strong);color:var(--text-primary)'}">
+              🏫 Galerie Écoles CPGE
             </button>
-          `).join('')}
+            <button onclick="bibSetViewMode('favs')"
+                    class="px-4 py-2.5 rounded-2xl border text-sm font-semibold transition-all"
+                    style="${bibState.viewMode === 'favs' ? 'background:#F59E0B;border-color:#F59E0B;color:#fff' : 'background:var(--bg-surface);border-color:var(--border-strong);color:var(--text-primary)'}">
+              ⭐ Favoris (${favCount})
+            </button>
+          </div>
         </div>
 
-        <!-- 1. Choix de la Matière (4 cartes cliquables) -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-          ${Object.keys(SUBJ_META).map(k => {
-            const m = SUBJ_META[k];
-            const cnt = all.filter(x => x.subj === k).length;
-            const active = bibState.subj === k;
-            return `
-              <button onclick="bibSetSubj('${k}')"
-                      class="rounded-2xl p-3.5 sm:p-4 border text-left transition-all flex items-center justify-between gap-2"
-                      style="${active
-                        ? `background:${m.accent};border-color:${m.accent};color:#fff;box-shadow:0 10px 24px -10px ${m.accent}aa;`
-                        : `background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-primary);`}">
-                <div class="min-w-0">
-                  <div class="text-xs sm:text-sm font-bold truncate">${m.icon} ${m.label}</div>
-                  <div class="text-[11px] font-mono-code mt-0.5" style="${active ? 'color:rgba(255,255,255,0.85)' : 'color:var(--text-secondary)'}">${cnt} PDF &amp; docs</div>
-                </div>
-                <span class="text-xs font-mono-code font-bold px-2 py-0.5 rounded-full"
-                      style="${active ? 'background:rgba(255,255,255,0.22);color:#fff' : `background:${m.accent}20;color:${m.accent}`}">${cnt}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
+        ${recentItems.length && !bibState.lesson && bibState.viewMode === 'flow' ? `
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-mono-code uppercase font-semibold" style="color:var(--text-muted)">🕒 Récents :</span>
+            ${recentItems.map(r => `
+              <button onclick="openDrivePreview('${escHtml(r.id)}')" class="puce text-xs max-w-[230px]">
+                <span class="truncate">📄 ${escHtml(r.title)}</span>
+              </button>`).join('')}
+          </div>` : ''}
 
-        <!-- 2. Panneau de Tri & Filtres (Écoles en 1 clic + Cours + Recherche + Type) -->
-        <div class="obs-card rounded-2xl p-4 sm:p-5 mb-6 space-y-4">
-          <!-- Mode d'affichage -->
-          <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl border" style="background:var(--bg-main);border-color:var(--border-subtle)">
-              ${modes.map(m => `
-                <button onclick="bibSetMode('${m.id}')"
-                        class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
-                        style="${bibState.mode === m.id ? `background:${sm.accent};color:#fff;font-weight:700` : 'color:var(--text-secondary)'}">
-                  ${m.label}
-                </button>
-              `).join('')}
-            </div>
-            ${hasFilter ? `<button onclick="bibResetFilters()" class="text-xs font-semibold text-rose-400 hover:underline">↺ Tout réinitialiser</button>` : ''}
-          </div>
-
-          <!-- Pilules Écoles (1 clic pour filtrer par école !) -->
-          <div>
-            <div class="text-[11px] font-mono-code uppercase tracking-wider mb-2" style="color:var(--text-muted)">🏫 Filtrer par École (${sm.label})</div>
-            <div class="flex flex-wrap gap-1.5">
-              <button onclick="bibToggleSchool('all')" class="puce text-xs"
-                      style="${bibState.school === 'all' ? `background:${sm.accent};border-color:${sm.accent};color:#fff;font-weight:700` : ''}">
-                Toutes les écoles (${subjItems.length})
-              </button>
-              ${schools.map(([sc, n]) => `
-                <button onclick="bibToggleSchool('${escHtml(sc)}')" class="puce text-xs"
-                        style="${bibState.school === sc ? `background:${sm.accent};border-color:${sm.accent};color:#fff;font-weight:700` : ''}">
-                  ${escHtml(sc)} <span class="opacity-75">(${n})</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Recherche + Sélecteur de Cours / Leçon -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="md:col-span-2">
-              <input id="biblio-search-input" type="search" value="${escHtml(bibState.search)}"
-                     oninput="bibOnSearch(this.value)"
-                     placeholder="Rechercher un PDF, une leçon, un DS, une école (ex. : Gauss, transitoire, matrices, DS 2024, LYMED…)"
-                     class="w-full rounded-xl px-4 py-2.5 text-sm border focus:outline-none focus:border-cyan-400"
-                     style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)" />
-            </div>
-            <div>
-              <select id="biblio-lesson-select" onchange="bibSetLesson(this.value)" aria-label="Filtrer par cours / leçon"
-                      class="w-full rounded-xl px-3.5 py-2.5 text-sm border focus:outline-none focus:border-cyan-400"
-                      style="background:var(--bg-elevated);border-color:var(--border-strong);color:var(--text-primary)">
-                <option value="all">Tous les cours / leçons (${lessons.length})</option>
-                ${lessons.map(l => `<option value="${escHtml(l.id)}" ${bibState.lesson === l.id ? 'selected' : ''}>${escHtml(l.label)} (${lMap.get(l.id)})</option>`).join('')}
-              </select>
-            </div>
-          </div>
-
-          <!-- Filtre rapide par Type -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${typePills.map(tp => `
-              <button onclick="bibSetType('${tp.id}')" class="puce text-xs"
-                      style="${bibState.typeCat === tp.id ? 'background:var(--text-primary);color:var(--bg-main);border-color:var(--text-primary);font-weight:700' : ''}">
-                ${tp.label}
-              </button>
-            `).join('')}
-          </div>
-
-          <div class="text-xs font-mono-code pt-1 border-t" style="border-color:var(--border-subtle);color:var(--text-muted)" id="biblio-filtered-count"></div>
-        </div>
-
-        <!-- Résultats organisés par Cours / École / Type / Favoris -->
+        <!-- Contenu guidé (Cours -> Écoles -> Documents) -->
         <div id="biblio-results-container"></div>
       </section>
     `;
@@ -1499,6 +1602,93 @@
 
   window.afterRenderBibliographie = function () {
     renderBiblioBody();
+  };
+
+  window.renderSubjectPdfTab = function (subj) {
+    if (!SUBJ_META[subj]) {
+      return `
+        <div class="obs-card rounded-2xl p-6 text-center space-y-3">
+          <h3 class="text-lg font-bold">Export PDF A4 intégré sur chaque chapitre</h3>
+          <p class="text-sm" style="color:var(--text-secondary)">Ouvrez n’importe quel chapitre d’Informatique MPSI (onglet Cours) et cliquez sur <strong>⬇ PDF Cours</strong> ou <strong>✅ PDF TD + Corrigés</strong>.</p>
+          <button onclick="state.subjectTab='cours'; render()" class="puce text-xs">Voir les 12 chapitres →</button>
+        </div>`;
+    }
+    const sm = SUBJ_META[subj];
+    const items = getBiblioData().filter(it => it.subj === subj);
+    const byLesson = new Map();
+    items.forEach(it => {
+      if (!byLesson.has(it.lesson)) byLesson.set(it.lesson, []);
+      byLesson.get(it.lesson).push(it);
+    });
+    const groups = LESSON_GROUPS[subj] || [];
+    const lessonsList = LESSONS[subj] || [];
+    return `
+      <div class="space-y-6">
+        <div class="obs-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-mono-code uppercase font-bold" style="color:${sm.accent}">Bibliothèque ${sm.label} · ${items.length} PDF</p>
+            <h2 class="text-xl font-bold mt-0.5">Choisissez un cours, puis votre école</h2>
+          </div>
+          <button onclick="openBiblioFiltered('${subj}','ecoles')" class="puce text-xs">🏫 Voir la galerie des écoles →</button>
+        </div>
+        ${groups.map(grp => {
+          const grpLessons = lessonsList.filter(l => l.part === grp.id && byLesson.has(l.id));
+          if (!grpLessons.length) return '';
+          return `
+            <div class="space-y-3">
+              <div class="flex items-center gap-2.5 pb-1.5 border-b" style="border-color:var(--border-subtle)">
+                <span class="w-1.5 h-5 rounded-full" style="background:${grp.color}"></span>
+                <h3 class="text-base font-bold">${escHtml(grp.title)}</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${grpLessons.map(l => {
+                  const arr = byLesson.get(l.id) || [];
+                  const scCount = new Set(arr.map(x => x.school)).size;
+                  return `
+                    <button onclick="openBiblioFiltered('${subj}','${escHtml(l.id)}')" class="bib-lesson-card group">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                          <span class="text-xs font-mono-code font-bold px-2 py-0.5 rounded-md" style="background:${grp.color}1f;color:${grp.color}">${escHtml(l.code || l.id)}</span>
+                          <span class="text-xs font-mono-code" style="color:var(--text-muted)">🏫 ${scCount} école${scCount > 1 ? 's' : ''} · ${arr.length} PDF</span>
+                        </div>
+                        <div class="bib-lesson-title">${escHtml(l.label)}</div>
+                      </div>
+                      <span class="text-xs font-bold pt-2 border-t" style="border-color:var(--border-subtle);color:${grp.color}">Choisir l’école →</span>
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
+  };
+
+  window.renderSubjectDsArchive = function (subj) {
+    const items = getBiblioData().filter(it => it.subj === subj && ((TYPE_META[it.type] || {}).cat === 'eval'));
+    if (!items.length) {
+      return `
+        <div class="obs-card rounded-2xl p-8 text-center space-y-3">
+          <h3 class="text-lg font-bold">Sujets types &amp; Préparation DS</h3>
+          <p class="text-sm max-w-xl mx-auto" style="color:var(--text-secondary)">Entraînez-vous avec les exercices de niveau Palier 3 (Concours CNC) présents dans les feuilles TD de chaque chapitre, puis chronométrez-vous avec le Studio Pomodoro (Mode DS 2h).</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="state.subjectTab='td'; render()" class="puce text-xs">Voir les feuilles TD →</button>
+            <button onclick="navigate('pomodoro')" class="puce text-xs">⏱ Chrono DS (2h) →</button>
+          </div>
+        </div>`;
+    }
+    const shown = items.slice(0, 24);
+    return `
+      <div class="space-y-4">
+        <div class="obs-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-mono-code uppercase font-bold text-amber-400">Annales &amp; Évaluations</p>
+            <h2 class="text-xl font-bold mt-0.5">${items.length} DS, DM &amp; Problèmes disponibles</h2>
+          </div>
+          <button onclick="openBiblioFiltered('${subj}','')" class="puce text-xs">📚 Ouvrir dans la Bibliothèque →</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${shown.map(x => renderDocCard(x, false)).join('')}
+        </div>
+      </div>`;
   };
 
   window.subjectGlobalStats = subjectGlobalStats;
