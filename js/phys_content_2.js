@@ -166,7 +166,7 @@ $$\\frac{\\mathrm{d}E_c}{\\mathrm{d}t} = \\sum \\mathcal{P}(\\vec{F}_{\\text{ext
   formula: "\\vec{F}_L = q(\\vec{E} + \\vec{v}\\wedge\\vec{B}) \\quad ; \\quad \\omega_c = \\frac{|q|B}{m} \\quad ; \\quad R_c = \\frac{m v_\\perp}{|q|B}",
   sections: [
     { id: "s1", title: "I. Force de Lorentz et accélération dans un champ électrique uniforme", type: "thm", mins: 20, html: `<p>Une particule de charge $q$ et masse $m$ placée dans $(\\vec{E}, \\vec{B})$ subit la <b>force de Lorentz</b> $\\vec{F} = q\\vec{E} + q\\vec{v}\\wedge\\vec{B}$. Le poids $mg$ est presque toujours négligeable devant $qE$ (pour un électron, $eE/(m_e g) \\sim 10^{11}$ dès $E = 1\\,\\text{V/m}$ !).</p>
-<div class="callout thm"><b>1. Dans $\\vec{E}$ uniforme seul ($\vec{B}=\\vec{0}$) :</b>
+<div class="callout thm"><b>1. Dans $\\vec{E}$ uniforme seul ($\\vec{B}=\\vec{0}$) :</b>
 <ul><li><b>Accélération électrostatique :</b> par le TEC entre deux plaques sous tension $U = V_A - V_B$ : $\\Delta E_c = q(V_A - V_B) = qU$. Pour un électron initialement au repos accéléré sous $U > 0$ : $v = \\sqrt{\\frac{2eU}{m_e}}$ (non relativiste tant que $v \\ll c$, soit $U \\ll 500\\,\\text{kV}$).</li>
 <li><b>Déviation dans un condensateur plan :</b> trajectoire <b>parabolique</b> identique à la chute libre avec $\\vec{a} = \\frac{q}{m}\\vec{E}$.</li></ul></div>` },
     { id: "s2", title: "II. Mouvement dans un champ magnétostatique uniforme B", type: "thm", mins: 25, html: `<p>Si $\\vec{E} = \\vec{0}$ et $\\vec{B} = B\\vec{e}_z$ uniforme et stationnaire : la puissance $\\mathcal{P}(\\vec{F}_m) = (q\\vec{v}\\wedge\\vec{B})\\cdot\\vec{v} = 0$, donc la <b>norme $v = \\|\\vec{v}\\|$ est constante</b> ! De plus $m\\dot{v}_z = 0 \\implies v_z(t) = v_{0z} = \\text{cste}$.</p>

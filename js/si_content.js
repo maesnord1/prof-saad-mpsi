@@ -13,6 +13,7 @@ window.SI_META = (function () {
     slci: `<svg viewBox="0 0 440 135" class="diag"><line x1="18" y1="54" x2="72" y2="54" stroke="#22d3ee" stroke-width="2"/><text x="36" y="44" fill="#22d3ee" font-size="10.5" font-weight="700">E(p)</text><circle cx="84" cy="54" r="12" fill="rgba(245,158,11,.15)" stroke="#f59e0b" stroke-width="2"/><text x="74" y="48" fill="#34d399" font-size="10">+</text><text x="89" y="74" fill="#f87171" font-size="11">−</text><line x1="96" y1="54" x2="152" y2="54" stroke="#94a3b8" stroke-width="2"/><text x="124" y="44" text-anchor="middle" fill="#fbbf24" font-size="10">ε(p)</text><rect x="152" y="34" width="118" height="40" rx="8" fill="rgba(99,102,241,.16)" stroke="#818cf8" stroke-width="2"/><text x="211" y="58" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700">G(p) (Chaîne dir.)</text><line x1="270" y1="54" x2="412" y2="54" stroke="#34d399" stroke-width="2"/><text x="386" y="44" fill="#34d399" font-size="10.5" font-weight="700">S(p)</text><path d="M342 54 L342 104 L265 104 M158 104 L84 104 L84 66" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="158" y="88" width="107" height="32" rx="7" fill="rgba(16,185,129,.14)" stroke="#10b981" stroke-width="1.8"/><text x="211" y="108" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">H(p) (Retour)</text><text x="358" y="128" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">FTBF = G / (1 + G·H)</text></svg>`
   };
 
+
   const PARTS = [
     { id: 's1', num: 1, name: 'Analyse et modélisation des systèmes', short: 'Analyse Systèmes', color: '#F59E0B' },
     { id: 's2', num: 2, name: 'Mécanique des solides', short: 'Mécanique SI', color: '#FB923C' },
@@ -37,6 +38,7 @@ window.SI_META = (function () {
   ];
 
   return { subj: 'si', subjName: 'Sciences de l’Ingénieur', accent: '#F59E0B', SVGS, PARTS, CHAPTERS };
+
 })();
 
 window.SI_CONTENT = {
@@ -136,7 +138,7 @@ window.SI_CONTENT = {
   sections: [
     { id: "s1", title: "I. Variables d'effort et de flux dans les domaines physiques", type: "def", mins: 20, html: `<p>Dans tout domaine physique, la puissance instantanée transférée s'écrit comme le produit d'une <b>variable d'effort $e$</b> et d'une <b>variable de flux $f$</b> : $P = e \\cdot f$.</p>
 <div class="callout def"><b>Tableau de correspondance multiphysique :</b>
-<ul><li><b>Mécanique translation :</b> effort = Force $F$ (N), flux = Vitesse $v$ ($\text{m/s}$) ⇒ $P = F\\,v$.</li>
+<ul><li><b>Mécanique translation :</b> effort = Force $F$ (N), flux = Vitesse $v$ ($\\text{m/s}$) ⇒ $P = F\\,v$.</li>
 <li><b>Mécanique rotation :</b> effort = Couple $C$ ($\\text{N}\\cdot\\text{m}$), flux = Vitesse angulaire $\\omega$ ($\\text{rad/s}$) ⇒ $P = C\\,\\omega$.</li>
 <li><b>Électricité :</b> effort = Tension $u$ (V), flux = Courant $i$ (A) ⇒ $P = u\\,i$.</li>
 <li><b>Hydraulique / Pneumatique :</b> effort = Différence de pression $\\Delta P$ (Pa), flux = Débit volumique $Q_v$ ($\\text{m}^3/\\text{s}$) ⇒ $P = \\Delta P\\,Q_v$.</li></ul></div>` },
@@ -396,3 +398,205 @@ $$\\vec{\\Omega}_{2/0} = \\vec{\\Omega}_{2/1} + \\vec{\\Omega}_{1/0} \\quad ; \\
   ]
 }
 };
+/* ============================================================================
+   COMPLÉMENT TD SI MPSI (+28 EXERCICES GRADUÉS : FACILE ★ → TD ★★ → CNC ★★★)
+   ============================================================================ */
+(function () {
+  const EXTRA_SI_TDS = {
+    's1-1': [
+      { id: 'e2', lvl: 2, src: 'LYDEX · TD Analyse', mins: 15, title: 'Chaîne de valeur ajoutée d’un drone de surveillance',
+        statement: 'Un drone quadrirotor autonome embarque une caméra thermique alimentée par batterie LiPo. 1) Définir la frontière d’étude, la MOE, la MOS et les données de contrôle. 2) Identifier 2 nuisances/pertes en sortie.',
+        hints: ['La matière d’œuvre est informationnelle (scène observée → flux vidéo géolocalisé).'],
+        solution: '1) <b>MOE :</b> zone à surveiller (scène optique/thermique) ; <b>MOS :</b> flux vidéo stabilisé et géolocalisé ; <b>Contrôles :</b> plan de vol, consigne opérateur, réglementation. 2) <b>Pertes :</b> échauffement par effet Joule (moteurs/ESC), bruit aérodynamique des hélices.',
+        tip: 'Un système peut avoir une matière d’œuvre purement informationnelle (capteur, drone caméra, radar).',
+        result: '\\text{MOE : scène} \\xrightarrow{\\text{acquisition stabilisée}} \\text{MOS : vidéo géolocalisée}' },
+      { id: 'e3', lvl: 3, src: 'CPGE Maroc · Synthèse', mins: 20, title: 'Bilan énergétique global d’une éolienne',
+        statement: 'Une éolienne reçoit une puissance cinétique du vent $P_{\\text{vent}} = 2{,}5\\,\\text{MW}$. Le rotor capte $42\\%$ (limite de Betz $59{,}3\\%$), le multiplicateur a un rendement $\\eta_m = 0{,}94$ et l’alternateur $\\eta_a = 0{,}92$. Calculer la puissance électrique injectée sur le réseau et le rendement global.',
+        hints: ['Les blocs sont en série : $\\eta_{\\text{glob}} = \\eta_1 \\eta_2 \\eta_3$.'],
+        solution: '$\\eta_{\\text{glob}} = 0{,}42 \\times 0{,}94 \\times 0{,}92 \\approx 0{,}363$ ($36{,}3\\%$). La puissance injectée vaut $P_{\\text{élec}} = 0{,}363 \\times 2{,}5 \\approx 0{,}908\\,\\text{MW} = 908\\,\\text{kW}$.',
+        tip: 'Toujours vérifier que $0 < \\eta_{\\text{glob}} < \\min(\\eta_k)$.',
+        result: '\\eta_{\\text{glob}} \\approx 36{,}3\\% \\quad ; \\quad P_{\\text{élec}} \\approx 908\\,\\text{kW}' }
+    ],
+    's1-2': [
+      { id: 'e2', lvl: 2, src: 'Klub Prépa SII', mins: 15, title: 'Architecture SysML d’un exosquelette d’assistance',
+        statement: 'Associer chaque besoin au diagramme SysML approprié : (a) lister les sous-ensembles mécaniques et capteurs ; (b) vérifier le temps de réponse $< 40\\,\\text{ms}$ ; (c) tracer le flux d’énergie batterie → variateur → moteur ; (d) décrire les modes Veille / Assistance / Défaut.',
+        hints: ['Distinguez structure (`bdd`/`ibd`), exigences (`req`) et comportement (`stm`).'],
+        solution: '(a) <code>bdd</code> (Block Definition Diagram) ; (b) <code>req</code> (exigence de performance) ; (c) <code>ibd</code> (flux internes d’énergie) ; (d) <code>stm</code> (machine à états finis).',
+        tip: 'Le `bdd` répond à « de quoi c’est fait ? », l’`ibd` répond à « comment circulent les flux entre blocs ? ».',
+        result: '(a)\\,\\text{bdd} \\; ; \\; (b)\\,\\text{req} \\; ; \\; (c)\\,\\text{ibd} \\; ; \\; (d)\\,\\text{stm}' },
+      { id: 'e3', lvl: 3, src: 'CNC SII · Type', mins: 20, title: 'Raffinement d’exigences sur un ascenseur',
+        statement: 'Une exigence globale impose : « Transporter $8$ personnes ($640\\,\\text{kg}$) sur $30\\,\\text{m}$ à vitesse nominale $v = 1{,}5\\,\\text{m/s}$ avec accélération max $a_{\\max} = 1{,}0\\,\\text{m/s}^2$ ». Calculer le temps minimal de trajet (profil trapézoïdal) et la puissance mécanique de crête (hors contrepoids).',
+        hints: ['Phase d’accélération $t_a = v/a_{\\max}$, distance $d_a = \\frac{1}{2}a_{\\max} t_a^2$.'],
+        solution: '$t_a = 1{,}5\\,\\text{s}$ et $d_a = 1{,}125\\,\\text{m}$ (idem au freinage). Distance à vitesse constante : $30 - 2{,}25 = 27{,}75\\,\\text{m}$ soit $t_c = 18{,}5\\,\\text{s}$. Durée totale $T = 18{,}5 + 3 = 21{,}5\\,\\text{s}$. Effort max $F_{\\max} = m(g + a_{\\max}) \\approx 640 \\times 10{,}81 \\approx 6918\\,\\text{N}$, d’où $P_{\\max} = F_{\\max} v \\approx 10{,}4\\,\\text{kW}$.',
+        tip: 'Toujours vérifier que $2 d_a \\le D_{\\text{tot}}$ avant d’utiliser un profil trapézoïdal (sinon profil triangulaire) !',
+        result: 'T = 21{,}5\\,\\text{s} \\quad ; \\quad P_{\\max} \\approx 10{,}4\\,\\text{kW}' }
+    ],
+    's1-3': [
+      { id: 'e2', lvl: 2, src: 'LYDEX · Frontières', mins: 15, title: 'Isolement et interacteurs d’une voiture électrique en montée',
+        statement: 'On choisit comme frontière d’étude le véhicule complet roulant sur une pente de $8\\%$. 1) Lister tous les interacteurs extérieurs. 2) Si la frontière se réduit au seul moteur électrique, quels flux traversent désormais cette frontière ?',
+        hints: ['Tout ce qui est hors de la frontière devient un interacteur ou un flux d’entrée/sortie.'],
+        solution: '1) Interacteurs du véhicule : route (contact pneus), air (traînée aérodynamique), Terre (pesanteur), conducteur (consignes), réseau (à l’arrêt). 2) Pour le moteur seul : entrée électrique onduleur ($U, I$), sortie mécanique arbre ($C_m, \\omega_m$), flux thermique dissipé vers le liquide de refroidissement.',
+        tip: 'Bien choisir sa frontière simplifie drastiquement le PFS ou le bilan de puissance.',
+        result: '\\text{Moteur seul : } P_{\\text{élec}} \\to P_{\\text{méca}} + P_{\\text{th}}' },
+      { id: 'e3', lvl: 2, src: 'CPGE Paradise SII', mins: 15, title: 'Distinction entrées de commande et perturbations',
+        statement: 'Pour un système de maintien en température d’un incubateur néonatal, identifier la grandeur d’entrée (consigne), la grandeur de sortie, l’actionneur et deux perturbations extérieures.',
+        hints: ['Une perturbation agit sur la sortie sans être commandée par le régulateur.'],
+        solution: '<b>Consigne :</b> $T_{\\text{cons}} = 36{,}5^\\circ\\text{C}$ ; <b>Sortie :</b> température interne $T(t)$ ; <b>Actionneur :</b> résistance chauffante + ventilateur ; <b>Perturbations :</b> ouverture d’une trappe d’accès, variation de la température ambiante de la salle.',
+        tip: 'En automatique, un bon asservissement doit à la fois suivre la consigne et rejeter les perturbations.',
+        result: '\\text{Consigne } T_c \\; | \\; \\text{Perturbations : } T_{\\text{amb}},\\, \\text{ouverture trappe}' }
+    ],
+    's1-4': [
+      { id: 'e2', lvl: 1, src: 'LYMED MPSI 2 · TD', mins: 12, title: 'Compléter la chaîne d’énergie d’un store automatique',
+        statement: 'Un store banne est alimenté en $230\\,\\text{V}$ AC, commandé par un relais statique, entraîné par un moteur asynchrone suivi d’un réducteur épicycloïdal faisant tourner le tube d’enroulement. Associer chaque composant aux fonctions ALIMENTER / DISTRIBUER / CONVERTIR / TRANSMETTRE.',
+        hints: ['Le relais laisse passer ou coupe l’énergie ; le moteur change la nature de l’énergie.'],
+        solution: '<b>Alimenter :</b> réseau $230\\,\\text{V}$ ; <b>Distribuer :</b> relais statique ; <b>Convertir :</b> moteur asynchrone (élec → méca rotation) ; <b>Transmettre :</b> réducteur épicycloïdal + tube d’enroulement.',
+        tip: 'Ne jamais confondre Distribuer (pré-actionneur : relais, hacheur, distributeur) et Convertir (actionneur : moteur, vérin).',
+        result: '\\text{Réseau} \\to \\text{Relais} \\to \\text{Moteur} \\to \\text{Réducteur}' },
+      { id: 'e3', lvl: 3, src: 'CNC SII · Classique', mins: 22, title: 'Dimensionnement d’un moteur de treuil avec rendements',
+        statement: 'Un treuil lève une charge $m = 250\\,\\text{kg}$ à $v = 0{,}6\\,\\text{m/s}$ via un tambour de rayon $R = 0{,}12\\,\\text{m}$ et un réducteur de rapport $r = 1/25$ et rendement $\\eta_r = 0{,}85$. Calculer la vitesse de rotation moteur $N_m$ (en $\\text{tr/min}$) et le couple moteur $C_m$.',
+        hints: ['$\\omega_{\\text{tamb}} = v/R$, $\\omega_m = \\omega_{\\text{tamb}}/r$, et $C_m \\omega_m \\eta_r = m g v$.'],
+        solution: '$\\omega_{\\text{tamb}} = 0{,}6/0{,}12 = 5\\,\\text{rad/s}$, donc $\\omega_m = 5 \\times 25 = 125\\,\\text{rad/s}$, soit $N_m = \\frac{125 \\times 30}{\\pi} \\approx 1194\\,\\text{tr/min}$. Puissance utile $P_u = 250 \\times 9{,}81 \\times 0{,}6 = 1471{,}5\\,\\text{W}$. Puissance moteur $P_m = P_u/0{,}85 \\approx 1731\\,\\text{W}$, d’où $C_m = P_m/125 \\approx 13{,}85\\,\\text{N}\\cdot\\text{m}$.',
+        tip: 'Dans un système récepteur (levage), on divise toujours par $\\eta$ pour remonter vers le moteur !',
+        result: 'N_m \\approx 1194\\,\\text{tr/min} \\quad ; \\quad C_m \\approx 13{,}85\\,\\text{N}\\cdot\\text{m}' }
+    ],
+    's1-5': [
+      { id: 'e2', lvl: 1, src: 'Klub Prépa SII', mins: 10, title: 'Puissance hydraulique et vérification d’un vérin',
+        statement: 'Un vérin hydraulique de piston de diamètre $D = 80\\,\\text{mm}$ est alimenté sous une pression $P = 120\\,\\text{bar}$ avec un débit $Q = 18\\,\\text{L/min}$. Calculer la force poussée théorique $F$, la vitesse de sortie de tige $v$ et la puissance hydraulique $P_{\\text{hyd}}$.',
+        hints: ['$S = \\pi D^2/4$, $1\\,\\text{bar} = 10^5\\,\\text{Pa}$, $1\\,\\text{L/min} = \\frac{10^{-3}}{60}\\,\\text{m}^3/\\text{s}$.'],
+        solution: '$S = \\pi (0{,}08)^2/4 \\approx 5{,}027\\times 10^{-3}\\,\\text{m}^2$. Force $F = P S = 120\\times 10^5 \\times 5{,}027\\times 10^{-3} \\approx 60{,}3\\,\\text{kN}$. Débit $Q = 3{,}0\\times 10^{-4}\\,\\text{m}^3/\\text{s}$, donc $v = Q/S \\approx 0{,}060\\,\\text{m/s} = 6\\,\\text{cm/s}$. Puissance $P_{\\text{hyd}} = P Q = 12\\times 10^6 \\times 3\\times 10^{-4} = 3{,}6\\,\\text{kW} = F v$.',
+        tip: 'Vérifiez toujours $P \\cdot Q = F \\cdot v$ : l’homogénéité effort × flux est un garde-fou infaillible !',
+        result: 'F \\approx 60{,}3\\,\\text{kN} \\; ; \\; v \\approx 6{,}0\\,\\text{cm/s} \\; ; \\; P_{\\text{hyd}} = 3{,}6\\,\\text{kW}' },
+      { id: 'e3', lvl: 2, src: 'LYDEX · Effort/Flux', mins: 15, title: 'Moteur à courant continu : couple, vitesse et rendement',
+        statement: 'Un MCC ($R = 1{,}2\\,\\Omega$, $K_e = K_t = 0{,}15\\,\\text{V}\\cdot\\text{s/rad}$) est alimenté sous $U = 24\\,\\text{V}$ et absorbe $I = 4\\,\\text{A}$. Calculer la vitesse angulaire $\\omega$, le couple électromagnétique $C_{\\text{em}}$ et le rendement électromécanique $\\eta$.',
+        hints: ['$E = U - R I = K_e \\omega$ et $C_{\\text{em}} = K_t I$.'],
+        solution: '$E = 24 - 1{,}2\\times 4 = 19{,}2\\,\\text{V} \\implies \\omega = 19{,}2/0{,}15 = 128\\,\\text{rad/s}$ ($1222\\,\\text{tr/min}$). $C_{\\text{em}} = 0{,}15\\times 4 = 0{,}60\\,\\text{N}\\cdot\\text{m}$. Rendement $\\eta = E I / (U I) = E/U = 19{,}2/24 = 80\\%$.',
+        tip: 'En SI, $K_e$ (en V·s/rad) et $K_t$ (en N·m/A) ont exactement la même valeur numérique en unités SI !',
+        result: '\\omega = 128\\,\\text{rad/s} \\; ; \\; C_{\\text{em}} = 0{,}60\\,\\text{N}\\cdot\\text{m} \\; ; \\; \\eta = 80\\%' }
+    ],
+    's1-6': [
+      { id: 'e2', lvl: 1, src: 'LYMED MPSI 2 · Capteurs', mins: 12, title: 'Résolution d’un codeur incrémental et d’un CAN',
+        statement: '1) Un codeur incrémental comporte $500$ fentes par tour utilisé en quadrature (×4). Quelle est sa résolution angulaire en degrés ? 2) Un capteur délivre $0$–$5\\,\\text{V}$ sur un CAN $12$ bits. Calculer le quantum $q$.',
+        hints: ['En quadrature, $N_{\\text{imp}} = 4 \\times N_{\\text{fentes}}$. Quantum $q = \\Delta U / (2^n - 1)$ (ou $/2^n$).'],
+        solution: '1) $2000$ pas/tour $\\implies \\Delta\\theta = 360^\\circ/2000 = 0{,}18^\\circ$. 2) $q = 5 / 4096 \\approx 1{,}22\\,\\text{mV}$.',
+        tip: 'Les voies A et B en quadrature permettent à la fois de multiplier la résolution par 4 et de connaître le sens de rotation !',
+        result: '\\Delta\\theta = 0{,}18^\\circ \\quad ; \\quad q \\approx 1{,}22\\,\\text{mV}' },
+      { id: 'e3', lvl: 2, src: 'CPGE Maroc · Info/SI', mins: 15, title: 'Théorème de Shannon et échantillonnage',
+        statement: 'Un accéléromètre mesure des vibrations jusqu’à $f_{\\max} = 450\\,\\text{Hz}$. Quelle fréquence d’échantillonnage minimale $f_e$ impose le critère de Shannon ? Quelle valeur pratique choisit-on en ingénierie ?',
+        hints: ['Condition théorique : $f_e > 2 f_{\\max}$ ; pratique : $5$ à $10\\,f_{\\max}$.'],
+        solution: 'Critère de Shannon : $f_e > 2\\times 450 = 900\\,\\text{Hz}$ (sinon repliement spectral / aliasing). En pratique on filtre par un passe-bas anti-repliement et on échantillonne vers $f_e \\approx 2{,}5$ à $5\\,\\text{kHz}$.',
+        tip: 'Un filtre analogique anti-repliement avant le CAN est indispensable si des parasites dépassent $f_e/2$.',
+        result: 'f_{e,\\min} > 900\\,\\text{Hz} \\; (\\text{pratique } \\ge 2{,}5\\,\\text{kHz})' }
+    ],
+    's1-7': [
+      { id: 'e2', lvl: 2, src: 'Klub Prépa SII · Écarts', mins: 12, title: 'Analyse des 3 écarts sur un drone stabilisé',
+        statement: 'Le CdCF impose un dépassement $\\le 10\\%$. La simulation donne $7\\%$ et l’essai réel mesure $14\\%$. Identifier et qualifier les écarts 1, 2 et 3, puis proposer une cause physique probable de l’écart 2.',
+        hints: ['Écart 1 : CdCF vs Simulé ; Écart 2 : Simulé vs Réel ; Écart 3 : CdCF vs Réel.'],
+        solution: '<b>Écart 1 :</b> $7\\% \\le 10\\%$ (modèle conforme au CdCF). <b>Écart 2 :</b> $+7$ points ($100\\%$ relatif) entre simulé et réel — modèle incomplet (frottements secs, retard capteur ou saturation moteur non modélisés). <b>Écart 3 :</b> $14\\% > 10\\%$ (système réel non conforme au CdCF).',
+        tip: 'Un grand écart 2 signifie qu’il faut affiner le modèle multiphysique avant de retoucher les gains du correcteur.',
+        result: '\\text{Écart 1 OK} \\; | \\; \\text{Écart 2 élevé (modèle)} \\; | \\; \\text{Écart 3 non conforme}' }
+    ],
+    's2-1': [
+      { id: 'e2', lvl: 2, src: 'LYMED MPSI 2 · Liaisons', mins: 15, title: 'Liaison équivalente en parallèle : deux pivots coaxiaux',
+        statement: 'Un arbre $1$ est guidé par rapport au bâti $0$ par deux roulements à billes modélisés chacun par une rotule de centres $A$ et $B$ distants de $L$ sur l’axe $(Ox)$. Déterminer la liaison équivalente entre $1$ et $0$ et son degré d’hyperstatisme $h$.',
+        hints: ['En parallèle, les torseurs d’efforts s’additionnent et les torseurs cinématiques sont égaux : $\\{\\mathcal{V}_{1/0}\\} = \\{\\mathcal{V}_A\\} \\cap \\{\\mathcal{V}_B\\}$.'],
+        solution: 'En $A$, $\\vec{V}(A, 1/0) = \\vec{0}$ et en $B$, $\\vec{V}(B, 1/0) = \\vec{0}$. Comme $\\vec{V}(B) = \\vec{V}(A) + \\vec{\\Omega}\\wedge \\overrightarrow{AB} = \\vec{0}$, $\\vec{\\Omega}$ est colinéaire à $\\overrightarrow{AB} = L\\vec{x}$ : il reste uniquement $\\omega_x$. La liaison équivalente est une <b>liaison pivot d’axe $(A,\\vec{x})$</b> ($m = 1$, $I_s^{\\text{eq}} = 5$). Avec $I_s = 3 + 3 = 6$ inconnues, $h = I_s - I_s^{\\text{eq}} = 6 - 5 = 1$ (hyperstatisme d’ordre 1 selon $\\vec{x}$).',
+        tip: 'Pour supprimer l’hyperstatisme axial $h=1$, on remplace l’une des deux rotules par une linéaire annulaire (roulement libre axialement) !',
+        result: '\\text{Pivot d’axe } (A,\\vec{x}) \\quad ; \\quad h = 1' },
+      { id: 'e3', lvl: 3, src: 'CNC SII · Liaisons', mins: 20, title: 'Liaison équivalente en série : glissière + pivot',
+        statement: 'Un solide $2$ est en liaison pivot d’axe $(A, \\vec{z})$ avec $1$, lui-même en liaison glissière de direction $\\vec{z}$ avec $0$. Déterminer le torseur cinématique de la liaison équivalente $2/0$ et son nom normalisé.',
+        hints: ['En série, les torseurs cinématiques s’additionnent : $\\{\\mathcal{V}_{2/0}\\} = \\{\\mathcal{V}_{2/1}\\} + \\{\\mathcal{V}_{1/0}\\}$.'],
+        solution: '$\\vec{\\Omega}_{2/0} = \\omega_z \\vec{z}$ et $\\vec{V}(A, 2/0) = v_z \\vec{z}$. On obtient $2$ degrés de liberté indépendants selon le même axe $\\vec{z}$ : c’est une <b>liaison pivot glissant d’axe $(A, \\vec{z})$</b> (4 inconnues statiques : $X, Y, L, M$).',
+        tip: 'Retenez la dualité : en SÉRIE on additionne les cinématiques (mobilités) ; en PARALLÈLE on additionne les statiques (efforts) !',
+        result: '\\text{Pivot glissant d’axe } (A, \\vec{z}) \\; (2\\text{ ddl})' }
+    ],
+    's2-2': [
+      { id: 'e3', lvl: 2, src: 'LYMED MPSI 2 · Willis', mins: 18, title: 'Train épicycloïdal simple (formule de Willis)',
+        statement: 'Un train épicycloïdal comporte un planétaire d’entrée $1$ ($Z_1 = 20$), des satellites $2$ ($Z_2 = 30$) portés par le porte-satellite de sortie $PS$, et une couronne fixe $3$ ($Z_3 = 80$, $\\omega_{3/0} = 0$). Calculer le rapport de réduction $r = \\omega_{PS/0}/\\omega_{1/0}$.',
+        hints: ['Formule de Willis : $\\frac{\\omega_{3/0} - \\omega_{PS/0}}{\\omega_{1/0} - \\omega_{PS/0}} = (-1)^1 \\frac{Z_1}{Z_3}$ (1 contact extérieur $1/2$ et 1 contact intérieur $2/3$).'],
+        solution: 'Raison basique $\\lambda = -Z_1/Z_3 = -20/80 = -1/4$. Avec $\\omega_3 = 0$ : $\\frac{-\\omega_{PS}}{\\omega_1 - \\omega_{PS}} = -\\frac{1}{4} \\implies 4\\omega_{PS} = \\omega_1 - \\omega_{PS} \\implies 5\\omega_{PS} = \\omega_1$, d’où $r = \\frac{\\omega_{PS}}{\\omega_1} = \\frac{Z_1}{Z_1 + Z_3} = \\frac{20}{100} = +\\frac{1}{5}$.',
+        tip: 'Vérifiez toujours la condition géométrique de coaxialité : $Z_3 = Z_1 + 2 Z_2$ (ici $20 + 60 = 80$, cohérent !).',
+        result: 'r = \\frac{Z_1}{Z_1 + Z_3} = +0{,}20' },
+      { id: 'e4', lvl: 3, src: 'CNC · Cinématique', mins: 22, title: 'Système bielle-manivelle et loi entrée-sortie',
+        statement: 'Une manivelle $OA$ de longueur $R$ tourne à $\\omega = \\dot{\\theta}$ autour de $O$. La bielle $AB$ de longueur $L$ entraîne un piston $B$ en glissière selon $(Ox)$. 1) Écrire la fermeture géométrique et exprimer $x_B(\\theta)$ pour $R \\ll L$. 2) En déduire la vitesse $v_B(\\theta)$.',
+        hints: ['$\\overrightarrow{OA} + \\overrightarrow{AB} = \\overrightarrow{OB}$, projetez sur $\\vec{x}$ et $\\vec{y}$.'],
+        solution: '1) $x_B = R\\cos\\theta + L\\cos\\varphi$ et $R\\sin\\theta + L\\sin\\varphi = 0 \\implies \\sin\\varphi = -(R/L)\\sin\\theta$. Pour $R \\ll L$, $\\cos\\varphi \\approx 1 - \\frac{R^2}{2L^2}\\sin^2\\theta$, d’où $x_B(\\theta) \\approx L + R\\cos\\theta - \\frac{R^2}{2L}\\sin^2\\theta$. 2) $v_B = \\dot{x}_B \\approx -R\\omega\\sin\\theta\\left(1 + \\frac{R}{L}\\cos\\theta\\right)$.',
+        tip: 'La fermeture géométrique $\\sum \\vec{u}_k = \\vec{0}$ est la méthode universelle pour les mécanismes plans !',
+        result: 'v_B \\approx -R\\omega\\sin\\theta\\left(1 + \\frac{R}{L}\\cos\\theta\\right)' }
+    ],
+    's2-3': [
+      { id: 'e2', lvl: 2, src: 'LYDEX · Statique PFS', mins: 18, title: 'Équilibre d’une potence soumise à une charge',
+        statement: 'Une potence $OAB$ (poids négligé) est articulée en $O$ (pivot $\\vec{z}$), retenue par un câble horizontal $AC$ à la hauteur $h = 1{,}5\\,\\text{m}$ au-dessus de $O$, et porte une charge $P = 2000\\,\\text{N}$ en $B$ à la distance horizontale $L = 3{,}0\\,\\text{m}$ de $O$. Calculer la tension $T$ du câble et la norme de la réaction en $O$.',
+        hints: ['Théorème du moment statique en $O$ projeté sur $\\vec{z}$ pour obtenir $T$ directement !'],
+        solution: 'TMS en $O$ selon $\\vec{z}$ : $h\\,T - L\\,P = 0 \\implies T = P\\frac{L}{h} = 2000 \\times \\frac{3{,}0}{1{,}5} = 4000\\,\\text{N}$. TRS : $X_O - T = 0 \\implies X_O = 4000\\,\\text{N}$ et $Y_O - P = 0 \\implies Y_O = 2000\\,\\text{N}$, soit $\\|\\vec{R}_O\\| = \\sqrt{4000^2 + 2000^2} \\approx 4472\\,\\text{N}$.',
+        tip: 'Choisissez toujours le point du TMS là où il y a le plus d’inconnues statiques (ici $O$) !',
+        result: 'T = 4000\\,\\text{N} \\quad ; \\quad \\|\\vec{R}_O\\| \\approx 4472\\,\\text{N}' },
+      { id: 'e3', lvl: 3, src: 'CNC SII · Coulomb', mins: 20, title: 'Arc-boutement d’un tiroir dans une glissière',
+        statement: 'Un coulisseau de longueur $L$ guidé dans une glissière (coefficient de frottement $f = \\tan\\varphi$) est poussé par une force $\\vec{F}$ parallèle à l’axe mais décalée d’une distance $d$ de l’axe. Montrer que le coulisseau se bloque (arc-boutement) dès que $d > \\frac{L}{2f}$.',
+        hints: ['Écrire le PFS avec deux appuis ponctuels opposés $A$ et $B$ à la limite du glissement ($T = f N$).'],
+        solution: 'Équilibre transversal : $N_A = N_B = N$. Équilibre longitudinal à la limite du glissement : $F = T_A + T_B = 2 f N$. Moment en $A$ : $F\\,d = N_B L = N L \\implies 2 f N d = N L \\implies d_{\\text{lim}} = \\frac{L}{2f}$. Si $d > L/(2f)$, aucune intensité $F$ ne peut déplacer le coulisseau !',
+        tip: 'Pour éviter l’arc-boutement, on augmente le guidage $L$ (douille longue) ou on réduit $f$ (roulements/billes).',
+        result: 'd > \\frac{L}{2f} \\iff \\text{arc-boutement}' }
+    ],
+    's3-1': [
+      { id: 'e2', lvl: 1, src: 'Klub Prépa SII · Boole', mins: 12, title: 'Simplification algébrique et portes NAND',
+        statement: 'Simplifier $S = a\\bar{b} + ab + \\bar{a}b$ par les règles de Boole puis par un tableau de Karnaugh. Réaliser $S$ uniquement avec des portes NON-ET (NAND).',
+        hints: ['$a\\bar{b} + ab = a$, puis utilisez $a + \\bar{a}b = a + b$.'],
+        solution: '$S = a(\\bar{b} + b) + \\bar{a}b = a + \\bar{a}b = a + b$ (porte OU). Par De Morgan : $S = \\overline{\\bar{a}\\cdot\\bar{b}} = (a\\uparrow a)\\uparrow (b\\uparrow b)$ (3 portes NAND).',
+        tip: 'La règle d’absorption $a + \\bar{a}b = a + b$ est la plus utile en algèbre de Boole.',
+        result: 'S = a + b = \\overline{\\bar{a}\\cdot\\bar{b}}' },
+      { id: 'e3', lvl: 2, src: 'LYDEX · Combinatoire', mins: 15, title: 'Détecteur de majorité sur 3 capteurs redondants',
+        statement: 'Un système critique (avionique) possède 3 capteurs binaires $a, b, c$. Une alarme $M = 1$ se déclenche si au moins 2 capteurs valent $1$. Dresser la table de vérité et donner l’expression minimale de $M$.',
+        hints: ['Regroupez 3 paires de 2 cases adjacentes dans le tableau de Karnaugh à 3 variables.'],
+        solution: '$M = ab\\bar{c} + a\\bar{b}c + \\bar{a}bc + abc = ab(c+\\bar{c}) + ac(b+\\bar{b}) + bc(a+\\bar{a}) = ab + bc + ac$.',
+        tip: 'Le vote majoritaire 2/3 tolère la panne d’un capteur unique sans déclencher de fausse alarme.',
+        result: 'M = ab + bc + ac' }
+    ],
+    's3-2': [
+      { id: 'e2', lvl: 2, src: 'LYDEX · GRAFCET', mins: 15, title: 'Règles d’évolution d’un GRAFCET à sélection de séquence',
+        statement: 'À l’étape $10$, deux transitions divergent : $T_{10\\to 11}$ de réceptivité $a\\cdot m$ et $T_{10\\to 12}$ de réceptivité $\\bar{a}\\cdot m$. 1) Pourquoi les réceptivités doivent-elles être exclusives ? 2) Que se passe-t-il si $a=1$ et $m=1$ simultanément ?',
+        hints: ['Dans un OU (sélection de séquence), une seule branche doit être activée à la fois.'],
+        solution: '1) L’exclusivité ($a\\cdot m \\cdot \\bar{a}\\cdot m = 0$) garantit le déterminisme : les deux branches ne peuvent pas être lancées en même temps. 2) La transition $T_{10\\to 11}$ est franchie : étape $10$ désactivée, étape $11$ activée.',
+        tip: 'Ne pas confondre divergence en OU (1 trait horizontal, choix exclusif) et divergence en ET (2 traits parallèles, simultanéité).',
+        result: '\\text{OU : réceptivités exclusives} \\; | \\; \\text{ET : activation simultanée}' },
+      { id: 'e3', lvl: 3, src: 'CNC SII · SED', mins: 18, title: 'Mise en équations d’une étape GRAFCET (Automate)',
+        statement: 'Dans un GRAFCET linéaire $0 \\xrightarrow{dcy} 1 \\xrightarrow{a} 2 \\xrightarrow{b} 0$, écrire les équations logiques d’activation et de maintien de la variable d’étape $X_1$.',
+        hints: ['$X_1^+ = (\\text{condition d’activation}) + X_1 \\cdot \\overline{(\\text{condition de désactivation})}$.'],
+        solution: 'Activation de $1$ : $X_0 \\cdot dcy$. Désactivation de $1$ : $X_2$ (ou franchissement $X_1 \\cdot a$). D’où $X_1^+ = X_0 \\cdot dcy + X_1 \\cdot \\overline{a}$ (priorité à la désactivation : $X_1^+ = (X_0 \\cdot dcy + X_1)\\cdot \\overline{a}$).',
+        tip: 'La règle de mémorisation Set/Reset permet de programmer n’importe quel GRAFCET en langage Ladder ou Python !',
+        result: 'X_1^+ = X_0\\cdot dcy + X_1\\cdot\\bar{a}' }
+    ],
+    's3-3': [
+      { id: 'e2', lvl: 2, src: 'Klub Prépa SII · Commande', mins: 15, title: 'Boucle de régulation PID numérique en Python',
+        statement: 'Écrire l’expression discrète (pas d’échantillonnage $T_e$) d’un correcteur PI $u(t) = K_p\\,\\varepsilon(t) + K_i\\int_0^t \\varepsilon(\\tau)\\,\\mathrm{d}\\tau$ en utilisant la méthode des rectangles à gauche, et identifier le risque de saturation (windup).',
+        hints: ['$I_k = I_{k-1} + T_e\\,\\varepsilon_k$.'],
+        solution: 'À l’instant $t_k = k T_e$ : $I_k = I_{k-1} + T_e\\,\\varepsilon_k$ et $u_k = K_p\\,\\varepsilon_k + K_i I_k$. Si l’actionneur sature ($|u_k| > u_{\\max}$), l’intégrale continue d’accumuler l’erreur (phénomène d’<b>anti-windup</b> nécessaire : on borne $I_k$ dès que la commande sature).',
+        tip: 'L’anti-windup est systématiquement mis en œuvre dans tout variateur industriel réel.',
+        result: 'u_k = K_p\\varepsilon_k + K_i(I_{k-1} + T_e\\varepsilon_k)' }
+    ],
+    's3-4': [
+      { id: 'e2', lvl: 1, src: 'LYMED MPSI 1 · SLCI', mins: 15, title: 'Identification d’un 1er ordre sur réponse indicielle',
+        statement: 'Soumis à un échelon $e(t) = 5\\,u(t)$, un système du 1er ordre atteint en régime permanent $s(\\infty) = 15$ et passe par $s(t_1) = 9{,}45$ à $t_1 = 0{,}40\\,\\text{s}$. Déterminer le gain statique $K$, la constante de temps $\\tau$, le temps de réponse $t_{5\\%}$ et $H(p)$.',
+        hints: ['$s(\\infty) = K E_0$ et $s(\\tau) = 0{,}63\\,s(\\infty)$.'],
+        solution: '$K = 15/5 = 3$. Comme $0{,}63 \\times 15 = 9{,}45$, on lit directement $\\tau = 0{,}40\\,\\text{s}$. Ainsi $t_{5\\%} = 3\\tau = 1{,}20\\,\\text{s}$ et $H(p) = \\frac{3}{1 + 0{,}4\\,p}$.',
+        tip: 'La tangente à l’origine coupe l’asymptote $s(\\infty)$ exactement à $t = \\tau$ !',
+        result: 'H(p) = \\frac{3}{1 + 0{,}4\\,p} \\quad ; \\quad t_{5\\%} = 1{,}20\\,\\text{s}' },
+      { id: 'e3', lvl: 2, src: 'LYDEX · SLCI 2e ordre', mins: 20, title: 'Dépassement et pseudo-période d’un 2e ordre',
+        statement: 'Un asservissement de position a pour FTBF $H(p) = \\frac{1}{1 + 0{,}1\\,p + 0{,}01\\,p^2}$. 1) Calculer $\\omega_0$ et $\\xi$. 2) Déterminer le premier dépassement relatif $D_1\\%$ et l’instant du premier pic $t_p$.',
+        hints: ['Identifier $1/\\omega_0^2 = 0{,}01$ et $2\\xi/\\omega_0 = 0{,}1$. Formule : $D_1 = \\exp\\left(-\\frac{\\pi\\xi}{\\sqrt{1-\\xi^2}}\\right)$.'],
+        solution: '1) $\\omega_0 = 10\\,\\text{rad/s}$ et $2\\xi/10 = 0{,}1 \\implies \\xi = 0{,}5 < 1$ (régime pseudo-périodique). 2) $D_1 = \\exp(-\\pi\\cdot 0{,}5/\\sqrt{0{,}75}) = \\exp(-\\pi/\\sqrt{3}) \\approx 0{,}163 = 16{,}3\\%$, atteint à $t_p = \\frac{\\pi}{\\omega_0\\sqrt{1-\\xi^2}} \\approx 0{,}363\\,\\text{s}$.',
+        tip: 'À retenir par cœur : $\\xi = 0{,}7 \\implies D_1 \\approx 4{,}6\\%$ (temps de réponse minimal) ; $\\xi = 0{,}5 \\implies D_1 \\approx 16\\%$.',
+        result: '\\omega_0 = 10\\,\\text{rad/s} \\; ; \\; \\xi = 0{,}5 \\; ; \\; D_1 \\approx 16{,}3\\%' },
+      { id: 'e4', lvl: 3, src: 'CNC SII · Formule de Black', mins: 25, title: 'Précision et stabilité d’un système bouclé à retour unitaire',
+        statement: 'Soit un système à retour unitaire de FTBO $G(p) = \\frac{K}{p(1 + 0{,}5\\,p)}$ ($K > 0$). 1) Calculer la FTBF et ses paramètres canoniques $(\\omega_0, \\xi)$. 2) Calculer l’erreur statique $\\varepsilon_s$ (échelon unitaire) et l’erreur de traînage $\\varepsilon_v$ (rampe $e(t)=t$). 3) Choisir $K$ pour $\\xi = 0{,}7$.',
+        hints: ['$\\text{FTBF} = G/(1+G)$. Théorème de la valeur finale sur $\\varepsilon(p) = \\frac{E(p)}{1+G(p)}$.'],
+        solution: '1) $\\text{FTBF}(p) = \\frac{1}{1 + \\frac{1}{K}p + \\frac{0{,}5}{K}p^2}$, donc $\\omega_0 = \\sqrt{2K}$ et $\\xi = \\frac{1}{\\sqrt{2K}}$. 2) Classe $1$ (un intégrateur en BO) $\\implies \\varepsilon_s = 0$ (précision statique parfaite) et $\\varepsilon_v = \\lim_{p\\to 0} p\\frac{1/p^2}{1 + K/(p(1+0{,}5p))} = \\frac{1}{K}$. 3) $\\xi = 0{,}7 \\implies 2K = 1/0{,}49 \\implies K \\approx 1{,}02$.',
+        tip: 'Un intégrateur ($1/p$) dans la chaîne directe annule l’erreur statique mais diminue la marge de phase !',
+        result: '\\varepsilon_s = 0 \\; ; \\; \\varepsilon_v = \\frac{1}{K} \\; ; \\; K(\\xi=0{,}7) \\approx 1{,}02' }
+    ]
+  };
+  Object.keys(EXTRA_SI_TDS).forEach(function (cid) {
+    if (window.SI_CONTENT && window.SI_CONTENT[cid] && Array.isArray(window.SI_CONTENT[cid].tds)) {
+      window.SI_CONTENT[cid].tds = window.SI_CONTENT[cid].tds.concat(EXTRA_SI_TDS[cid]);
+    }
+  });
+})();
